@@ -1,0 +1,103 @@
+Core Widgets
+
+Objetivo
+
+Catálogo dos widgets reutilizáveis localizados em:
+
+lib/core/widgets/
+
+Antes de criar qualquer widget novo, verificar se já existe um equivalente no catálogo.
+
+⸻
+
+Convenções
+
+Nomenclatura
+
+Utilizar o prefixo padrão do projeto seguido de PascalCase.
+
+Exemplos:
+
+dbluesButton
+dbluesDialog
+dbluesField
+dbluesSelector
+
+⸻
+
+Organização
+
+Estrutura de pastas organizada por categoria funcional (inputs, buttons, dialogs, etc.).
+
+Exemplos em core:
+
+lib/core/widgets/buttons/
+lib/core/widgets/inputs/
+lib/core/widgets/dialogs/
+lib/core/widgets/forms/
+lib/core/widgets/lists/
+lib/core/widgets/texts/
+
+Exemplos em features especificas:
+
+features/auth/widgets/
+features/profile/widgets/
+features/settings/widgets/
+
+
+⸻
+
+Uso
+
+Widget Global
+
+Utilizar em:
+
+core/widgets
+
+Quando o widget for reutilizável em múltiplas features.
+
+Widget Específico
+
+Utilizar em:
+
+features/.../widgets
+
+Quando o widget pertencer apenas a uma feature.
+
+Não mover widgets para o core sem reutilização real.
+
+⸻
+
+Criação de Novos Widgets
+
+Antes de criar:
+
+* Verificar se já existe equivalente
+* Priorizar implementação simples
+* Adicionar factories apenas quando houver necessidade real
+* Manter API pública enxuta
+
+⸻
+
+Helpers Padrão
+
+SnackbarService
+
+Uso obrigatório para mensagens ao usuário.
+Implementado com fluttertoast — nunca chamar o package diretamente.
+
+Logger
+
+Uso obrigatório para logs da aplicação.
+
+⸻
+
+Checklist
+
+* Nome segue o padrão do projeto
+* Está na pasta correta
+* Não existe widget equivalente
+* API pública simples
+* Documentado neste catálogo
+* Documentado em z_llms.txt

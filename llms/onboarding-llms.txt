@@ -1,0 +1,146 @@
+Regras para Fluxos de Onboarding
+
+Escopo:
+- Definir padrões para criação e manutenção de fluxos de onboarding/setup inicial
+- Garantir consistência na forma de salvar informações iniciais
+
+---
+
+1) Organização de pastas
+
+Regra obrigatória:
+- O setup/onboarding de uma feature deve ficar DENTRO da própria feature
+- Estrutura: `lib/features/<camada>/<feature>/setup/`
+
+Exemplo para perfil:
+```
+lib/features/inner_features/perfil/
+├── perfil_view.dart
+├── perfil_controller.dart
+├── perfil_repository.dart
+├── perfil_model.dart
+├── setup/
+│   ├── setup_view.dart
+│   ├── setup_controller.dart
+│   ├── widgets/
+│   └── pages/
+│       ├── personalinfo_page.dart
+│       ├── contactinfo_page.dart
+│       └── address_page.dart
+└── widgets/
+    └── avatar_widget.dart
+```
+
+---
+
+2) Salvamento de dados
+
+Regra obrigatória:
+- Informações do onboarding DEVEM ser salvas usando o repository da feature
+- NUNCA hardcodar lógica de salvamento direto no controller do setup
+- O controller do setup deve chamar o repository da feature principal
+
+Exemplo incorreto (hardcoded):
+```dart
+// ERRADO - controller do setup salvando direto no Backend
+class SetupController {
+  Future<void> salvarPerfil() async {
+    await BackendService.instance.collection('perfis').doc(uid).set({...});
+  }
+}
+```
+
+Exemplo correto (via repository):
+```dart
+// CORRETO - controller do setup usando o repository da feature
+class SetupController {
+  final PerfilRepository _perfilRepository;
+
+  Future<void> salvarPerfil() async {
+    await _perfilRepository.salvarPerfilInicial(dados);
+  }
+}
+```
+
+---
+
+3) Controllers de setup
+
+Regras:
+- Controller de setup deve ser enxuto, apenas orquestrar o fluxo
+- Toda lógica de persistência deve estar no repository
+- Controller de setup pode compartilhar repository com a feature principal
+- Após finalizar o setup, o controller deve limpar estado temporário
+
+Dependências típicas:
+- Repository da feature principal
+- Services auxiliares se necessário (validação, formatação)
+- Navigation helper se o fluxo tiver múltiplas etapas
+
+---
+
+4) Views de setup
+
+Estrutura recomendada para fluxos com múltiplas etapas:
+```
+setup/
+├── setup_view.dart          -> View principal com PageView/Stepper
+├── setup_controller.dart    -> Controller do fluxo
+├── pages/                   -> Páginas de cada etapa
+│   ├── personalinfo_page.dart
+│   ├── contactinfo_page.dart
+│   └── address_page.dart
+└── widgets/                 -> Widgets específicos do setup
+    └── step_header.dart
+```
+
+Para fluxo simples (uma tela):
+```
+setup/
+├── setup_view.dart
+└── setup_controller.dart
+```
+
+---
+
+5) Integração com a feature principal
+
+Após finalizar o setup:
+- Salvar dados via repository da feature
+- Navegar para a tela principal da feature
+- Descartar controller do setup (não manter em memória)
+
+Não deve:
+- Manter estado do setup após conclusão
+- Duplicar lógica que já existe na feature principal
+- Criar repositories paralelos para o setup
+
+---
+
+6) Checklist de onboarding
+
+Antes de considerar o setup pronto:
+- Setup está dentro da feature em `setup/`?
+- Usa o repository da feature principal para salvar?
+- Controller está enxuto (sem lógica de persistência)?
+- Views seguem padrão visual do app?
+- Após finalizar, navega corretamente e limpa estado?
+
+---
+
+7) Exemplo prático: Setup de Perfil
+
+Feature: `lib/features/inner_features/perfil/`
+Setup: `lib/features/inner_features/perfil/setup/`
+
+Informações típicas salvas no setup de perfil:
+- Dados pessoais (nome, data nascimento, gênero)
+- Contato (telefone, email)
+- Endereço
+- Avatar selecionado
+
+Repository utilizado: `PerfilRepository`
+Métodos chamados: `salvarPerfilInicial()`, `atualizarAvatar()`
+
+O `PerfilRepository` centraliza TODA a persistência de dados do perfil,
+tanto para o setup inicial quanto para edições posteriores.

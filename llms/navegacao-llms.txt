@@ -1,0 +1,100 @@
+Navegação
+
+Estratégia
+
+O projeto utiliza navegação híbrida.
+
+Checkpoints
+
+São as únicas rotas nomeadas do sistema:
+
+class AppRoutes {
+  static const wrapper = '/';
+  static const auth = '/auth';
+  static const home = '/home';
+}
+
+Usar exclusivamente:
+
+Get.toNamed()
+Get.offNamed()
+Get.offAllNamed()
+
+Exemplos:
+
+Get.offNamed(AppRoutes.auth);
+Get.offAllNamed(AppRoutes.home);
+
+⸻
+
+Telas Secundárias
+
+Todas as demais telas do sistema.
+
+Usar exclusivamente:
+
+Get.to()
+Get.off()
+Get.offAll()
+Get.back()
+
+Exemplos:
+
+Get.to(() => const EditProfileView());
+Get.off(() => const OtpView());
+Get.back();
+
+Não criar rotas nomeadas para telas secundárias.
+
+⸻
+
+Quando Criar Novo Checkpoint
+
+Criar apenas se a tela:
+
+* For uma âncora principal do aplicativo
+* Precisar ser acessível de qualquer lugar
+* For candidata a deep linking
+
+Caso contrário, utilizar navegação direta.
+
+⸻
+
+Bindings
+
+Não utilizar Binding por padrão.
+
+Utilizar Binding apenas quando:
+
+* Múltiplas telas compartilham o mesmo controller
+* Múltiplos controllers trabalham juntos no mesmo fluxo
+* Existe estado compartilhado entre etapas do fluxo
+
+Telas simples devem registrar o controller diretamente:
+
+final controller = Get.put(MeuController());
+
+Subviews do mesmo fluxo devem utilizar:
+
+Get.find<MeuController>();
+
+⸻
+
+Regras
+
+* Checkpoints usam apenas Get.*Named()
+* Telas secundárias usam apenas navegação direta
+* Utilizar AppRoutes para checkpoints
+* Evitar criar rotas nomeadas desnecessárias
+* Evitar permanent: true e fenix: true sem necessidade real
+* Controllers compartilhados devem ser registrados uma única vez
+
+⸻
+
+Checklist
+
+* É checkpoint? → Get.*Named()
+* É tela secundária? → Get.to/off/offAll()
+* Precisa realmente de Binding?
+* Está usando AppRoutes para checkpoints?
+* Subviews utilizam apenas Get.find()?

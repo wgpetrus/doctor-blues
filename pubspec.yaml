@@ -1,0 +1,26 @@
+name: doctorblues
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.12.1
+
+dependencies:
+  fluentui_system_icons: ^1.1.273
+  flutter:
+    sdk: flutter
+  flutter_svg: ^2.3.0
+  fluttertoast: ^9.1.0
+  get: ^4.7.3
+  mask_text_input_formatter: ^2.9.0
+  uuid: ^4.5.3
+  wolt_modal_sheet: ^0.11.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

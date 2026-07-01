@@ -1,0 +1,145 @@
+Guia de Logs
+
+Princípio
+
+Logs servem para diagnosticar problemas e rastrear eventos relevantes.
+
+Se o log não ajuda a investigar um erro ou comportamento importante, não deve existir.
+
+⸻
+
+Prints
+
+Proibido:
+
+* print()
+* debugPrint()
+* dart:developer.log()
+
+Utilizar apenas o logger padrão do projeto.
+
+Exceção:
+
+* debugPrint() somente dentro da implementação do logger.
+
+⸻
+
+Onde Logar
+
+Permitido:
+
+Repository
+
+* Falhas de integração
+* Erros de API
+* Fallbacks relevantes
+
+Controller
+
+* Erros críticos de fluxo
+* Estados inesperados
+
+Helpers e Serviços
+
+* Falhas de parsing
+* Erros internos
+
+Proibido:
+
+* Views
+* Widgets
+* Models
+* build()
+* Ciclo de vida de widgets
+
+⸻
+
+Níveis
+
+erro
+
+Fluxo não consegue continuar normalmente.
+
+logger.erro(
+  '[PerfilRepository] falha ao salvar perfil — ${e.toString()}',
+);
+
+aviso
+
+Fluxo continua utilizando fallback.
+
+logger.aviso(
+  '[PerfilRepository] campo ausente, utilizando valor padrão',
+);
+
+info
+
+Evento importante de negócio.
+
+logger.info(
+  '[AuthRepository] usuário autenticado — uid: $uid',
+);
+
+Não utilizar logs de debug em produção.
+
+⸻
+
+Formato
+
+Padrão:
+
+[Classe] ação ou falha — contexto
+
+Exemplos:
+
+logger.erro(
+  '[ItemRepository] falha ao remover item — id: $id',
+);
+logger.info(
+  '[AuthRepository] sessão encerrada — uid: $uid',
+);
+
+Regras:
+
+* Nome da classe entre colchetes
+* Português
+* Sem emojis
+* Sem caixa alta desnecessária
+
+⸻
+
+Dados Sensíveis
+
+Nunca logar:
+
+* Senhas
+* Tokens
+* Chaves de API
+* Dados pessoais completos
+* Objetos completos sem filtro
+* Stack traces brutas em produção
+
+Sempre mascarar ou sanitizar quando necessário.
+
+⸻
+
+Limpeza
+
+Antes de finalizar:
+
+* Sem print()
+* Sem debugPrint() fora do logger
+* Sem logs temporários
+* Sem logs de teste
+* Sem mensagens comentadas
+
+⸻
+
+Checklist
+
+* Logger padrão utilizado
+* Local correto para o log
+* Nível correto (erro, aviso, info)
+* Formato [Classe] ação — contexto
+* Nenhum dado sensível exposto
+* Nenhum log temporário mantido

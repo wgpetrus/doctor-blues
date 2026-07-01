@@ -1,0 +1,135 @@
+Estratégia de Bindings
+
+Regra Principal
+
+Use Binding apenas quando houver múltiplos controllers compartilhando estado ou trabalhando juntos.
+
+Por padrão, não use Binding.
+
+⸻
+
+Sem Binding
+
+Use quando a tela possui apenas um controller.
+
+final controller = Get.put(LoginController());
+
+Exemplos:
+
+* Login
+* Cadastro
+* Recuperação de senha
+* Configurações
+* Detalhes
+* Formulários simples
+
+⸻
+
+Com Binding
+
+Use quando:
+
+* Existem múltiplos controllers interdependentes.
+* Múltiplas views compartilham o mesmo controller.
+* Existe fluxo multi-etapas compartilhando estado.
+
+Exemplo:
+
+class HomeBinding extends Bindings {
+  @override
+  void dependencies() {
+    Get.lazyPut(() => HomeController());
+    Get.lazyPut(() => InicioController());
+  }
+}
+
+⸻
+
+Padrões
+
+Tela simples
+
+final controller = Get.put(Controller());
+
+Tela com Binding
+
+FeatureBinding().dependencies();
+final controller = Get.find<FeatureController>();
+
+Subviews
+
+Sempre utilizar:
+
+Get.find<Controller>();
+
+Nunca registrar controllers dentro de subviews do mesmo fluxo.
+
+⸻
+
+Ciclo de Vida
+
+Controller temporário
+
+Instancia → executa → fecha.
+
+Exemplos:
+
+* Logout
+* Wrapper
+* Dialogs
+* Actions
+
+Controller principal
+
+Permanece ativo enquanto a feature estiver aberta.
+
+Exemplos:
+
+* Home
+* Dashboard
+
+Controller de detalhes
+
+Instancia ao abrir e descarta ao sair.
+
+Exemplos:
+
+* Lista
+* Detalhes
+* Edição
+
+⸻
+
+Regras
+
+* Utilizar Get.lazyPut() em bindings.
+* Evitar permanent: true.
+* Evitar fenix: true.
+* Controllers compartilhados devem ser registrados uma única vez.
+* Subviews utilizam apenas Get.find().
+
+⸻
+
+Instanciação
+
+Correto:
+
+Widget build(BuildContext context) {
+  final controller = Get.put(MeuController());
+}
+
+Evitar:
+
+final controller = Get.put(MeuController());
+
+fora do build().
+
+⸻
+
+Criar Binding Quando
+
+* Existem mais controllers relacionados.
+* Múltiplas views compartilham o mesmo controller.
+* Fluxo multi-etapas compartilha estado.
+
+Caso contrário, utilize apenas Get.put().

@@ -1,0 +1,109 @@
+Design Guidelines
+
+Fonte da Verdade
+
+* lib/app_theme.dart é a única fonte oficial de design.
+* Nunca contradizer o tema.
+* Nunca alterar app_theme.dart sem solicitação explícita.
+
+⸻
+
+Tema
+
+Sempre utilizar:
+
+Get.theme
+Get.textTheme
+Get.isDarkMode
+Get.changeTheme()
+
+Nunca utilizar:
+
+Colors.*
+Color(...)
+TextStyle(...)
+
+Nem criar valores visuais locais que já existam no tema.
+
+⸻
+
+Espaçamentos e Raios
+
+Utilizar exclusivamente:
+
+AppSpacing
+AppRadius
+
+Não criar:
+
+EdgeInsets.all(13)
+BorderRadius.circular(11)
+
+ou outros valores arbitrários.
+
+⸻
+
+Widgets
+
+Prioridade:
+
+1. core/widgets
+2. features/.../widgets
+
+Não recriar componentes já existentes.
+
+⸻
+
+Inputs
+
+Não utilizar componentes crus quando existir versão padronizada no projeto.
+
+Exemplo:
+
+TextField ❌
+CustomInput ✅
+
+⸻
+
+Ícones
+
+Padrão:
+
+fluent_ui
+
+Não adicionar outros pacotes de ícones sem necessidade real.
+
+⸻
+
+Organização
+
+* Widget reutilizável → core/widgets
+* Widget específico → features/.../widgets
+* Não criar micro-temas dentro de features
+* Não duplicar tokens visuais
+
+⸻
+
+Processo
+
+Antes de criar ou alterar UI:
+
+1. Ler app_theme.dart
+2. Seguir tokens existentes
+3. Reutilizar widgets do core quando possível
+
+Em caso de conflito:
+
+app_theme.dart vence
+
+⸻
+
+Checklist
+
+* Sem cores hardcoded
+* Sem TextStyle hardcoded
+* Utilizando AppSpacing
+* Utilizando AppRadius
+* Utilizando tema via GetX
+* Utilizando widgets do core quando possível
+* Sem Ink ou InkWell

@@ -1,0 +1,127 @@
+Guia de Comentários
+
+Princípio
+
+Comentário explica o motivo, não o código.
+
+Use comentários apenas quando o contexto não puder ser entendido apenas pela leitura do código.
+
+Exemplo:
+
+// Backend não aceita campo nulo nesse endpoint
+valor = quantidade ?? 0;
+
+Evite:
+
+// Incrementa contador
+contador++;
+
+⸻
+
+Documentação (///)
+
+Obrigatória em:
+
+* Classes públicas
+* Factory constructors
+* Métodos públicos relevantes
+* Helpers públicos
+* Enums que não sejam autoexplicativos
+
+Exemplos:
+
+/// Gerencia o fluxo da tela de perfil
+class PerfilController {}
+/// Valida e envia os dados do formulário
+Future<bool> aoSubmeter() {}
+/// Variação para ação destrutiva
+factory BotaoAcao.deletar(...)
+
+Limites:
+
+* Classe: até 2 linhas
+* Método: até 3 linhas
+
+⸻
+
+Comentários Inline (//)
+
+Utilizar apenas para:
+
+* Decisões de negócio
+* Restrições de API ou biblioteca
+* Workarounds
+* Ordem de execução relevante
+
+Exemplos:
+
+// Contas antigas podem retornar valor nulo
+nome = dados['nome'] ?? '';
+// Ordem obrigatória para manter consistência local
+await salvarPerfil();
+await atualizarCache();
+
+⸻
+
+Proibições
+
+Não utilizar:
+
+* Emojis
+* Código comentado
+* Comentários de rascunho
+* Comentários duplicando o código
+* Comentários de autoria ou data
+* TODO sem contexto
+
+Se existir TODO, explique o que falta e por que ainda não foi feito.
+
+⸻
+
+Estilo
+
+* Português
+* Primeira letra maiúscula
+* Sem abreviações não universais
+* Comentários inline com no máximo 1 linha
+
+⸻
+
+Por Camada
+
+View
+
+* Documentar classes públicas
+* Apenas workarounds de UI quando necessário
+
+Controller
+
+* Documentar classe e métodos públicos
+* Explicar decisões de fluxo quando necessário
+
+Repository
+
+* Documentar classe e métodos públicos
+* Explicar limitações de API ou fallback
+
+Model
+
+* Documentar classe
+* Comentar apenas parsings complexos
+
+Helper
+
+* Documentar tudo que for público
+* Comentar apenas exceções relevantes
+
+⸻
+
+Checklist
+
+* Documentação presente onde obrigatória
+* Nenhum comentário redundante
+* Nenhum código comentado
+* Nenhum TODO sem contexto
+* Comentários em português
+* Sem emojis
+* Inline com no máximo uma linha

@@ -1,0 +1,107 @@
+Packages Obrigatórios
+
+Este arquivo define os packages padrão aprovados para o projeto.
+Nunca adicionar packages alternativos para as funcionalidades já cobertas abaixo.
+
+⸻
+
+Gerenciamento de Estado e Navegação
+
+get
+→ GetX: estado reativo, navegação, injeção de dependência.
+→ Usar: Rx, Obx, GetxController, Get.to/off/back, Get.put/find.
+→ Nunca usar: StreamBuilder, Provider, Bloc, ChangeNotifier.
+
+⸻
+
+UI e Componentes
+
+flutter_svg
+→ Renderização de SVGs.
+→ Usar: SvgPicture.asset() para todos os SVGs do projeto.
+→ Nunca usar: Image.asset() para arquivos .svg.
+
+fluentui_system_icons
+→ Ícones padrão do projeto.
+→ Usar: FluentIcons.nome_tamanho_estilo (ex: FluentIcons.arrow_left_24_regular).
+→ Nunca usar: Icons.* do Material ou outros pacotes de ícones.
+
+wolt_modal_sheet
+→ Bottom sheets padrão do projeto.
+→ Usar: WoltModalSheet.show() para TODOS os bottom sheets do app.
+→ Nunca usar: showModalBottomSheet() diretamente.
+
+fluttertoast
+→ Toasts padrão do projeto para feedback rápido ao usuário.
+→ Usar: SnackbarService (lib/core/helpers/snackbar_service.dart) em TODAS as mensagens transitórias.
+→ Nunca usar: Get.snackbar(), ScaffoldMessenger, SnackBar ou Fluttertoast.showToast() diretamente fora do SnackbarService.
+
+Métodos disponíveis no SnackbarService:
+* sucesso(mensagem) — ação concluída com êxito
+* erro(mensagem) — falha ou validação negativa
+* aviso(mensagem) — alerta ou estado inválido
+* info(mensagem) — informação neutra ou funcionalidade em desenvolvimento
+* emDesenvolvimento() — atalho para feature ainda não implementada
+
+Padrão de uso:
+
+SnackbarService.sucesso('Caixa salva com sucesso');
+SnackbarService.erro('Não foi possível salvar');
+SnackbarService.aviso('Selecione uma caixa antes de continuar');
+SnackbarService.info('Exportar backup em desenvolvimento');
+SnackbarService.emDesenvolvimento();
+
+Regras:
+* Controllers disparam o SnackbarService — nunca a View.
+* Mensagens devem ser claras, curtas e em português.
+* Preferir SnackbarService para feedback; reservar awesome_dialog para confirmações e ações destrutivas.
+
+⸻
+
+Como usar WoltModalSheet
+
+Padrão de uso:
+
+WoltModalSheet.show(
+  context: context,
+  pageListBuilder: (context) => [
+    WoltModalSheetPage(
+      hasTopBarLayer: false,
+      child: _ConteudoDoSheet(),
+    ),
+  ],
+);
+
+Regras:
+* Sempre usar WoltModalSheet.show() — nunca showModalBottomSheet().
+* Conteúdo do sheet deve ser um widget próprio ou inline limpo.
+* Respeitar AppColors, AppSpacing e AppRadius dentro do sheet.
+* Drag handle pode ser omitido dependendo do contexto.
+
+⸻
+
+Formatação e Máscaras
+
+mask_text_input_formatter
+→ Máscaras de texto centralizadas em DefaultFormatters.
+→ Nunca aplicar máscara diretamente em campo sem passar pelo helper.
+
+____
+
+UID → Identificadores únicos do sistema.
+→ Usar: Uuid().v4() para gerar IDs únicos quando necessário.
+→ Nunca usar: DateTime.now().toString() ou Random() para IDs críticos.
+
+⸻
+
+Checklist ao adicionar novo package
+
+Antes de adicionar qualquer package novo:
+
+* Existe package já aprovado que resolve isso?
+* É realmente necessário ou pode ser resolvido com código próprio?
+* Tem manutenção ativa e compatibilidade com o SDK atual?
+* Foi aprovado explicitamente pelo desenvolvedor?
+* Sugerir package se necessário.
+
+Nunca adicionar packages sem aprovação explícita.
