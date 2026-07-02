@@ -137,10 +137,12 @@ class PerfilMedicoModel {
       insuranceConfirmedPct: map['insuranceConfirmedPct'] ?? 0,
       education: List<String>.from(map['education'] ?? const []),
       practiceNames: List<String>.from(map['practiceNames'] ?? const []),
-      hospitalAffiliations:
-          List<String>.from(map['hospitalAffiliations'] ?? const []),
-      boardCertifications:
-          List<String>.from(map['boardCertifications'] ?? const []),
+      hospitalAffiliations: List<String>.from(
+        map['hospitalAffiliations'] ?? const [],
+      ),
+      boardCertifications: List<String>.from(
+        map['boardCertifications'] ?? const [],
+      ),
       languages: List<String>.from(map['languages'] ?? const []),
       photoCount: map['photoCount'] ?? 0,
       slots: (map['slots'] as List? ?? const [])

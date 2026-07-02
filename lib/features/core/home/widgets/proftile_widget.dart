@@ -57,10 +57,7 @@ class DbluesProftile extends StatelessWidget {
                   Positioned.fill(
                     child: ClipRRect(
                       borderRadius: AppRadius.sm,
-                      child: Image.network(
-                        photo,
-                        fit: BoxFit.cover,
-                      ),
+                      child: Image.network(photo, fit: BoxFit.cover),
                     ),
                   ),
                   if (telehealth)
@@ -71,7 +68,10 @@ class DbluesProftile extends StatelessWidget {
                         width: AppSizes.badgeMin + AppSpacing.s03,
                         height: AppSizes.badgeMin + AppSpacing.s03,
                         decoration: BoxDecoration(
-                          border: Border.all(color: AppColors.borderSubtle, width: 2),
+                          border: Border.all(
+                            color: AppColors.borderSubtle,
+                            width: 2,
+                          ),
                           color: AppColors.brand60,
                           borderRadius: AppRadius.xs,
                         ),

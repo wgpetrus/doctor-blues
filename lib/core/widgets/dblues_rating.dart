@@ -17,8 +17,8 @@ class DbluesRating extends StatelessWidget {
         final icon = value >= index + 1
             ? CarbonIcons.star_filled
             : value >= index + 0.5
-                ? CarbonIcons.star_half
-                : CarbonIcons.star;
+            ? CarbonIcons.star_half
+            : CarbonIcons.star;
         return Icon(icon, size: size, color: AppColors.warning);
       }),
     );

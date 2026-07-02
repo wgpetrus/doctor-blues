@@ -3,15 +3,24 @@ import '../models/busca_model.dart';
 /// Especialidades em destaque no Dashboard (com imagem). O asset aponta para
 /// `lib/assets/images/especialidades/` quando portado ao Flutter.
 const List<EspecialidadeDestaqueModel> especialidadesDestaqueMock = [
-  EspecialidadeDestaqueModel(label: 'Clínica Médica', asset: 'clinica-medica.png'),
+  EspecialidadeDestaqueModel(
+    label: 'Clínica Médica',
+    asset: 'clinica-medica.png',
+  ),
   EspecialidadeDestaqueModel(label: 'Cardiologia', asset: 'cardiologia.png'),
   EspecialidadeDestaqueModel(label: 'Dermatologia', asset: 'dermatologia.png'),
   EspecialidadeDestaqueModel(label: 'Ginecologia', asset: 'ginecologia.png'),
   EspecialidadeDestaqueModel(label: 'Pediatria', asset: 'pediatria.png'),
   EspecialidadeDestaqueModel(label: 'Fisioterapia', asset: 'fisioterapia.png'),
   EspecialidadeDestaqueModel(label: 'Neurologia', asset: 'neurologia.png'),
-  EspecialidadeDestaqueModel(label: 'Endocrinologia', asset: 'endocrinologia.png'),
-  EspecialidadeDestaqueModel(label: 'Gastroenterologia', asset: 'gastroenterologia.png'),
+  EspecialidadeDestaqueModel(
+    label: 'Endocrinologia',
+    asset: 'endocrinologia.png',
+  ),
+  EspecialidadeDestaqueModel(
+    label: 'Gastroenterologia',
+    asset: 'gastroenterologia.png',
+  ),
   EspecialidadeDestaqueModel(label: 'Urgência', asset: 'urgencia.png'),
   EspecialidadeDestaqueModel(label: 'Nutrição', asset: 'nutricao.png'),
   EspecialidadeDestaqueModel(label: 'Pneumologia', asset: 'pneumologia.png'),
@@ -85,10 +94,20 @@ const int resultCountMock = 30;
 /// Provedores (medicos) retornados na tela de Resultados da busca.
 const List<BuscaProvedorModel> provedoresBuscaMock = [
   BuscaProvedorModel(
-    id: 'p1', name: 'Dra. Helena Marques', role: 'Ortopedista',
-    address: 'Av. Santos Dumont, 1500 · Aldeota, Fortaleza', distanceKm: 2.4,
-    rating: 4.9, reviews: 252, sponsored: true, telehealth: false,
-    highlights: ['Aceita novos pacientes', 'Muito recomendado', 'Baixo tempo de espera'],
+    id: 'p1',
+    name: 'Dra. Helena Marques',
+    role: 'Ortopedista',
+    address: 'Av. Santos Dumont, 1500 · Aldeota, Fortaleza',
+    distanceKm: 2.4,
+    rating: 4.9,
+    reviews: 252,
+    sponsored: true,
+    telehealth: false,
+    highlights: [
+      'Aceita novos pacientes',
+      'Muito recomendado',
+      'Baixo tempo de espera',
+    ],
     photo: 'https://randomuser.me/api/portraits/women/68.jpg',
     availability: [
       DisponibilidadeDiaModel(label: '8 Fev', count: 0),
@@ -98,10 +117,19 @@ const List<BuscaProvedorModel> provedoresBuscaMock = [
     ],
   ),
   BuscaProvedorModel(
-    id: 'p2', name: 'Dr. Bruno Aragão', role: 'Medicina Esportiva',
-    address: 'R. Barbosa de Freitas, 900 · Meireles, Fortaleza', distanceKm: 3.1,
-    rating: 5.0, reviews: 112, telehealth: true,
-    highlights: ['Aceita novos pacientes', 'Atende por vídeo', 'Muito recomendado'],
+    id: 'p2',
+    name: 'Dr. Bruno Aragão',
+    role: 'Medicina Esportiva',
+    address: 'R. Barbosa de Freitas, 900 · Meireles, Fortaleza',
+    distanceKm: 3.1,
+    rating: 5.0,
+    reviews: 112,
+    telehealth: true,
+    highlights: [
+      'Aceita novos pacientes',
+      'Atende por vídeo',
+      'Muito recomendado',
+    ],
     photo: 'https://randomuser.me/api/portraits/men/75.jpg',
     availability: [
       DisponibilidadeDiaModel(label: '8 Fev', count: 5),
@@ -111,10 +139,19 @@ const List<BuscaProvedorModel> provedoresBuscaMock = [
     ],
   ),
   BuscaProvedorModel(
-    id: 'p3', name: 'Dr. Diego Macêdo', role: 'Ortopedista',
-    address: 'Av. Dom Luís, 300 · Aldeota, Fortaleza', distanceKm: 4.8,
-    rating: 5.0, reviews: 47, telehealth: false,
-    highlights: ['Aceita novos pacientes', 'Muito recomendado', 'Baixo tempo de espera'],
+    id: 'p3',
+    name: 'Dr. Diego Macêdo',
+    role: 'Ortopedista',
+    address: 'Av. Dom Luís, 300 · Aldeota, Fortaleza',
+    distanceKm: 4.8,
+    rating: 5.0,
+    reviews: 47,
+    telehealth: false,
+    highlights: [
+      'Aceita novos pacientes',
+      'Muito recomendado',
+      'Baixo tempo de espera',
+    ],
     photo: 'https://randomuser.me/api/portraits/men/32.jpg',
     availability: [
       DisponibilidadeDiaModel(label: '8 Fev', count: 3),
@@ -124,9 +161,14 @@ const List<BuscaProvedorModel> provedoresBuscaMock = [
     ],
   ),
   BuscaProvedorModel(
-    id: 'p4', name: 'Dra. Camila Souza', role: 'Fisioterapeuta',
-    address: 'R. Monsenhor Bruno, 1200 · Meireles, Fortaleza', distanceKm: 5.2,
-    rating: 4.8, reviews: 189, telehealth: true,
+    id: 'p4',
+    name: 'Dra. Camila Souza',
+    role: 'Fisioterapeuta',
+    address: 'R. Monsenhor Bruno, 1200 · Meireles, Fortaleza',
+    distanceKm: 5.2,
+    rating: 4.8,
+    reviews: 189,
+    telehealth: true,
     highlights: ['Aceita novos pacientes', 'Atende por vídeo'],
     photo: 'https://randomuser.me/api/portraits/women/44.jpg',
     availability: [
@@ -137,9 +179,14 @@ const List<BuscaProvedorModel> provedoresBuscaMock = [
     ],
   ),
   BuscaProvedorModel(
-    id: 'p5', name: 'Dr. Rafael Tavares', role: 'Ortopedista',
-    address: 'Av. Washington Soares, 800 · Edson Queiroz, Fortaleza', distanceKm: 7.6,
-    rating: 4.7, reviews: 76, telehealth: false,
+    id: 'p5',
+    name: 'Dr. Rafael Tavares',
+    role: 'Ortopedista',
+    address: 'Av. Washington Soares, 800 · Edson Queiroz, Fortaleza',
+    distanceKm: 7.6,
+    rating: 4.7,
+    reviews: 76,
+    telehealth: false,
     highlights: ['Aceita novos pacientes', 'Baixo tempo de espera'],
     photo: 'https://randomuser.me/api/portraits/men/52.jpg',
     availability: [

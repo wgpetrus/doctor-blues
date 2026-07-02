@@ -45,7 +45,9 @@ class DbluesSearchcard extends StatelessWidget {
                   },
                   child: Container(
                     height: AppSizes.searchRowHeight,
-                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s05),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.s05,
+                    ),
                     decoration: const BoxDecoration(
                       border: Border(
                         bottom: BorderSide(color: AppColors.borderStrong),

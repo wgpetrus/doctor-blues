@@ -33,91 +33,88 @@ class DbluesFilterpanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.find<HomeController>();
 
-    return Obx(
-      () {
-        final active_count = _activeFilterCount(controller);
-        final summary_label = _filterSummaryLabel(controller);
+    return Obx(() {
+      final active_count = _activeFilterCount(controller);
+      final summary_label = _filterSummaryLabel(controller);
 
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            GestureDetector(
-              onTap: controller.alternarFiltro,
-              child: Container(
-                height: AppSizes.searchRowHeight,
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s05),
-                decoration: BoxDecoration(
-                  color: AppColors.layer01,
-                  border: controller.filter_open.value
-                      ? Border.all(color: AppColors.brand60, width: 2)
-                      : Border(
-                    bottom: BorderSide(color: AppColors.borderStrong),
-                  ),
-                ),
-                child: Row(
-                  children: [
-                    Stack(
-                      clipBehavior: Clip.none,
-                      children: [
-                        const Icon(
-                          CarbonIcons.filter,
-                          size: 20,
-                          color: AppColors.textPrimary,
-                        ),
-                        if (active_count > 0)
-                          Positioned(
-                            top: -AppSpacing.s02,
-                            right: -AppSpacing.s02,
-                            child: Container(
-                              padding: const EdgeInsets.all(AppSpacing.s01),
-                              constraints: const BoxConstraints(
-                                minWidth: AppSizes.badgeMin,
-                                minHeight: AppSizes.badgeMin,
-                              ),
-                              decoration: const BoxDecoration(
-                                color: AppColors.brand60,
-                                shape: BoxShape.circle,
-                              ),
-                              child: Text(
-                                '$active_count',
-                                textAlign: TextAlign.center,
-                                style: Get.textTheme.labelSmall?.copyWith(
-                                  color: AppColors.textOnColor,
-                                  height: 1,
-                                ),
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          GestureDetector(
+            onTap: controller.alternarFiltro,
+            child: Container(
+              height: AppSizes.searchRowHeight,
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s05),
+              decoration: BoxDecoration(
+                color: AppColors.layer01,
+                border: controller.filter_open.value
+                    ? Border.all(color: AppColors.brand60, width: 2)
+                    : Border(bottom: BorderSide(color: AppColors.borderStrong)),
+              ),
+              child: Row(
+                children: [
+                  Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      const Icon(
+                        CarbonIcons.filter,
+                        size: 20,
+                        color: AppColors.textPrimary,
+                      ),
+                      if (active_count > 0)
+                        Positioned(
+                          top: -AppSpacing.s02,
+                          right: -AppSpacing.s02,
+                          child: Container(
+                            padding: const EdgeInsets.all(AppSpacing.s01),
+                            constraints: const BoxConstraints(
+                              minWidth: AppSizes.badgeMin,
+                              minHeight: AppSizes.badgeMin,
+                            ),
+                            decoration: const BoxDecoration(
+                              color: AppColors.brand60,
+                              shape: BoxShape.circle,
+                            ),
+                            child: Text(
+                              '$active_count',
+                              textAlign: TextAlign.center,
+                              style: Get.textTheme.labelSmall?.copyWith(
+                                color: AppColors.textOnColor,
+                                height: 1,
                               ),
                             ),
                           ),
-                      ],
-                    ),
-                    const SizedBox(width: AppSpacing.s03),
-                    Expanded(
-                      child: Text(
-                        summary_label,
-                        overflow: TextOverflow.ellipsis,
-                        style: Get.textTheme.bodyMedium?.copyWith(
-                          color: active_count > 0
-                              ? AppColors.textPrimary
-                              : AppColors.textPlaceholder,
                         ),
+                    ],
+                  ),
+                  const SizedBox(width: AppSpacing.s03),
+                  Expanded(
+                    child: Text(
+                      summary_label,
+                      overflow: TextOverflow.ellipsis,
+                      style: Get.textTheme.bodyMedium?.copyWith(
+                        color: active_count > 0
+                            ? AppColors.textPrimary
+                            : AppColors.textPlaceholder,
                       ),
                     ),
-                    Icon(
-                      controller.filter_open.value
-                          ? CarbonIcons.chevron_up
-                          : CarbonIcons.chevron_down,
-                      size: 16,
-                      color: AppColors.textSecondary,
-                    ),
-                  ],
-                ),
+                  ),
+                  Icon(
+                    controller.filter_open.value
+                        ? CarbonIcons.chevron_up
+                        : CarbonIcons.chevron_down,
+                    size: 16,
+                    color: AppColors.textSecondary,
+                  ),
+                ],
               ),
             ),
-            if (controller.filter_open.value) _buildPanel(controller, active_count),
-          ],
-        );
-      },
-    );
+          ),
+          if (controller.filter_open.value)
+            _buildPanel(controller, active_count),
+        ],
+      );
+    });
   }
 
   Widget _buildPanel(HomeController controller, int active_count) {
@@ -137,10 +134,7 @@ class DbluesFilterpanel extends StatelessWidget {
               selectedId: controller.quando_id.value,
               onSelect: controller.selecionarQuando,
             ),
-            const Divider(
-              color: AppColors.borderSubtle,
-              height: 1,
-            ),
+            const Divider(color: AppColors.borderSubtle, height: 1),
             const SizedBox(height: AppSpacing.s03),
             _buildSection(
               label: 'Convênio',

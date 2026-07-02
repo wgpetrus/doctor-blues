@@ -1,4 +1,6 @@
 import 'package:get/get.dart';
+import '../busca/localizacao/localizacao_view.dart';
+import '../busca/pesquisar/pesquisar_view.dart';
 
 /// Gerencia estado e fluxo da tela Home (Explorar).
 class HomeController extends GetxController {
@@ -33,19 +35,21 @@ class HomeController extends GetxController {
   }
 
   void abrirBusca() {
-    // TODO: navegar para tela Pesquisar (Get.to)
+    Get.to(() => const PesquisarView());
   }
 
   void verResultados() {
-    // TODO: navegar para Pesquisar/Resultados com modo e filtros ativos
+    // TODO: passar modo_index, quando_id e convenio_id para o fluxo de busca
+    Get.to(() => const PesquisarView());
   }
 
   void abrirEspecialidade(String label) {
-    // TODO: navegar para Localização passando a especialidade selecionada
+    // TODO: passar especialidade e filtros ativos para LocalizacaoController
+    Get.to(() => const LocalizacaoView());
   }
 
   void verTodasEspecialidades() {
-    // TODO: navegar para tela Pesquisar
+    Get.to(() => const PesquisarView());
   }
 
   void abrirProfissional(String id) {
