@@ -243,14 +243,14 @@ class ResultadosView extends StatelessWidget {
               const SizedBox(height: AppSpacing.s05),
               LayoutBuilder(
                 builder: (context, constraints) {
-                  final chipWidth =
+                  final chip_width =
                       (constraints.maxWidth - AppSpacing.s03 * 3) / 4;
                   return Wrap(
                     spacing: AppSpacing.s03,
                     runSpacing: AppSpacing.s03,
                     children: p.availability.map((d) {
                       return SizedBox(
-                        width: chipWidth,
+                        width: chip_width,
                         child: DbluesAvailchip(
                           day: d,
                           onTap: () => controller.abrirProfissional(p.id),

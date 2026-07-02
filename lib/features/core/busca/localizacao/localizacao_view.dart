@@ -57,7 +57,7 @@ class LocalizacaoView extends StatelessWidget {
     return _buildLocationOption(
       icon: CarbonIcons.location_current,
       label: 'Usar localização atual',
-      isMuted: true,
+      is_muted: true,
       onTap: () => controller.selecionarLocalizacao('Localização atual'),
     );
   }
@@ -79,7 +79,7 @@ class LocalizacaoView extends StatelessWidget {
           (s) => _buildLocationOption(
             icon: CarbonIcons.map,
             label: s,
-            isMuted: true,
+            is_muted: true,
             onTap: () => controller.selecionarLocalizacao(s),
           ),
         )
@@ -90,7 +90,7 @@ class LocalizacaoView extends StatelessWidget {
     required IconData icon,
     required String label,
     required VoidCallback onTap,
-    bool isMuted = false,
+    bool is_muted = false,
   }) {
     return GestureDetector(
       onTap: onTap,
@@ -109,13 +109,13 @@ class LocalizacaoView extends StatelessWidget {
               width: 32,
               height: 32,
               decoration: BoxDecoration(
-                color: isMuted ? null : AppColors.brand10,
+                color: is_muted ? null : AppColors.brand10,
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 icon,
                 size: 16,
-                color: isMuted ? AppColors.textSecondary : AppColors.brand60,
+                color: is_muted ? AppColors.textSecondary : AppColors.brand60,
               ),
             ),
             const SizedBox(width: AppSpacing.s04),
