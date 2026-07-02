@@ -69,7 +69,9 @@ CustomInput ✅
 
 Padrão:
 
-fluent_ui
+supa_carbon_icons (Carbon Design System)
+
+Usar CarbonIcons.* — alinhado ao protótipo web (CarbonIcon).
 
 Não adicionar outros pacotes de ícones sem necessidade real.
 

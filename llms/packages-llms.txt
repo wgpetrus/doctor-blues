@@ -21,10 +21,13 @@ flutter_svg
 → Usar: SvgPicture.asset() para todos os SVGs do projeto.
 → Nunca usar: Image.asset() para arquivos .svg.
 
-fluentui_system_icons
-→ Ícones padrão do projeto.
-→ Usar: FluentIcons.nome_tamanho_estilo (ex: FluentIcons.arrow_left_24_regular).
-→ Nunca usar: Icons.* do Material ou outros pacotes de ícones.
+supa_carbon_icons
+→ Ícones padrão do projeto (Carbon Design System — alinhado ao protótipo web).
+→ Usar: CarbonIcons.nome_icone (ex: CarbonIcons.search, CarbonIcons.arrow_right).
+→ Import: package:supa_carbon_icons/supa_carbon_icons.dart
+→ Dependência via Git (fork compatível com Flutter 3.44+ / IconData final).
+→ pub.dev 0.2.0 não funciona no Flutter 3.44+ — usar git até upstream publicar correção.
+→ Nunca usar: Icons.* do Material, FluentIcons ou outros pacotes de ícones.
 
 wolt_modal_sheet
 → Bottom sheets padrão do projeto.
@@ -52,7 +55,7 @@ SnackbarService.info('Exportar backup em desenvolvimento');
 SnackbarService.emDesenvolvimento();
 
 Regras:
-* Controllers disparam o SnackbarService — nunca a View.
+* View dispara o SnackbarService — nunca o Controller (ver arquitetura-llms.txt).
 * Mensagens devem ser claras, curtas e em português.
 * Preferir SnackbarService para feedback; reservar awesome_dialog para confirmações e ações destrutivas.
 

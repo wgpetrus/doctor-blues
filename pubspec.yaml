@@ -7,13 +7,19 @@ environment:
   sdk: ^3.12.1
 
 dependencies:
-  fluentui_system_icons: ^1.1.273
   flutter:
     sdk: flutter
   flutter_svg: ^2.3.0
   fluttertoast: ^9.1.0
   get: ^4.7.3
   mask_text_input_formatter: ^2.9.0
+
+  #quando o upstream publicar uma versão no pub.dev compatível com Flutter 3.44+, voltar para supa_carbon_icons: ^x.y.z sem a dependência Git.
+  supa_carbon_icons:
+    git:
+      url: https://github.com/msflt/carbon-icons.git
+      ref: cf2e2a57ab52e5691a64ade5909c1b2a784e726c
+
   uuid: ^4.5.3
   wolt_modal_sheet: ^0.11.0
 
@@ -24,3 +30,23 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+  assets:
+    - lib/assets/images/
+    - lib/assets/images/especialidades/
+
+  fonts:
+    - family: IBMPlexSans
+      fonts:
+        - asset: lib/assets/fonts/IBMPlexSans-Regular.ttf
+          weight: 400
+        - asset: lib/assets/fonts/IBMPlexSans-Medium.ttf
+          weight: 500
+        - asset: lib/assets/fonts/IBMPlexSans-SemiBold.ttf
+          weight: 600
+        - asset: lib/assets/fonts/IBMPlexSans-Bold.ttf
+          weight: 700
+    - family: IBMPlexMono
+      fonts:
+        - asset: lib/assets/fonts/IBMPlexMono-Regular.ttf
+          weight: 400

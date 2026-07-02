@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'app_routes.dart';
+import 'app_theme.dart';
+
 void main() {
   runApp(const MainApp());
 }
@@ -12,21 +15,9 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       title: 'Doctor Blues',
-      theme: ThemeData(useMaterial3: true),
-      home: const _BootstrapView(),
-    );
-  }
-}
-
-class _BootstrapView extends StatelessWidget {
-  const _BootstrapView();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Text('Doctor Blues'),
-      ),
+      theme: AppTheme.light,
+      initialRoute: AppRoutes.initial,
+      getPages: AppRoutes.pages,
     );
   }
 }
