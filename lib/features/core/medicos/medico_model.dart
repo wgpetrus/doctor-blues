@@ -83,8 +83,57 @@ class AvaliacaoModel {
   }
 }
 
+/// Resumo público do médico exibido no hero da tela de detalhes.
+class MedicoResumoModel {
+  final String id;
+  final String name;
+  final String role;
+  final String address;
+  final double rating;
+  final int reviews;
+  final String photo;
+  final bool telehealth;
+
+  const MedicoResumoModel({
+    required this.id,
+    required this.name,
+    required this.role,
+    required this.address,
+    required this.rating,
+    required this.reviews,
+    required this.photo,
+    this.telehealth = false,
+  });
+
+  factory MedicoResumoModel.fromMap(Map<String, dynamic> map) {
+    return MedicoResumoModel(
+      id: map['id'] ?? '',
+      name: map['name'] ?? '',
+      role: map['role'] ?? '',
+      address: map['address'] ?? '',
+      rating: (map['rating'] ?? 0).toDouble(),
+      reviews: map['reviews'] ?? 0,
+      photo: map['photo'] ?? '',
+      telehealth: map['telehealth'] ?? false,
+    );
+  }
+
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'name': name,
+      'role': role,
+      'address': address,
+      'rating': rating,
+      'reviews': reviews,
+      'photo': photo,
+      'telehealth': telehealth,
+    };
+  }
+}
+
 /// Perfil publico do medico (tela de agendamento do paciente).
-class PerfilMedicoModel {
+class MedicoModel {
   final String id;
   final String bio;
   final bool acceptingNewPatients;
@@ -102,7 +151,7 @@ class PerfilMedicoModel {
   final List<GrupoHorarioModel> slots;
   final List<AvaliacaoModel> reviews;
 
-  const PerfilMedicoModel({
+  const MedicoModel({
     required this.id,
     required this.bio,
     required this.acceptingNewPatients,
@@ -121,8 +170,8 @@ class PerfilMedicoModel {
     required this.reviews,
   });
 
-  factory PerfilMedicoModel.fromMap(Map<String, dynamic> map) {
-    return PerfilMedicoModel(
+  factory MedicoModel.fromMap(Map<String, dynamic> map) {
+    return MedicoModel(
       id: map['id'] ?? '',
       bio: map['bio'] ?? '',
       acceptingNewPatients: map['acceptingNewPatients'] ?? false,

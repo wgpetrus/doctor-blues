@@ -1,9 +1,9 @@
-import '../models/perfilmedico_model.dart';
+import '../../features/core/medicos/medico_model.dart';
 
 /// Perfis publicos dos medicos, indexados por id (usados no agendamento).
 /// Os ids p1..p5 vem dos resultados da busca; 1..5 dos recomendados no Dashboard.
-const Map<String, PerfilMedicoModel> perfilMedicoMock = {
-  'p1': PerfilMedicoModel(
+const Map<String, MedicoModel> medicoMock = {
+  'p1': MedicoModel(
     id: 'p1',
     bio:
         'Especialista em ortopedia com foco em lesões esportivas e reabilitação. Atende adultos e atletas amadores, com abordagem conservadora sempre que possível.',
@@ -87,7 +87,7 @@ const Map<String, PerfilMedicoModel> perfilMedicoMock = {
       ),
     ],
   ),
-  'p2': PerfilMedicoModel(
+  'p2': MedicoModel(
     id: 'p2',
     bio:
         'Médico especializado em medicina esportiva, com experiência em acompanhamento de atletas de alto rendimento e reabilitação pós-lesão.',
@@ -146,7 +146,7 @@ const Map<String, PerfilMedicoModel> perfilMedicoMock = {
       ),
     ],
   ),
-  'p3': PerfilMedicoModel(
+  'p3': MedicoModel(
     id: 'p3',
     bio:
         'Ortopedista com atuação em cirurgia de joelho e quadril, priorizando tratamentos minimamente invasivos.',
@@ -201,7 +201,7 @@ const Map<String, PerfilMedicoModel> perfilMedicoMock = {
       ),
     ],
   ),
-  'p4': PerfilMedicoModel(
+  'p4': MedicoModel(
     id: 'p4',
     bio:
         'Fisioterapeuta com foco em reabilitação ortopédica e recuperação funcional pós-cirúrgica.',
@@ -255,7 +255,7 @@ const Map<String, PerfilMedicoModel> perfilMedicoMock = {
       ),
     ],
   ),
-  'p5': PerfilMedicoModel(
+  'p5': MedicoModel(
     id: 'p5',
     bio:
         'Ortopedista clínico-geral, com atendimento humanizado voltado a lesões do dia a dia e acompanhamento contínuo.',
@@ -307,7 +307,7 @@ const Map<String, PerfilMedicoModel> perfilMedicoMock = {
       ),
     ],
   ),
-  '1': PerfilMedicoModel(
+  '1': MedicoModel(
     id: '1',
     bio:
         'Clínico geral com atendimento humanizado, focado em prevenção e acompanhamento contínuo da saúde do paciente.',
@@ -357,7 +357,7 @@ const Map<String, PerfilMedicoModel> perfilMedicoMock = {
       ),
     ],
   ),
-  '2': PerfilMedicoModel(
+  '2': MedicoModel(
     id: '2',
     bio:
         'Pediatra dedicada ao acompanhamento do crescimento e desenvolvimento infantil, do recém-nascido à adolescência.',
@@ -408,7 +408,7 @@ const Map<String, PerfilMedicoModel> perfilMedicoMock = {
       ),
     ],
   ),
-  '3': PerfilMedicoModel(
+  '3': MedicoModel(
     id: '3',
     bio:
         'Ortopedista com experiência em traumatologia e tratamento de lesões articulares e musculares.',
@@ -459,7 +459,7 @@ const Map<String, PerfilMedicoModel> perfilMedicoMock = {
       ),
     ],
   ),
-  '4': PerfilMedicoModel(
+  '4': MedicoModel(
     id: '4',
     bio:
         'Dermatologista com atuação em dermatologia clínica e estética, com foco em cuidados personalizados.',
@@ -508,7 +508,7 @@ const Map<String, PerfilMedicoModel> perfilMedicoMock = {
       ),
     ],
   ),
-  '5': PerfilMedicoModel(
+  '5': MedicoModel(
     id: '5',
     bio:
         'Ginecologista com abordagem acolhedora, dedicada à saúde da mulher em todas as fases da vida.',

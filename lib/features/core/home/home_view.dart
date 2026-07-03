@@ -226,10 +226,7 @@ class HomeView extends StatelessWidget {
                   reviews: profissional.reviews,
                   photo: profissional.photo,
                   telehealth: profissional.telehealth,
-                  onTap: () {
-                    controller.abrirProfissional(profissional.id);
-                    SnackbarService.emDesenvolvimento();
-                  },
+                  onTap: () => controller.abrirProfissional(profissional.id),
                 ),
               );
             },

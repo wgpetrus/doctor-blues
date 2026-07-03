@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import '../busca/localizacao/localizacao_view.dart';
 import '../busca/pesquisar/pesquisar_view.dart';
+import '../medicos/detalhesmedico/detalhesmedico_view.dart';
 
 /// Gerencia estado e fluxo da tela Home (Explorar).
 class HomeController extends GetxController {
@@ -53,6 +54,6 @@ class HomeController extends GetxController {
   }
 
   void abrirProfissional(String id) {
-    // TODO: navegar para Detalhes do médico (Get.to)
+    Get.to(() => DetalhesmedicoView(medico_id: id));
   }
 }
