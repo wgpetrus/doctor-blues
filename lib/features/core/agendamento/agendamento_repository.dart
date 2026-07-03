@@ -1,4 +1,4 @@
-import '../../../data/models/consulta_model.dart';
+import '../consultas/consulta_model.dart';
 import 'agendamentopaciente_model.dart';
 
 /// Integrações de backend do fluxo de agendamento do paciente.

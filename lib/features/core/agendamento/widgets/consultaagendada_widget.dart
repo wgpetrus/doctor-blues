@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../app_theme.dart';
-import '../../../../core/helpers/snackbar_service.dart';
 import '../../medicos/detalhesmedico/detalhesmedico_controller.dart';
 import 'agendamentomodal_widget.dart';
 
@@ -25,7 +24,6 @@ class DbluesConsultaagendada extends StatelessWidget {
             primary: true,
             onTap: () {
               controller.verAgenda();
-              SnackbarService.emDesenvolvimento();
             },
           ),
         ],

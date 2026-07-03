@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import '../../../../../data/mocks/busca_mock.dart';
 import '../../../../../data/mocks/profissionais_mock.dart';
 import '../../../../../data/mocks/perfilmedico_mock.dart';
+import '../../consultas/listaconsultas/listaconsultas_view.dart';
 import '../medico_model.dart';
 
 /// Gerencia estado e fluxo da tela de detalhes do médico.
@@ -138,8 +139,8 @@ class DetalhesmedicoController extends GetxController {
   void fecharAgendado() => agendado.value = false;
 
   void verAgenda() {
-    // TODO: navegar para ConsultasView
     fecharAgendado();
+    Get.off(() => const ListaconsultasView());
   }
 
   bool get slot_aberto => slot_data.value != null && slot_hora.value != null;

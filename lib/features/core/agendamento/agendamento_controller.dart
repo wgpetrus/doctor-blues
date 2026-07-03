@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 
-import '../../../data/models/consulta_model.dart';
+import '../../../app_routes.dart';
+import '../consultas/consulta_model.dart';
 import 'agendamentopaciente_model.dart';
 import 'agendamento_repository.dart';
 
@@ -68,7 +69,7 @@ class AgendamentoController extends GetxController {
   }
 
   void verAgenda() {
-    // TODO: navegar para ConsultasView
+    Get.offAllNamed(AppRoutes.home, arguments: {'tab': 1});
   }
 
   @override

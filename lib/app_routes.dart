@@ -21,6 +21,6 @@ abstract final class AppRoutes {
     // GetPage(name: wrapper, page: SplashView.new),
     // TODO: registrar fluxo de auth em [auth] quando feature auth existir
     // GetPage(name: auth, page: AuthView.new),
-    GetPage(name: home, page: HomeView.new),
+    GetPage(name: home, page: () => const HomeView()),
   ];
 }
