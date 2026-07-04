@@ -20,6 +20,7 @@ dependencies:
       url: https://github.com/msflt/carbon-icons.git
       ref: cf2e2a57ab52e5691a64ade5909c1b2a784e726c
 
+  persistent_bottom_nav_bar: ^6.2.1
   uuid: ^4.5.3
   wolt_modal_sheet: ^0.11.0
 

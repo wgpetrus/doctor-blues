@@ -86,6 +86,8 @@ abstract final class AppSizes {
   static const avatarMd = 72.0;
   static const specIcon = 40.0;
   static const badgeMin = 16.0;
+
+  static double? get iconSize => null;
 }
 
 /// Raios de borda — protótipo Carbon usa cantos retos; `full` para avatares.

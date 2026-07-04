@@ -1,26 +1,26 @@
-import '../models/guia_model.dart';
+import '../../features/inner/meuguia/guia_model.dart';
 
 /// Medicamentos prescritos exibidos em "Meu Guia".
 const List<GuiaItemModel> guiaMedsMock = [
   GuiaItemModel(
     id: 'm1',
-    time: '08:00',
-    title: 'Ibuprofeno 600mg',
-    sub: '1 comprimido · após o café',
+    horario: '08:00',
+    titulo: 'Ibuprofeno 600mg',
+    subtitulo: '1 comprimido · após o café',
     kind: GuiaKind.med,
-    days: [],
+    dias: [],
     source: 'professional',
-    prescribedBy: 'Dra. Helena Marques',
+    prescrito_por: 'Dra. Helena Marques',
   ),
   GuiaItemModel(
     id: 'm2',
-    time: '20:00',
-    title: 'Ibuprofeno 600mg',
-    sub: '1 comprimido · após o jantar',
+    horario: '20:00',
+    titulo: 'Ibuprofeno 600mg',
+    subtitulo: '1 comprimido · após o jantar',
     kind: GuiaKind.med,
-    days: [],
+    dias: [],
     source: 'professional',
-    prescribedBy: 'Dra. Helena Marques',
+    prescrito_por: 'Dra. Helena Marques',
   ),
 ];
 
@@ -28,43 +28,43 @@ const List<GuiaItemModel> guiaMedsMock = [
 const List<GuiaItemModel> guiaRotinaMock = [
   GuiaItemModel(
     id: 'r1',
-    time: '07:00',
-    title: 'Caminhada',
-    sub: '30 min · ritmo leve',
+    horario: '07:00',
+    titulo: 'Caminhada',
+    subtitulo: '30 min · ritmo leve',
     kind: GuiaKind.activity,
-    days: [],
+    dias: [],
     source: 'user',
   ),
   GuiaItemModel(
     id: 'r2',
-    time: '08:30',
-    title: 'Glicemia em jejum',
-    sub: 'Medir e anotar',
+    horario: '08:30',
+    titulo: 'Glicemia em jejum',
+    subtitulo: 'Medir e anotar',
     kind: GuiaKind.measure,
-    days: [],
+    dias: [],
     source: 'user',
   ),
   GuiaItemModel(
     id: 'r3',
-    time: '12:00',
-    title: 'Beber 2L de água',
-    sub: 'Ao longo do dia',
+    horario: '12:00',
+    titulo: 'Beber 2L de água',
+    subtitulo: 'Ao longo do dia',
     kind: GuiaKind.habito,
-    days: [],
+    dias: [],
     source: 'user',
   ),
   GuiaItemModel(
     id: 'r4',
-    time: '22:00',
-    title: 'Alongamento',
-    sub: '10 min antes de dormir',
+    horario: '22:00',
+    titulo: 'Alongamento',
+    subtitulo: '10 min antes de dormir',
     kind: GuiaKind.activity,
-    days: [],
+    dias: [],
     source: 'user',
   ),
 ];
 
 /// Conclusoes iniciais (chave "id:YYYY-MM-DD") — alguns itens ja marcados hoje.
-Set<String> guiaCompletionsIniciais(String todayKey) {
-  return {'m1:$todayKey', 'r1:$todayKey'};
+Set<String> guiaCompletionsIniciais(String today_key) {
+  return {'m1:$today_key', 'r1:$today_key'};
 }

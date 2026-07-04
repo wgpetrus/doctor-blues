@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 
 import '../../../app_routes.dart';
+import '../../../core/widgets/dblues_bottomnav.dart';
 import '../consultas/consulta_model.dart';
 import 'agendamentopaciente_model.dart';
 import 'agendamento_repository.dart';
@@ -69,7 +70,10 @@ class AgendamentoController extends GetxController {
   }
 
   void verAgenda() {
-    Get.offAllNamed(AppRoutes.home, arguments: {'tab': 1});
+    Get.offAllNamed(
+      AppRoutes.home,
+      arguments: {'tab': BottomNavTab.consultas},
+    );
   }
 
   @override
