@@ -41,6 +41,8 @@ abstract final class AppColors {
   static const danger = Color(0xFFDA1E28);
   static const dangerBg = Color(0xFFFFF1F1);
   static const dangerHover = Color(0xFFBA1B23);
+  static const dangerBorder = Color(0xFFF0D4CD);
+  static const dangerText = Color(0xFFB15A45);
   static const info = Color(0xFF0F62FE);
   static const infoBg = Color(0xFFEDF5FF);
 

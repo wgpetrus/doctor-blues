@@ -1,25 +1,302 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 
-import '../../../app_theme.dart';
+import '../../../../app_theme.dart';
+import 'perfil_controller.dart';
+import 'widgets/configidcard_widget.dart';
+import 'widgets/configmodal_widget.dart';
+import 'widgets/configrow_widget.dart';
+import 'widgets/configsection_widget.dart';
+import 'widgets/configsheet_widget.dart';
 
-/// Tela Perfil — placeholder ate a feature ser implementada.
+/// Tela de configuracoes do paciente.
 class PerfilView extends StatelessWidget {
   const PerfilView({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.find<PerfilController>();
+
     return Scaffold(
       backgroundColor: AppColors.bg,
-      body: SafeArea(
-        child: Center(
-          child: Text(
-            'Perfil',
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  color: AppColors.textSecondary,
-                ),
+      body: Stack(
+        children: [
+          SafeArea(
+            bottom: false,
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.only(bottom: AppSpacing.s07),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _buildHeader(),
+                  Obx(
+                    () => DbluesConfigIdCard(
+                      nome: controller.usuario.value.nome,
+                      email: controller.usuario.value.email,
+                      onEdit: controller.editarPerfil,
+                    ),
+                  ),
+                  Obx(() => _buildConta(controller)),
+                  _buildSuporte(controller),
+                  _buildLegal(controller),
+                  _buildExcluir(controller),
+                  _buildFooter(controller),
+                ],
+              ),
+            ),
           ),
+          Obx(() => _buildOverlay(controller)),
+          Obx(() => _buildExcluirSheet(controller)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHeader() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.s05,
+        AppSpacing.s05,
+        AppSpacing.s05,
+        AppSpacing.s04,
+      ),
+      decoration: const BoxDecoration(
+        color: AppColors.layer01,
+        border: Border(bottom: BorderSide(color: AppColors.borderSubtle)),
+      ),
+      child: Text(
+        'Perfil',
+        style: Get.textTheme.displaySmall?.copyWith(
+          fontSize: 22,
+          letterSpacing: -0.1,
         ),
       ),
+    );
+  }
+
+  Widget _buildConta(PerfilController controller) {
+    return DbluesConfigSection(
+      title: 'Conta',
+      children: [
+        DbluesConfigRow(
+          icon: CarbonIcons.user,
+          label: 'Dados da conta',
+          onTap: controller.editarPerfil,
+        ),
+        DbluesConfigRow(
+          icon: CarbonIcons.notification,
+          label: 'Notificações',
+          isToggle: true,
+          toggleValue: controller.notificacoes.value,
+          onToggle: (_) => controller.toggleNotificacoes(),
+        ),
+        DbluesConfigRow(
+          icon: CarbonIcons.calendar,
+          label: 'Sincronizar com calendário',
+          isToggle: true,
+          toggleValue: controller.sync_calendario.value,
+          onToggle: (_) => controller.toggleSyncCalendario(),
+        ),
+        DbluesConfigRow(
+          icon: CarbonIcons.password,
+          label: 'Login e segurança',
+          isLast: true,
+          onTap: () => controller.abrirEmBreve('Login e segurança'),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSuporte(PerfilController controller) {
+    return DbluesConfigSection(
+      title: 'Suporte',
+      children: [
+        DbluesConfigRow(
+          icon: CarbonIcons.chat,
+          label: 'Fale conosco',
+          onTap: () => controller.abrirEmBreve('Fale conosco'),
+        ),
+        DbluesConfigRow(
+          icon: CarbonIcons.face_satisfied,
+          label: 'Enviar feedback',
+          onTap: () => controller.abrirEmBreve('Enviar feedback'),
+        ),
+        DbluesConfigRow(
+          icon: CarbonIcons.share,
+          label: 'Compartilhar o DoctorBlues',
+          onTap: () => controller.abrirEmBreve('Compartilhar'),
+        ),
+        DbluesConfigRow(
+          icon: CarbonIcons.information,
+          label: 'Sobre',
+          isLast: true,
+          onTap: controller.abrirSobre,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildLegal(PerfilController controller) {
+    return DbluesConfigSection(
+      title: 'Legal',
+      children: [
+        DbluesConfigRow(
+          icon: CarbonIcons.document,
+          label: 'Termos de uso',
+          onTap: controller.abrirTermos,
+        ),
+        DbluesConfigRow(
+          icon: CarbonIcons.security,
+          label: 'Política de privacidade',
+          onTap: controller.abrirPrivacidade,
+        ),
+        DbluesConfigRow(
+          icon: CarbonIcons.settings_adjust,
+          label: 'Preferências de privacidade',
+          isLast: true,
+          onTap: () => controller.abrirEmBreve('Preferências de privacidade'),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildExcluir(PerfilController controller) {
+    return DbluesConfigSection(
+      children: [
+        DbluesConfigRow(
+          icon: CarbonIcons.trash_can,
+          label: 'Excluir minha conta',
+          isDanger: true,
+          isLast: true,
+          onTap: controller.abrirExcluirConta,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildFooter(PerfilController controller) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.s05,
+        AppSpacing.s06,
+        AppSpacing.s05,
+        0,
+      ),
+      child: Column(
+        children: [
+          GestureDetector(
+            onTap: controller.abrirLogout,
+            child: Container(
+              width: double.infinity,
+              constraints: const BoxConstraints(minHeight: 48),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: AppColors.layer01,
+                border: Border.all(color: AppColors.dangerBorder),
+              ),
+              child: Text(
+                'Sair da conta',
+                style: Get.textTheme.labelLarge?.copyWith(
+                  color: AppColors.dangerText,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.s05),
+          Text(
+            'DoctorBlues · v1.0.0',
+            style: Get.textTheme.labelSmall?.copyWith(
+              color: AppColors.textPlaceholder,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildOverlay(PerfilController controller) {
+    final modal = controller.modal_aberto.value;
+    if (modal == null) return const SizedBox.shrink();
+
+    if (modal == PerfilModal.emBreve) {
+      return DbluesConfigModal(
+        label: 'Em breve',
+        title: controller.nome_feature.value,
+        onClose: controller.fecharModal,
+        acoes: [
+          ConfigModalAcao(
+            label: 'Entendi',
+            estilo: ConfigModalEstilo.primario,
+            onTap: controller.fecharModal,
+          ),
+        ],
+        child: Text(
+          'Esta seção estará disponível em uma próxima atualização.',
+          style: Get.textTheme.bodyMedium?.copyWith(
+            color: AppColors.textSecondary,
+          ),
+        ),
+      );
+    }
+
+    if (modal == PerfilModal.logout) {
+      return DbluesConfigModal(
+        label: 'Conta',
+        title: 'Sair da conta?',
+        onClose: controller.fecharModal,
+        acoes: [
+          ConfigModalAcao(
+            label: 'Cancelar',
+            onTap: controller.fecharModal,
+          ),
+          ConfigModalAcao(
+            label: 'Sair',
+            estilo: ConfigModalEstilo.primario,
+            onTap: controller.sairDaConta,
+          ),
+        ],
+        child: Text(
+          'Você precisará entrar novamente com seu e-mail e senha para acessar o DoctorBlues.',
+          style: Get.textTheme.bodyMedium?.copyWith(
+            color: AppColors.textSecondary,
+          ),
+        ),
+      );
+    }
+
+    return DbluesConfigModal(
+      label: 'DoctorBlues',
+      title: controller.tituloLegal(modal),
+      onClose: controller.fecharModal,
+      acoes: [
+        ConfigModalAcao(
+          label: 'Fechar',
+          estilo: ConfigModalEstilo.primario,
+          onTap: controller.fecharModal,
+        ),
+      ],
+      child: Text(
+        controller.corpoLegal(modal),
+        style: Get.textTheme.bodyMedium?.copyWith(
+          color: AppColors.textSecondary,
+          height: 1.6,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildExcluirSheet(PerfilController controller) {
+    return DbluesConfigSheet(
+      isOpen: controller.modal_aberto.value == PerfilModal.excluirConta,
+      onClose: controller.fecharModal,
+      onConfirm: controller.excluirConta,
+      title: 'Deseja excluir permanentemente sua conta?',
+      description:
+          'Ao fazer isso, você não poderá mais agendar consultas nem ver seu histórico de atendimentos. Deseja continuar?',
+      confirmLabel: 'Excluir minha conta',
     );
   }
 }

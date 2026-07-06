@@ -35,34 +35,6 @@ class UsuarioModel {
   }
 }
 
-/// Item do checklist de preparo exibido no detalhe da consulta.
-class ChecklistItemModel {
-  final String id;
-  final String label;
-  final String sub;
-  final bool done;
-
-  const ChecklistItemModel({
-    required this.id,
-    required this.label,
-    required this.sub,
-    this.done = false,
-  });
-
-  factory ChecklistItemModel.fromMap(Map<String, dynamic> map) {
-    return ChecklistItemModel(
-      id: map['id'] ?? '',
-      label: map['label'] ?? '',
-      sub: map['sub'] ?? '',
-      done: map['done'] ?? false,
-    );
-  }
-
-  Map<String, dynamic> toMap() {
-    return {'id': id, 'label': label, 'sub': sub, 'done': done};
-  }
-}
-
 /// Texto legal/institucional exibido no Perfil (termos, privacidade, sobre).
 class TextoLegalModel {
   final String title;

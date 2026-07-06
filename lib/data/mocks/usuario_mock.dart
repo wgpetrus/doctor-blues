@@ -1,4 +1,4 @@
-import '../models/usuario_model.dart';
+import '../../features/inner/perfil/perfil_model.dart';
 
 /// Usuario logado no app (paciente) — mock estatico do prototipo.
 const UsuarioModel usuarioMock = UsuarioModel(
@@ -8,28 +8,6 @@ const UsuarioModel usuarioMock = UsuarioModel(
   sexo: 'F',
   nascimento: '15/02/1995',
 );
-
-/// Checklist de preparo exibido no detalhe da consulta futura.
-const List<ChecklistItemModel> consultaChecklistMock = [
-  ChecklistItemModel(
-    id: 'convenio',
-    label: 'Adicione seu convênio',
-    sub: 'Menos de 1 minuto',
-    done: false,
-  ),
-  ChecklistItemModel(
-    id: 'doc',
-    label: 'Envie foto do seu documento',
-    sub: 'Menos de 1 minuto',
-    done: false,
-  ),
-  ChecklistItemModel(
-    id: 'forms',
-    label: 'Preencha os formulários',
-    sub: '5–10 minutos',
-    done: false,
-  ),
-];
 
 /// Textos legais/institucionais exibidos no Perfil.
 const Map<String, TextoLegalModel> textosLegaisMock = {

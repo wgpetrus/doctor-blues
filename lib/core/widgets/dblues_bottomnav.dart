@@ -9,6 +9,7 @@ import '../../features/core/home/home_view.dart';
 import '../../features/inner/meuguia/guia_controller.dart';
 import '../../features/inner/meuguia/guia_view.dart';
 import '../../features/inner/meuguia/widgets/adicionarguia_widget.dart';
+import '../../features/inner/perfil/perfil_controller.dart';
 import '../../features/inner/perfil/perfil_view.dart';
 import '../../features/inner/prescricoes/prescricoes_view.dart';
 
@@ -79,6 +80,7 @@ class _DbluesBottomNavViewState extends State<DbluesBottomNavView> {
     super.initState();
     _tabController = PersistentTabController(initialIndex: _initialTabIndex());
     Get.put(GuiaController());
+    Get.put(PerfilController());
   }
 
   int _initialTabIndex() {
@@ -98,26 +100,31 @@ class _DbluesBottomNavViewState extends State<DbluesBottomNavView> {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        PersistentTabView(
-          context,
-          controller: _tabController,
-          screens: _screens,
-          items: _items,
-          navBarStyle: NavBarStyle.style3,
-          navBarHeight: AppSizes.bottomNavHeight,
-          backgroundColor: AppColors.layer01,
-          confineToSafeArea: true,
-          popBehaviorOnSelectedNavBarItemPress: PopBehavior.all,
-          handleAndroidBackButtonPress: true,
-          resizeToAvoidBottomInset: true,
-          hideNavigationBarWhenKeyboardAppears: true,
-          stateManagement: true,
-        ),
-        const DbluesAdicionarguia(),
-      ],
-    );
+    return Obx(() {
+      final esconderNav = Get.find<PerfilController>().sheetAberto;
+
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          PersistentTabView(
+            context,
+            controller: _tabController,
+            screens: _screens,
+            items: _items,
+            navBarStyle: NavBarStyle.style3,
+            navBarHeight: AppSizes.bottomNavHeight,
+            backgroundColor: AppColors.layer01,
+            confineToSafeArea: true,
+            isVisible: !esconderNav,
+            popBehaviorOnSelectedNavBarItemPress: PopBehavior.all,
+            handleAndroidBackButtonPress: true,
+            resizeToAvoidBottomInset: true,
+            hideNavigationBarWhenKeyboardAppears: true,
+            stateManagement: true,
+          ),
+          const DbluesAdicionarguia(),
+        ],
+      );
+    });
   }
 }
