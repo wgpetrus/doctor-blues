@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 
 import '../../../../data/mocks/usuario_mock.dart';
 import 'pages/editarconta/editarconta_view.dart';
+import 'perfil_model.dart';
 import 'perfil_repository.dart';
 
 /// Tipo de modal aberto na tela de configuracoes.
@@ -67,21 +68,16 @@ class PerfilController extends GetxController {
     fecharModal();
   }
 
-  String corpoLegal(PerfilModal modal) {
+  TextoLegalModel? _textoLegal(PerfilModal modal) {
     return switch (modal) {
-      PerfilModal.termos => textosLegaisMock['termos']?.body ?? '',
-      PerfilModal.privacidade => textosLegaisMock['privacidade']?.body ?? '',
-      PerfilModal.sobre => textosLegaisMock['sobre']?.body ?? '',
-      _ => '',
+      PerfilModal.termos => textosLegaisMock['termos'],
+      PerfilModal.privacidade => textosLegaisMock['privacidade'],
+      PerfilModal.sobre => textosLegaisMock['sobre'],
+      _ => null,
     };
   }
 
-  String tituloLegal(PerfilModal modal) {
-    return switch (modal) {
-      PerfilModal.termos => textosLegaisMock['termos']?.title ?? '',
-      PerfilModal.privacidade => textosLegaisMock['privacidade']?.title ?? '',
-      PerfilModal.sobre => textosLegaisMock['sobre']?.title ?? '',
-      _ => '',
-    };
-  }
+  String corpoLegal(PerfilModal modal) => _textoLegal(modal)?.body ?? '';
+
+  String tituloLegal(PerfilModal modal) => _textoLegal(modal)?.title ?? '';
 }
