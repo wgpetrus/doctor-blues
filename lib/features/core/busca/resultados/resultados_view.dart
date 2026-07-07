@@ -4,9 +4,9 @@ import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 import '../../../../app_theme.dart';
 import '../../../../core/helpers/snackbar_service.dart';
 import '../../../../data/models/busca_model.dart';
-import '../widgets/availchip_widget.dart';
-import '../widgets/providercard_widget.dart';
-import '../widgets/providerskeleton_widget.dart';
+import '../widgets/disponibilidadechip_widget.dart';
+import '../widgets/profissionalcard_widget.dart';
+import '../widgets/profissionalskeleton_widget.dart';
 import 'resultados_controller.dart';
 
 /// Tela de resultados da busca de profissionais.
@@ -193,10 +193,10 @@ class ResultadosView extends StatelessWidget {
     if (controller.is_loading.value) {
       return ListView(
         children: const [
-          DbluesProviderskeleton(),
-          DbluesProviderskeleton(),
-          DbluesProviderskeleton(),
-          DbluesProviderskeleton(),
+          DbluesProfissionalskeleton(),
+          DbluesProfissionalskeleton(),
+          DbluesProfissionalskeleton(),
+          DbluesProfissionalskeleton(),
         ],
       );
     }
@@ -228,7 +228,7 @@ class ResultadosView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              DbluesProvidercard(
+              DbluesProfissionalcard(
                 name: p.name,
                 role: p.role,
                 rating: p.rating,
@@ -251,7 +251,7 @@ class ResultadosView extends StatelessWidget {
                     children: p.availability.map((d) {
                       return SizedBox(
                         width: chip_width,
-                        child: DbluesAvailchip(
+                        child: DbluesDisponibilidadechip(
                           day: d,
                           onTap: () => controller.abrirProfissional(p.id),
                         ),

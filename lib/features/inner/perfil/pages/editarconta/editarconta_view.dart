@@ -4,7 +4,7 @@ import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 
 import '../../../../../app_theme.dart';
 import 'editarconta_controller.dart';
-import 'editarconta_form.dart';
+import 'widgets/editarcontaform_widget.dart';
 
 /// Tela de edicao de dados da conta.
 class EditarcontaView extends StatelessWidget {
@@ -57,7 +57,7 @@ class EditarcontaView extends StatelessWidget {
               style: Get.textTheme.titleLarge,
             ),
           ),
-          const SizedBox(width: 20),
+          const SizedBox(width: AppSizes.appBarSpacing),
         ],
       ),
     );

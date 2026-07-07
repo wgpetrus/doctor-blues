@@ -63,7 +63,7 @@ class DbluesPrescricaocard extends StatelessWidget {
             _buildStatusTag(),
           ],
         ),
-        const SizedBox(height: 3),
+        const SizedBox(height: AppSpacing.s02),
         Text(
           '${prescricao.dosagem} · ${prescricao.frequencia}',
           style: Get.textTheme.bodySmall?.copyWith(
@@ -71,7 +71,7 @@ class DbluesPrescricaocard extends StatelessWidget {
           ),
         ),
         if (prescricao.duracao != null) ...[
-          const SizedBox(height: 2),
+          const SizedBox(height: AppSpacing.s01),
           Text(
             prescricao.duracao!,
             style: Get.textTheme.labelSmall?.copyWith(
@@ -116,7 +116,7 @@ class DbluesPrescricaocard extends StatelessWidget {
           AppColors.layer02,
         ),
       PrescricaoStatus.suspensa => (
-          const Color(0xFF8E6A00),
+          AppColors.suspensaText,
           AppColors.warningBg,
         ),
     };

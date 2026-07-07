@@ -4,15 +4,15 @@ import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 
 import '../../../../app_theme.dart';
 import '../../../../core/helpers/snackbar_service.dart';
-import '../../../../core/widgets/dblues_button.dart';
+import '../../../../core/widgets/buttons/dblues_button.dart';
 import '../consulta_model.dart';
 import '../consultas_helper.dart';
 import '../detalheconsulta/detalheconsulta_view.dart';
 import '../widgets/consultamodal_widget.dart';
-import '../widgets/consultavaluation_widget.dart';
+import '../widgets/avaliacaosheet_widget.dart';
 import 'listaconsultas_controller.dart';
 import 'widgets/consultacard_widget.dart';
-import 'widgets/consultaseg_widget.dart';
+import 'widgets/consultaabas_widget.dart';
 
 /// Lista de consultas do paciente com abas Futuras, Completas e Canceladas.
 class ListaconsultasView extends StatelessWidget {
@@ -35,7 +35,7 @@ class ListaconsultasView extends StatelessWidget {
                 Obx(() {
                   final controller = Get.find<ListaconsultasController>();
                   final abaIndex = controller.aba_selecionada.value.index;
-                  return DbluesConsultaseg(
+                  return DbluesConsultaabas(
                     selected: abaIndex,
                     onChanged: (index) => controller.selecionarAba(
                       ConsultaAba.values[index],
@@ -46,7 +46,7 @@ class ListaconsultasView extends StatelessWidget {
               ],
             ),
           ),
-          const DbluesConsultavaluation(),
+          const DbluesAvaliacaosheet(),
           Obx(_buildDialogo),
         ],
       ),

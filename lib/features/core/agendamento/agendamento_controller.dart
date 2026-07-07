@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 
 import '../../../app_routes.dart';
-import '../../../core/widgets/dblues_bottomnav.dart';
+import '../../../core/widgets/navigation/dblues_bottomnav.dart';
 import '../consultas/consulta_model.dart';
 import 'agendamentopaciente_model.dart';
 import 'agendamento_repository.dart';

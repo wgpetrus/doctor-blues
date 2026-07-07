@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../medicos/detalhesmedico/detalhesmedico_controller.dart';
-import 'agendamentoinforow_widget.dart';
-import 'agendamentomodal_widget.dart';
+import 'agendamentodetail_widget.dart';
+import 'agendamentosheet_widget.dart';
 
 /// Dialog de confirmação de horário exibido ao selecionar um slot.
 class DbluesConfirmarhorario extends StatelessWidget {
@@ -16,7 +16,7 @@ class DbluesConfirmarhorario extends StatelessWidget {
     return Obx(() {
       final local = controller.local_atual;
 
-      return DbluesAgendamentomodal(
+      return DbluesAgendamentosheet(
         label: 'Agendamento',
         title: 'Confirmar horário',
         onClose: controller.cancelarHorario,
@@ -34,24 +34,24 @@ class DbluesConfirmarhorario extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            DbluesAgendamentoinforow(
+            DbluesAgendamentodetail(
               label: 'Médico',
               value: controller.nome.value,
             ),
-            DbluesAgendamentoinforow(
+            DbluesAgendamentodetail(
               label: 'Tipo',
               value: controller.presencial ? 'Presencial' : 'Vídeo',
             ),
             if (controller.presencial && local != null)
-              DbluesAgendamentoinforow(
+              DbluesAgendamentodetail(
                 label: 'Local',
                 value: local.address,
               ),
-            DbluesAgendamentoinforow(
+            DbluesAgendamentodetail(
               label: 'Data',
               value: controller.slot_data.value ?? '',
             ),
-            DbluesAgendamentoinforow(
+            DbluesAgendamentodetail(
               label: 'Horário',
               value: controller.slot_hora.value ?? '',
               showDivider: false,

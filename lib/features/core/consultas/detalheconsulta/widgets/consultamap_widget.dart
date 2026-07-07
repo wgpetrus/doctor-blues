@@ -43,7 +43,7 @@ class DbluesConsultamap extends StatelessWidget {
             height: 1.5,
           ),
         ),
-        const SizedBox(height: 2),
+        const SizedBox(height: AppSpacing.s01),
         Text(
           consultaEnderecoMock.endereco,
           style: Get.textTheme.bodyMedium?.copyWith(

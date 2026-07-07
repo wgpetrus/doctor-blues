@@ -4,9 +4,9 @@ import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 import '../../../../app_theme.dart';
 import '../../../../data/mocks/busca_mock.dart';
 import '../../../../data/models/busca_model.dart';
-import '../widgets/searchfield_widget.dart';
-import '../widgets/searchoption_widget.dart';
-import '../widgets/sectionlabel_widget.dart';
+import '../widgets/campobusca_widget.dart';
+import '../widgets/opcaobusca_widget.dart';
+import '../widgets/rotulosessao_widget.dart';
 import '../widgets/topbar_widget.dart';
 import 'pesquisar_controller.dart';
 
@@ -30,7 +30,7 @@ class PesquisarView extends StatelessWidget {
               onLeftTap: controller.cancelar,
             ),
             Obx(
-              () => DbluesSearchfield(
+              () => DbluesCampobusca(
                 query: controller.query.value,
                 placeholder: 'Busque por especialidade, sintoma ou médico',
                 onChanged: controller.atualizarQuery,
@@ -63,16 +63,16 @@ class PesquisarView extends StatelessWidget {
   Widget _buildDefaultList(PesquisarController controller) {
     return ListView(
       children: [
-        const DbluesSectionlabel(label: 'ESPECIALIDADES POPULARES'),
+        const DbluesRotulosessao(label: 'ESPECIALIDADES POPULARES'),
         ...especialidadesPopularesMock.map(
-          (item) => DbluesSearchoption(
+          (item) => DbluesOpcaobusca(
             label: item.label,
             onTap: () => controller.selecionarEspecialidade(item.label),
           ),
         ),
-        const DbluesSectionlabel(label: 'TODAS AS ESPECIALIDADES'),
+        const DbluesRotulosessao(label: 'TODAS AS ESPECIALIDADES'),
         ...todasEspecialidadesMock.map(
-          (item) => DbluesSearchoption(
+          (item) => DbluesOpcaobusca(
             label: item.label,
             onTap: () => controller.selecionarEspecialidade(item.label),
           ),
@@ -88,7 +88,7 @@ class PesquisarView extends StatelessWidget {
     return ListView(
       children: results
           .map(
-            (item) => DbluesSearchoption(
+            (item) => DbluesOpcaobusca(
               label: item.label,
               icon: const Icon(CarbonIcons.search),
               onTap: () => controller.selecionarEspecialidade(item.label),

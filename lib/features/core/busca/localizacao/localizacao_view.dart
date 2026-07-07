@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 import '../../../../app_theme.dart';
-import '../widgets/searchfield_widget.dart';
+import '../widgets/campobusca_widget.dart';
 import '../widgets/topbar_widget.dart';
 import 'localizacao_controller.dart';
 
@@ -26,7 +26,7 @@ class LocalizacaoView extends StatelessWidget {
               onLeftTap: controller.voltar,
             ),
             Obx(
-              () => DbluesSearchfield(
+              () => DbluesCampobusca(
                 query: controller.query.value,
                 placeholder: 'Bairro, cidade ou CEP',
                 onChanged: controller.atualizarQuery,

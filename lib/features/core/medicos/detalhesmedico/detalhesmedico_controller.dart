@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 
 import '../../../../../app_routes.dart';
-import '../../../../../core/widgets/dblues_bottomnav.dart';
+import '../../../../../core/widgets/navigation/dblues_bottomnav.dart';
 import '../../../../../data/mocks/busca_mock.dart';
 import '../../../../../data/mocks/profissionais_mock.dart';
 import '../../../../../data/mocks/perfilmedico_mock.dart';

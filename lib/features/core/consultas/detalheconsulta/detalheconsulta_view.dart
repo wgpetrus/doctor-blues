@@ -9,10 +9,10 @@ import '../consultas_helper.dart';
 import 'detalheconsulta_controller.dart';
 import 'widgets/consultaalterar_widget.dart';
 import 'widgets/consultachecklist_widget.dart';
-import 'widgets/consultaguide_widget.dart';
-import 'widgets/consultainsurance_widget.dart';
+import 'widgets/consultarecomendacoes_widget.dart';
+import 'widgets/consultaconvenio_widget.dart';
 import 'widgets/consultamap_widget.dart';
-import 'widgets/consultaquickaction_widget.dart';
+import 'widgets/consultaacoesrapidas_widget.dart';
 
 /// Detalhe de uma consulta do paciente.
 class DetalheconsultaView extends StatelessWidget {
@@ -48,12 +48,12 @@ class DetalheconsultaView extends StatelessWidget {
                     if (controller.is_futura) _buildChecklistSection(),
                     _buildSection(
                       title: 'Convênio',
-                      child: const DbluesConsultainsurance(),
+                      child: const DbluesConsultaconvenio(),
                     ),
                     _buildSection(
                       title: 'O que saber antes de chegar',
                       subtitle: 'Recomendações do DoctorBlues',
-                      child: const DbluesConsultaguide(),
+                      child: const DbluesConsultarecomendacoes(),
                     ),
                     if (consulta.tipo == ConsultaTipo.presencial)
                       _buildSection(
@@ -170,9 +170,9 @@ class DetalheconsultaView extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.brand10,
         borderRadius: BorderRadius.circular(AppSpacing.s05),
-        boxShadow: const [
+        boxShadow: [
           BoxShadow(
-            color: Color(0x1A161616),
+            color: AppColors.shadowLight,
             blurRadius: 3,
             offset: Offset(0, 1),
           ),
@@ -209,23 +209,23 @@ class DetalheconsultaView extends StatelessWidget {
     final isOnline = consulta.tipo == ConsultaTipo.online;
 
     final acoes = <Widget>[
-      DbluesConsultaquickaction(
+      DbluesConsultaacoesrapidas(
         icon: CarbonIcons.phone,
         label: 'Ligar para a clínica',
         onTap: SnackbarService.emDesenvolvimento,
       ),
-      DbluesConsultaquickaction(
+      DbluesConsultaacoesrapidas(
         icon: CarbonIcons.calendar_add,
         label: 'Adicionar à agenda',
         onTap: SnackbarService.emDesenvolvimento,
       ),
-      DbluesConsultaquickaction(
+      DbluesConsultaacoesrapidas(
         icon: isOnline ? CarbonIcons.video : CarbonIcons.map,
         label: isOnline ? 'Entrar na sala' : 'Como chegar',
         onTap: SnackbarService.emDesenvolvimento,
       ),
       if (controller.is_futura)
-        DbluesConsultaquickaction(
+        DbluesConsultaacoesrapidas(
           icon: CarbonIcons.edit,
           label: 'Alterar consulta',
           onTap: controller.alternarAlterar,

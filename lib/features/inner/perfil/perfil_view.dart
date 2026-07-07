@@ -4,11 +4,11 @@ import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 
 import '../../../../app_theme.dart';
 import 'perfil_controller.dart';
-import 'widgets/configidcard_widget.dart';
+import 'widgets/cartoidentificacao_widget.dart';
 import 'widgets/configmodal_widget.dart';
-import 'widgets/configrow_widget.dart';
-import 'widgets/configsection_widget.dart';
-import 'widgets/configsheet_widget.dart';
+import 'widgets/opcaoperfil_widget.dart';
+import 'widgets/secaoperfil_widget.dart';
+import 'widgets/confirmacaosheet_widget.dart';
 
 /// Tela de configuracoes do paciente.
 class PerfilView extends StatelessWidget {
@@ -31,7 +31,7 @@ class PerfilView extends StatelessWidget {
                 children: [
                   _buildHeader(),
                   Obx(
-                    () => DbluesConfigIdCard(
+                    () => DbluesCartoidentificacao(
                       nome: controller.usuario.value.nome,
                       email: controller.usuario.value.email,
                       onEdit: controller.editarPerfil,
@@ -77,29 +77,29 @@ class PerfilView extends StatelessWidget {
   }
 
   Widget _buildConta(PerfilController controller) {
-    return DbluesConfigSection(
+    return DbluesSecaoperfil(
       title: 'Conta',
       children: [
-        DbluesConfigRow(
+        DbluesOpcaoperfil(
           icon: CarbonIcons.user,
           label: 'Dados da conta',
           onTap: controller.editarPerfil,
         ),
-        DbluesConfigRow(
+        DbluesOpcaoperfil(
           icon: CarbonIcons.notification,
           label: 'Notificações',
           isToggle: true,
           toggleValue: controller.notificacoes.value,
           onToggle: (_) => controller.toggleNotificacoes(),
         ),
-        DbluesConfigRow(
+        DbluesOpcaoperfil(
           icon: CarbonIcons.calendar,
           label: 'Sincronizar com calendário',
           isToggle: true,
           toggleValue: controller.sync_calendario.value,
           onToggle: (_) => controller.toggleSyncCalendario(),
         ),
-        DbluesConfigRow(
+        DbluesOpcaoperfil(
           icon: CarbonIcons.password,
           label: 'Login e segurança',
           isLast: true,
@@ -110,25 +110,25 @@ class PerfilView extends StatelessWidget {
   }
 
   Widget _buildSuporte(PerfilController controller) {
-    return DbluesConfigSection(
+    return DbluesSecaoperfil(
       title: 'Suporte',
       children: [
-        DbluesConfigRow(
+        DbluesOpcaoperfil(
           icon: CarbonIcons.chat,
           label: 'Fale conosco',
           onTap: () => controller.abrirEmBreve('Fale conosco'),
         ),
-        DbluesConfigRow(
+        DbluesOpcaoperfil(
           icon: CarbonIcons.face_satisfied,
           label: 'Enviar feedback',
           onTap: () => controller.abrirEmBreve('Enviar feedback'),
         ),
-        DbluesConfigRow(
+        DbluesOpcaoperfil(
           icon: CarbonIcons.share,
           label: 'Compartilhar o DoctorBlues',
           onTap: () => controller.abrirEmBreve('Compartilhar'),
         ),
-        DbluesConfigRow(
+        DbluesOpcaoperfil(
           icon: CarbonIcons.information,
           label: 'Sobre',
           isLast: true,
@@ -139,20 +139,20 @@ class PerfilView extends StatelessWidget {
   }
 
   Widget _buildLegal(PerfilController controller) {
-    return DbluesConfigSection(
+    return DbluesSecaoperfil(
       title: 'Legal',
       children: [
-        DbluesConfigRow(
+        DbluesOpcaoperfil(
           icon: CarbonIcons.document,
           label: 'Termos de uso',
           onTap: controller.abrirTermos,
         ),
-        DbluesConfigRow(
+        DbluesOpcaoperfil(
           icon: CarbonIcons.security,
           label: 'Política de privacidade',
           onTap: controller.abrirPrivacidade,
         ),
-        DbluesConfigRow(
+        DbluesOpcaoperfil(
           icon: CarbonIcons.settings_adjust,
           label: 'Preferências de privacidade',
           isLast: true,
@@ -163,9 +163,9 @@ class PerfilView extends StatelessWidget {
   }
 
   Widget _buildExcluir(PerfilController controller) {
-    return DbluesConfigSection(
+    return DbluesSecaoperfil(
       children: [
-        DbluesConfigRow(
+        DbluesOpcaoperfil(
           icon: CarbonIcons.trash_can,
           label: 'Excluir minha conta',
           isDanger: true,
@@ -220,6 +220,7 @@ class PerfilView extends StatelessWidget {
   Widget _buildOverlay(PerfilController controller) {
     final modal = controller.modal_aberto.value;
     if (modal == null) return const SizedBox.shrink();
+    if (modal == PerfilModal.excluirConta) return const SizedBox.shrink();
 
     if (modal == PerfilModal.emBreve) {
       return DbluesConfigModal(
@@ -289,7 +290,7 @@ class PerfilView extends StatelessWidget {
   }
 
   Widget _buildExcluirSheet(PerfilController controller) {
-    return DbluesConfigSheet(
+    return DbluesConfirmacaosheet(
       isOpen: controller.modal_aberto.value == PerfilModal.excluirConta,
       onClose: controller.fecharModal,
       onConfirm: controller.excluirConta,

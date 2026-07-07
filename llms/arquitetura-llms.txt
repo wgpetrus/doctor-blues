@@ -73,7 +73,7 @@ API_BASE_URL=https://api.exemplo.com
 
 Pastas com Poucos Arquivos
 
-* Evitar pastas com apenas 1 arquivo.
+* Evitar pastas com apenas 1 arquivo (Exceto pastas de widgets).
 * Avaliar sempre o contexto antes de criar subpastas.
 
 ⸻
@@ -318,7 +318,7 @@ A view do wrapper é a splash view — deve ser escrita como splash, dentro da p
 Estrutura (dentro de feature complexa):
 
 wrapper/
-├─ splash_view.dart
+├─ wrapper_view.dart
 ├─ wrapper_binding.dart
 └─ helpers/
    ├─ wrapper_controller.dart

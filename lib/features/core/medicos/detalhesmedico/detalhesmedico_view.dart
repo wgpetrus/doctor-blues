@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 import '../../../../app_theme.dart';
 import '../../../../core/helpers/snackbar_service.dart';
-import '../../../../core/widgets/dblues_rating.dart';
+import '../../../../core/widgets/feedback/dblues_rating.dart';
 import 'detalhesmedico_controller.dart';
 import '../medico_model.dart';
 import 'widgets/medicoavatar_widget.dart';
@@ -11,10 +11,10 @@ import 'widgets/medicoinfoitem_widget.dart';
 import '../../agendamento/widgets/confirmarhorario_widget.dart';
 import '../../agendamento/widgets/consultaagendada_widget.dart';
 import 'widgets/medicophoto_widget.dart';
-import 'widgets/medicoreview_widget.dart';
+import 'widgets/medicoavaliacao_widget.dart';
 import 'widgets/medicosection_widget.dart';
-import 'widgets/medicoseg_widget.dart';
-import 'widgets/medicoslot_widget.dart';
+import 'widgets/medicotipoatendimento_widget.dart';
+import 'widgets/medicohorario_widget.dart';
 import 'widgets/medicotoggle_widget.dart';
 
 /// Tela de detalhes do médico com agendamento inline.
@@ -335,7 +335,7 @@ class DetalhesmedicoView extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.s05),
           Obx(
-            () => DbluesMedicoseg(
+            () => DbluesMedicotipoatendimento(
               selectedIndex: controller.tipo_index.value,
               onChanged: controller.selecionarTipo,
               presencialIcon: CarbonIcons.location,
@@ -473,7 +473,7 @@ class DetalhesmedicoView extends StatelessWidget {
                   return SizedBox(
                     width: (constraints.maxWidth - spacing * (columns - 1)) /
                         columns,
-                    child: DbluesMedicoslot(
+                    child: DbluesMedicohorario(
                       time: hora,
                       onTap: () => controller.selecionarHorario(grupo.date, hora),
                     ),
@@ -523,7 +523,7 @@ class DetalhesmedicoView extends StatelessWidget {
                     .map(
                       (review) => Padding(
                         padding: const EdgeInsets.only(bottom: AppSpacing.s04),
-                        child: DbluesMedicoreview(
+                        child: DbluesMedicoavaliacao(
                           author: review.author,
                           date: review.date,
                           rating: review.rating,
@@ -579,7 +579,7 @@ class DetalhesmedicoView extends StatelessWidget {
               children: [
                 Text(
                   controller.nota.value.toStringAsFixed(1),
-                  style: TextStyle(
+                  style: Get.textTheme.displayLarge?.copyWith(
                     fontSize: 40,
                     fontWeight: FontWeight.w300,
                     height: 1,

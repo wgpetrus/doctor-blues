@@ -4,7 +4,7 @@ import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 
 import '../../../../app_theme.dart';
 import '../../../../core/helpers/snackbar_service.dart';
-import '../../../../core/widgets/dblues_timeselector.dart';
+import '../../../../core/widgets/inputs/dblues_timeselector.dart';
 import '../guia_controller.dart';
 import '../guia_helper.dart';
 import '../guia_model.dart';
@@ -132,7 +132,7 @@ class _DbluesAdicionarguiaState extends State<DbluesAdicionarguia> {
             child: Material(
               color: AppColors.layer01,
               elevation: 16,
-              shadowColor: const Color(0x2E000000),
+              shadowColor: AppColors.shadowDark,
               child: SafeArea(
                 top: false,
                 child: ConstrainedBox(

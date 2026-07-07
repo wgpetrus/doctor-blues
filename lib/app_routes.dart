@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 
-import 'core/widgets/dblues_bottomnav.dart';
+import 'core/widgets/navigation/dblues_bottomnav.dart';
 
 /// Rotas nomeadas do app — apenas checkpoints principais.
 ///
@@ -21,6 +21,6 @@ abstract final class AppRoutes {
     // GetPage(name: wrapper, page: SplashView.new),
     // TODO: registrar fluxo de auth em [auth] quando feature auth existir
     // GetPage(name: auth, page: AuthView.new),
-    GetPage(name: home, page: () => const DbluesBottomNavView()),
+    GetPage(name: home, page: () => const DbluesBottomNav()),
   ];
 }

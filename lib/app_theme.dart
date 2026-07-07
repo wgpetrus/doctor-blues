@@ -57,6 +57,26 @@ abstract final class AppColors {
   // ── Overlays ─────────────────────────────────────────────────────────────
   static const scrim = Color(0x80161616);
 
+  // ── Sombras ──────────────────────────────────────────────────────────────
+  static const shadowLight = Color(0x1A161616);
+  static const shadowMedium = Color(0x1F000000);
+  static const shadowDark = Color(0x2E000000);
+
+  // ── Bordas semânticas ────────────────────────────────────────────────────
+  static const successBorder = Color(0xFFA7D9B6);
+  static const dangerBorderSoft = Color(0xFFF4B0B4);
+
+  // ── Presencial (roxo) ────────────────────────────────────────────────────
+  static const presencialBg = Color(0xFFF6F2FF);
+  static const presencialBorder = Color(0xFFD4BBFF);
+  static const presencialIcon = Color(0xFF8A3FFC);
+
+  // ── Semântica suspensa ───────────────────────────────────────────────────
+  static const suspensaText = Color(0xFF8E6A00);
+
+  // ── Transparente ─────────────────────────────────────────────────────────
+  static const transparent = Color(0x00000000);
+
   // ── Hero ─────────────────────────────────────────────────────────────────
   static const heroBg = Color(0xFF1535C9);
   static const heroBorder = Color(0x26FFFFFF);
@@ -88,6 +108,7 @@ abstract final class AppSizes {
   static const avatarMd = 72.0;
   static const specIcon = 40.0;
   static const badgeMin = 16.0;
+  static const appBarSpacing = 20.0;
 
   static double? get iconSize => null;
 }

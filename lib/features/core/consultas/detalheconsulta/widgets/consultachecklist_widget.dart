@@ -64,7 +64,7 @@ class DbluesConsultachecklist extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(label, style: Get.textTheme.bodyMedium),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: AppSpacing.s01),
                   Text(
                     sub,
                     style: Get.textTheme.bodySmall?.copyWith(

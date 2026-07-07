@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 
 import '../../../../app_theme.dart';
 import '../../medicos/detalhesmedico/detalhesmedico_controller.dart';
-import 'agendamentomodal_widget.dart';
+import 'agendamentosheet_widget.dart';
 
 /// Dialog de sucesso exibido após confirmar o agendamento.
 class DbluesConsultaagendada extends StatelessWidget {
@@ -14,7 +14,7 @@ class DbluesConsultaagendada extends StatelessWidget {
     final controller = Get.find<DetalhesmedicoController>();
 
     return Obx(
-      () => DbluesAgendamentomodal(
+      () => DbluesAgendamentosheet(
         label: 'Agendamento',
         title: 'Consulta agendada',
         onClose: controller.fecharAgendado,

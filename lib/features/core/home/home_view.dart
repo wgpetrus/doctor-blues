@@ -3,15 +3,15 @@ import 'package:get/get.dart';
 import '../../../app_theme.dart';
 import '../../../core/helpers/snap_scroll_physics.dart';
 import '../../../core/helpers/snackbar_service.dart';
-import '../../../core/widgets/dblues_mark.dart';
+import '../../../core/widgets/branding/dblues_mark.dart';
 import '../../../data/mocks/busca_mock.dart';
 import '../../../data/mocks/profissionais_mock.dart';
 import '../../../data/mocks/usuario_mock.dart';
 import 'home_controller.dart';
-import 'widgets/proftile_widget.dart';
-import 'widgets/searchcard_widget.dart';
-import 'widgets/speccard_widget.dart';
-import 'widgets/typewriter_widget.dart';
+import 'widgets/profissionaldestaque_widget.dart';
+import 'widgets/cardbusca_widget.dart';
+import 'widgets/especialidadecard_widget.dart';
+import 'widgets/textodigitacao_widget.dart';
 
 /// Tela Home (Explorar) — busca de especialidades e profissionais.
 class HomeView extends StatelessWidget {
@@ -105,14 +105,14 @@ class HomeView extends StatelessWidget {
                 const TextSpan(text: 'Agende sua consulta\ncom um '),
                 WidgetSpan(
                   alignment: PlaceholderAlignment.middle,
-                  child: DbluesTypewriter(words: especialidadesRotativasMock),
+                  child: DbluesTextodigitacao(words: especialidadesRotativasMock),
                 ),
                 const TextSpan(text: '\nde confiança.'),
               ],
             ),
           ),
           const SizedBox(height: AppSpacing.s05),
-          const DbluesSearchcard(),
+          const DbluesCardbusca(),
         ],
       ),
     );
@@ -124,7 +124,7 @@ class HomeView extends StatelessWidget {
 
     final tiles = <Widget>[
       ...especialidades.map(
-        (item) => DbluesSpeccard(
+        (item) => DbluesEspecialidadecard(
           label: item.label,
           asset: item.asset,
           onTap: () {
@@ -133,7 +133,7 @@ class HomeView extends StatelessWidget {
           },
         ),
       ),
-      DbluesSpeccardVertodas(
+      DbluesEspecialidadecardVertodas(
         onTap: () {
           controller.verTodasEspecialidades();
           SnackbarService.emDesenvolvimento();
@@ -219,7 +219,7 @@ class HomeView extends StatelessWidget {
               final profissional = profissionaisRecomendadosMock[index];
               return Padding(
                 padding: const EdgeInsets.only(right: AppSpacing.s04),
-                child: DbluesProftile(
+                child: DbluesProfissionaldestaque(
                   name: profissional.name,
                   role: profissional.role,
                   rating: profissional.rating,

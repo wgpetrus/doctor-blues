@@ -200,12 +200,12 @@ class DbluesConsultacard extends StatelessWidget {
         ),
       ConsultaStatus.concluida => (
           AppColors.success,
-          const Color(0xFFA7D9B6),
+          AppColors.successBorder,
           AppColors.successBg,
         ),
       ConsultaStatus.cancelada => (
           AppColors.danger,
-          const Color(0xFFF4B0B4),
+          AppColors.dangerBorderSoft,
           AppColors.dangerBg,
         ),
     };
@@ -237,15 +237,15 @@ class DbluesConsultacard extends StatelessWidget {
       height: 22,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: isOnline ? AppColors.brand10 : const Color(0xFFF6F2FF),
+        color: isOnline ? AppColors.brand10 : AppColors.presencialBg,
         border: Border.all(
-          color: isOnline ? AppColors.brand40 : const Color(0xFFD4BBFF),
+          color: isOnline ? AppColors.brand40 : AppColors.presencialBorder,
         ),
       ),
       child: Icon(
         isOnline ? CarbonIcons.video_chat : CarbonIcons.location,
         size: 14,
-        color: isOnline ? AppColors.brand60 : const Color(0xFF8A3FFC),
+        color: isOnline ? AppColors.brand60 : AppColors.presencialIcon,
       ),
     );
   }
