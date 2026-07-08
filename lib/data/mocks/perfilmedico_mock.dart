@@ -1,4 +1,4 @@
-import '../../features/core/medicos/medico_model.dart';
+import '../../features/core/medico/medico_model.dart';
 
 /// Perfis publicos dos medicos, indexados por id (usados no agendamento).
 /// Os ids p1..p5 vem dos resultados da busca; 1..5 dos recomendados no Dashboard.

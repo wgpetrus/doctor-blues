@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import '../../medicos/detalhesmedico/detalhesmedico_view.dart';
+import '../../medico/detalhesmedico/detalhesmedico_view.dart';
 import '../../../../data/mocks/busca_mock.dart';
 import '../../../../data/models/busca_model.dart';
 

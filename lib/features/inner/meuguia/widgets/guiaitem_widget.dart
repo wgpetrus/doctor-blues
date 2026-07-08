@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 
 import '../../../../app_theme.dart';
-import '../guia_model.dart';
+import '../meuguia_model.dart';
 
 /// Item individual exibido na lista do guia (medicamento, atividade, etc.).
 class DbluesGuiaitem extends StatelessWidget {
@@ -14,7 +14,7 @@ class DbluesGuiaitem extends StatelessWidget {
     required this.on_toggle,
   });
 
-  final GuiaItemModel item;
+  final MeuguiaItemModel item;
   final bool is_concluido;
   final VoidCallback on_toggle;
 
@@ -75,15 +75,15 @@ class DbluesGuiaitem extends StatelessWidget {
     );
   }
 
-  IconData _iconForKind(GuiaKind kind) {
+  IconData _iconForKind(MeuguiaKind kind) {
     switch (kind) {
-      case GuiaKind.med:
+      case MeuguiaKind.med:
         return CarbonIcons.pills;
-      case GuiaKind.activity:
+      case MeuguiaKind.activity:
         return CarbonIcons.run;
-      case GuiaKind.measure:
+      case MeuguiaKind.measure:
         return CarbonIcons.meter;
-      case GuiaKind.habito:
+      case MeuguiaKind.habito:
         return CarbonIcons.star;
     }
   }

@@ -1,23 +1,23 @@
-import '../../features/inner/meuguia/guia_model.dart';
+import '../../features/inner/meuguia/meuguia_model.dart';
 
 /// Medicamentos prescritos exibidos em "Meu Guia".
-const List<GuiaItemModel> guiaMedsMock = [
-  GuiaItemModel(
+const List<MeuguiaItemModel> guiaMedsMock = [
+  MeuguiaItemModel(
     id: 'm1',
     horario: '08:00',
     titulo: 'Ibuprofeno 600mg',
     subtitulo: '1 comprimido · após o café',
-    kind: GuiaKind.med,
+    kind: MeuguiaKind.med,
     dias: [],
     source: 'professional',
     prescrito_por: 'Dra. Helena Marques',
   ),
-  GuiaItemModel(
+  MeuguiaItemModel(
     id: 'm2',
     horario: '20:00',
     titulo: 'Ibuprofeno 600mg',
     subtitulo: '1 comprimido · após o jantar',
-    kind: GuiaKind.med,
+    kind: MeuguiaKind.med,
     dias: [],
     source: 'professional',
     prescrito_por: 'Dra. Helena Marques',
@@ -25,40 +25,40 @@ const List<GuiaItemModel> guiaMedsMock = [
 ];
 
 /// Itens de rotina adicionados pelo paciente em "Meu Guia".
-const List<GuiaItemModel> guiaRotinaMock = [
-  GuiaItemModel(
+const List<MeuguiaItemModel> guiaRotinaMock = [
+  MeuguiaItemModel(
     id: 'r1',
     horario: '07:00',
     titulo: 'Caminhada',
     subtitulo: '30 min · ritmo leve',
-    kind: GuiaKind.activity,
+    kind: MeuguiaKind.activity,
     dias: [],
     source: 'user',
   ),
-  GuiaItemModel(
+  MeuguiaItemModel(
     id: 'r2',
     horario: '08:30',
     titulo: 'Glicemia em jejum',
     subtitulo: 'Medir e anotar',
-    kind: GuiaKind.measure,
+    kind: MeuguiaKind.measure,
     dias: [],
     source: 'user',
   ),
-  GuiaItemModel(
+  MeuguiaItemModel(
     id: 'r3',
     horario: '12:00',
     titulo: 'Beber 2L de água',
     subtitulo: 'Ao longo do dia',
-    kind: GuiaKind.habito,
+    kind: MeuguiaKind.habito,
     dias: [],
     source: 'user',
   ),
-  GuiaItemModel(
+  MeuguiaItemModel(
     id: 'r4',
     horario: '22:00',
     titulo: 'Alongamento',
     subtitulo: '10 min antes de dormir',
-    kind: GuiaKind.activity,
+    kind: MeuguiaKind.activity,
     dias: [],
     source: 'user',
   ),

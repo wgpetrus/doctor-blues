@@ -5,9 +5,9 @@ import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 import '../../../../app_theme.dart';
 import '../../../../core/helpers/snackbar_service.dart';
 import '../../../../core/widgets/inputs/dblues_timeselector.dart';
-import '../guia_controller.dart';
-import '../guia_helper.dart';
-import '../guia_model.dart';
+import '../meuguia_controller.dart';
+import '../meuguia_helper.dart';
+import '../meuguia_model.dart';
 
 /// Bottom sheet para adicionar um novo item ao guia.
 class DbluesAdicionarguia extends StatefulWidget {
@@ -24,7 +24,7 @@ class _DbluesAdicionarguiaState extends State<DbluesAdicionarguia> {
   var _sheet_aberta = false;
   var _horario = '08:00';
   var _form_versao = 0;
-  var _tipo = GuiaTipo.atividade;
+  var _tipo = MeuguiaTipo.atividade;
   var _dias = <int>[];
   var _titulo_valido = false;
 
@@ -51,7 +51,7 @@ class _DbluesAdicionarguiaState extends State<DbluesAdicionarguia> {
 
   void _resetarFormulario() {
     titulo_controller.removeListener(_atualizarTituloValido);
-    _tipo = GuiaTipo.atividade;
+    _tipo = MeuguiaTipo.atividade;
     _dias = [];
     titulo_controller.clear();
     descricao_controller.clear();
@@ -72,17 +72,17 @@ class _DbluesAdicionarguiaState extends State<DbluesAdicionarguia> {
   void _salvar() {
     if (!_titulo_valido) return;
 
-    final controller = Get.find<GuiaController>();
+    final controller = Get.find<MeuguiaController>();
     final descricao = descricao_controller.text.trim();
-    final item = GuiaItemModel(
+    final item = MeuguiaItemModel(
       id: 'u-${DateTime.now().millisecondsSinceEpoch}',
       horario: _horario,
       titulo: titulo_controller.text.trim(),
       subtitulo: descricao.isNotEmpty
           ? descricao
-          : (_tipo == GuiaTipo.atividade
+          : (_tipo == MeuguiaTipo.atividade
               ? 'Atividade física'
-              : _tipo == GuiaTipo.medida
+              : _tipo == MeuguiaTipo.medida
                   ? 'Medição'
                   : 'Hábito diário'),
       kind: tipo_to_kind[_tipo]!,
@@ -108,7 +108,7 @@ class _DbluesAdicionarguiaState extends State<DbluesAdicionarguia> {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.find<GuiaController>();
+    final controller = Get.find<MeuguiaController>();
 
     return Obx(() {
       final aberta = controller.sheet_aberto.value;
@@ -191,8 +191,8 @@ class _DbluesAdicionarguiaState extends State<DbluesAdicionarguia> {
                 child: _buildTipoBtn(
                   'Atividade',
                   CarbonIcons.run,
-                  _tipo == GuiaTipo.atividade,
-                  () => setState(() => _tipo = GuiaTipo.atividade),
+                  _tipo == MeuguiaTipo.atividade,
+                  () => setState(() => _tipo = MeuguiaTipo.atividade),
                 ),
               ),
               const SizedBox(width: AppSpacing.s03),
@@ -200,8 +200,8 @@ class _DbluesAdicionarguiaState extends State<DbluesAdicionarguia> {
                 child: _buildTipoBtn(
                   'Medida',
                   CarbonIcons.meter,
-                  _tipo == GuiaTipo.medida,
-                  () => setState(() => _tipo = GuiaTipo.medida),
+                  _tipo == MeuguiaTipo.medida,
+                  () => setState(() => _tipo = MeuguiaTipo.medida),
                 ),
               ),
               const SizedBox(width: AppSpacing.s03),
@@ -209,8 +209,8 @@ class _DbluesAdicionarguiaState extends State<DbluesAdicionarguia> {
                 child: _buildTipoBtn(
                   'Hábito',
                   CarbonIcons.star,
-                  _tipo == GuiaTipo.habito,
-                  () => setState(() => _tipo = GuiaTipo.habito),
+                  _tipo == MeuguiaTipo.habito,
+                  () => setState(() => _tipo = MeuguiaTipo.habito),
                 ),
               ),
             ],
@@ -391,7 +391,7 @@ class _DbluesAdicionarguiaState extends State<DbluesAdicionarguia> {
                         ),
                       ),
                       child: Text(
-                        wd_labels[index],
+                        MeuguiaHelper.rotuloDiaPorIndice(index),
                         textAlign: TextAlign.center,
                         style: Get.textTheme.labelSmall?.copyWith(
                           fontSize: 10,
@@ -425,7 +425,7 @@ class _DbluesAdicionarguiaState extends State<DbluesAdicionarguia> {
   }
 
   Widget _buildActions() {
-    final controller = Get.find<GuiaController>();
+    final controller = Get.find<MeuguiaController>();
 
     return Row(
       children: [

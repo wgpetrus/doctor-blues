@@ -5,13 +5,13 @@ import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 
 import '../../../app_theme.dart';
 import '../../../features/core/home/home_view.dart';
-import '../../../features/core/consultas/listaconsultas/listaconsultas_view.dart';
-import '../../../features/inner/meuguia/guia_controller.dart';
-import '../../../features/inner/meuguia/guia_view.dart';
+import '../../../features/core/agenda/consulta/listaconsultas/listaconsultas_view.dart';
+import '../../../features/inner/meuguia/meuguia_controller.dart';
+import '../../../features/inner/meuguia/meuguia_view.dart';
 import '../../../features/inner/meuguia/widgets/adicionarguia_widget.dart';
-import '../../../features/inner/perfil/perfil_controller.dart';
-import '../../../features/inner/perfil/perfil_view.dart';
-import '../../../features/inner/prescricoes/prescricoes_view.dart';
+import '../../../features/inner/config/config_controller.dart';
+import '../../../features/inner/config/config_view.dart';
+import '../../../features/inner/prescricao/prescricao_view.dart';
 
 /// Indices das abas do [DbluesBottomNav].
 abstract final class BottomNavTab {
@@ -37,9 +37,9 @@ class _DbluesBottomNavViewState extends State<DbluesBottomNav> {
   static final _screens = [
     const HomeView(),
     const ListaconsultasView(),
-    const GuiaView(),
-    const PrescricoesView(),
-    const PerfilView(),
+    const MeuguiaView(),
+    const PrescricaoView(),
+    const ConfigView(),
   ];
 
   static final _items = [
@@ -79,8 +79,8 @@ class _DbluesBottomNavViewState extends State<DbluesBottomNav> {
   void initState() {
     super.initState();
     _tabController = PersistentTabController(initialIndex: _initialTabIndex());
-    Get.put(GuiaController());
-    Get.put(PerfilController());
+    Get.put(MeuguiaController());
+    Get.put(ConfigController());
   }
 
   int _initialTabIndex() {
@@ -101,7 +101,7 @@ class _DbluesBottomNavViewState extends State<DbluesBottomNav> {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      final esconderNav = Get.find<PerfilController>().sheetAberto;
+      final esconderNav = Get.find<ConfigController>().sheetAberto;
 
       return Stack(
         fit: StackFit.expand,

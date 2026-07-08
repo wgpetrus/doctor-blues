@@ -1,5 +1,5 @@
-import '../../features/core/consultas/consulta_model.dart';
-import '../../features/inner/prescricoes/prescricao_model.dart';
+import '../../features/core/agenda/agenda_model.dart';
+import '../../features/inner/prescricao/prescricao_model.dart';
 
 /// Gera um horario ISO relativo a "agora" para manter os rotulos coerentes.
 String _at(int dayOffset, int hour, [int min = 0]) {
