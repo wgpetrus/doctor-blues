@@ -1,5 +1,5 @@
-import 'agendamento/agendamento_model.dart';
-import 'consulta/consulta_model.dart';
+import '../agendamento/agendamento_model.dart';
+import '../consulta/consulta_model.dart';
 
 /// Repository de consultas do paciente.
 class AgendaRepository {

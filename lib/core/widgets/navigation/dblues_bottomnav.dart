@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 
 import '../../../app_theme.dart';
@@ -14,7 +13,7 @@ import '../../../features/inner/meuguia/meuguia_view.dart';
 import '../../../features/inner/meuguia/widgets/adicionarguia_widget.dart';
 import '../../../features/inner/prescricao/prescricao_view.dart';
 
-/// Indices das abas do [DbluesBottomNav].
+/// Índices das abas do [DbluesBottomNav].
 abstract final class BottomNavTab {
   static const explorar = 0;
   static const consultas = 1;
@@ -23,11 +22,7 @@ abstract final class BottomNavTab {
   static const perfil = 4;
 }
 
-/// Shell View do app — gerencia as abas da bottom navigation.
-///
-/// Atua como a tela receptora principal que contém todas as views
-/// navegáveis pela barra inferior. Registra os controllers globais
-/// e controla a visibilidade da barra quando sheets/modais estão abertos.
+/// Shell View do app — gerencia as abas da bottom navigation nativa com animações suaves.
 class DbluesBottomNav extends StatefulWidget {
   const DbluesBottomNav({super.key});
 
@@ -36,7 +31,8 @@ class DbluesBottomNav extends StatefulWidget {
 }
 
 class _DbluesBottomNavViewState extends State<DbluesBottomNav> {
-  late final PersistentTabController _tab_controller;
+  int _current_index = BottomNavTab.explorar;
+  late final PageController _page_controller;
 
   static final _screens = [
     const HomeView(),
@@ -46,43 +42,11 @@ class _DbluesBottomNavViewState extends State<DbluesBottomNav> {
     const ConfigView(),
   ];
 
-  static final _items = [
-    PersistentBottomNavBarItem(
-      icon: const Icon(CarbonIcons.stethoscope, size: 24),
-      title: 'Explorar',
-      activeColorPrimary: AppColors.brand60,
-      inactiveColorPrimary: AppColors.textSecondary,
-    ),
-    PersistentBottomNavBarItem(
-      icon: const Icon(CarbonIcons.calendar, size: 24),
-      title: 'Consultas',
-      activeColorPrimary: AppColors.brand60,
-      inactiveColorPrimary: AppColors.textSecondary,
-    ),
-    PersistentBottomNavBarItem(
-      icon: const Icon(CarbonIcons.face_satisfied, size: 24),
-      title: 'Meu Guia',
-      activeColorPrimary: AppColors.brand60,
-      inactiveColorPrimary: AppColors.textSecondary,
-    ),
-    PersistentBottomNavBarItem(
-      icon: const Icon(CarbonIcons.document, size: 24),
-      title: 'Prescrições',
-      activeColorPrimary: AppColors.brand60,
-      inactiveColorPrimary: AppColors.textSecondary,
-    ),
-    PersistentBottomNavBarItem(
-      icon: const Icon(CarbonIcons.settings, size: 24),
-      title: 'Perfil',
-      activeColorPrimary: AppColors.brand60,
-      inactiveColorPrimary: AppColors.textSecondary,
-    ),
-  ];
-
   @override
   void initState() {
     super.initState();
-    _tab_controller = PersistentTabController(initialIndex: _initialTabIndex());
+    _current_index = _initialTabIndex();
+    _page_controller = PageController();
     Get.put(MeuguiaController());
     Get.put(ConfigController());
     Get.put(ListaconsultasController());
@@ -99,7 +63,7 @@ class _DbluesBottomNavViewState extends State<DbluesBottomNav> {
 
   @override
   void dispose() {
-    _tab_controller.dispose();
+    _page_controller.dispose();
     super.dispose();
   }
 
@@ -110,28 +74,121 @@ class _DbluesBottomNavViewState extends State<DbluesBottomNav> {
       final consultas_sheet = Get.find<ListaconsultasController>().avaliacao_aberta.value;
       final esconder_nav = config_sheet || consultas_sheet;
 
-      return Stack(
-        fit: StackFit.expand,
-        children: [
-          PersistentTabView(
-            context,
-            controller: _tab_controller,
-            screens: _screens,
-            items: _items,
-            navBarStyle: NavBarStyle.style3,
-            navBarHeight: AppSizes.bottomNavHeight,
-            backgroundColor: AppColors.layer01,
-            confineToSafeArea: true,
-            isVisible: !esconder_nav,
-            popBehaviorOnSelectedNavBarItemPress: PopBehavior.all,
-            handleAndroidBackButtonPress: true,
-            resizeToAvoidBottomInset: true,
-            hideNavigationBarWhenKeyboardAppears: true,
-            stateManagement: true,
-          ),
-          const DbluesAdicionarguia(),
-        ],
+      return Scaffold(
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+            // Slide/Fade suave entre as telas ao invés do corte seco do IndexedStack
+            PageView(
+              controller: _page_controller,
+              physics: const NeverScrollableScrollPhysics(), // Bloqueia o arrasto lateral por gesto para não conflitar com mapas/listas
+              children: _screens,
+            ),
+            const DbluesAdicionarguia(),
+          ],
+        ),
+        bottomNavigationBar: esconder_nav
+            ? const SizedBox.shrink()
+            : Container(
+                decoration: const BoxDecoration(
+                  color: AppColors.layer01,
+                  border: Border(
+                    top: BorderSide(
+                      color: AppColors.borderSubtle,
+                      width: 1,
+                    ),
+                  ),
+                ),
+                child: SafeArea(
+                  child: SizedBox(
+                    height: AppSizes.bottomNavHeight,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _buildNavItem(BottomNavTab.explorar, CarbonIcons.stethoscope, 'Explorar'),
+                        _buildNavItem(BottomNavTab.consultas, CarbonIcons.calendar, 'Consultas'),
+                        _buildNavItem(BottomNavTab.guia, CarbonIcons.face_satisfied, 'Meu Guia'),
+                        _buildNavItem(BottomNavTab.prescricoes, CarbonIcons.document, 'Prescrições'),
+                        _buildNavItem(BottomNavTab.perfil, CarbonIcons.settings, 'Perfil'),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
       );
     });
+  }
+
+  /// Constrói cada aba com transições e animações implícitas de opacidade e cor
+  Widget _buildNavItem(int index, IconData iconData, String label) {
+    final is_selected = _current_index == index;
+    final color = is_selected ? AppColors.brand60 : AppColors.textSecondary;
+
+    return Expanded(
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          setState(() {
+            _current_index = index;
+          });
+          // Faz a transição da tela acontecer com um deslize curto e elegante
+          _page_controller.animateToPage(
+            index,
+            duration: const Duration(milliseconds: 250),
+            curve: Curves.easeInOut,
+          );
+        },
+        child: Stack(
+          alignment: Alignment.topCenter,
+          children: [
+            // ANIMATED CONTAINER: O indicador azul surge e desaparece com fade e escala suave
+            AnimatedPositioned(
+              duration: const Duration(milliseconds: 200),
+              curve: Curves.easeOutCubic,
+              top: 0,
+              height: 3,
+              width: is_selected ? 48 : 0, // Encolhe até sumir quando desmarcado
+              child: Container(
+                decoration: const BoxDecoration(
+                  color: AppColors.brand60,
+                  borderRadius: BorderRadius.only(
+                    bottomLeft: Radius.circular(2),
+                    bottomRight: Radius.circular(2),
+                  ),
+                ),
+              ),
+            ),
+            // CONTEÚDO: Elementos internos mudam de cor gradualmente
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.max,
+              children: [
+                const SizedBox(height: 4),
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  child: Icon(iconData, size: 24, color: color),
+                ),
+                const SizedBox(height: 6),
+                AnimatedDefaultTextStyle(
+                  duration: const Duration(milliseconds: 200),
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: is_selected ? FontWeight.w600 : FontWeight.w500,
+                    color: color,
+                    letterSpacing: -0.2,
+                  ),
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

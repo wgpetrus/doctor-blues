@@ -4,7 +4,7 @@ import '../../../../app_routes.dart';
 import '../../../../core/widgets/navigation/dblues_bottomnav.dart';
 
 import '../consulta/consulta_model.dart';
-import '../agenda_repository.dart';
+import '../helpers/agenda_repository.dart';
 import 'agendamento_model.dart';
 
 /// Gerencia o fluxo de agendamento (confirmar horário e consulta agendada).

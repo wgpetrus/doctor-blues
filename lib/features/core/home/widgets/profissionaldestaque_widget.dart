@@ -44,10 +44,11 @@ class DbluesProfissionaldestaque extends StatelessWidget {
           color: AppColors.layer01,
           border: Border.all(color: AppColors.borderSubtle),
         ),
+        // CORREÇÃO: O espaçamento de cima e debaixo agora é idêntico ao das laterais
         padding: const EdgeInsets.all(AppSpacing.s04),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
+          mainAxisSize: MainAxisSize.min, // O card agora calcula sua altura com base no conteúdo real
           children: [
             AspectRatio(
               aspectRatio: 1,
@@ -103,7 +104,13 @@ class DbluesProfissionaldestaque extends StatelessWidget {
               children: [
                 DbluesRating(value: rating),
                 const SizedBox(width: AppSpacing.s02),
-                Text('($reviews)', style: Get.textTheme.bodySmall),
+                Flexible(
+                  child: Text(
+                    '($reviews)',
+                    style: Get.textTheme.bodySmall,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
               ],
             ),
           ],

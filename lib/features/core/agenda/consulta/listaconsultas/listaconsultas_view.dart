@@ -6,7 +6,7 @@ import 'package:doctorblues/app_theme.dart';
 import 'package:doctorblues/core/helpers/snackbar_service.dart';
 import 'package:doctorblues/core/widgets/buttons/dblues_button.dart';
 import '../consulta_model.dart';
-import '../../agenda_helper.dart';
+import '../../helpers/agenda_helper.dart';
 import '../detalheconsulta/detalheconsulta_view.dart';
 import '../../widgets/consultamodal_widget.dart';
 import '../../widgets/avaliacaosheet_widget.dart';

@@ -208,7 +208,7 @@ class HomeView extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.s04),
         SizedBox(
-          height: AppSizes.proTileListHeight,
+          height: AppSizes.proTileListHeight + AppSpacing.s03,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s05),
