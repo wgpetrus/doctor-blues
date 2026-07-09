@@ -1,4 +1,4 @@
-import '../../../../data/models/busca_model.dart';
+import 'busca_model.dart';
 
 /// Repository da feature Busca — integrações de API do fluxo completo.
 class BuscaRepository {
@@ -22,7 +22,7 @@ class BuscaRepository {
     throw UnimplementedError();
   }
 
-  Future<List<BuscaProvedorModel>> buscarProvedores({
+  Future<List<ResultadoBuscaModel>> buscarProvedores({
     required String especialidade,
     required String localizacao,
     String? quando,

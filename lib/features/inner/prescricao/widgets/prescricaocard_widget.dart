@@ -90,7 +90,7 @@ class DbluesPrescricaocard extends StatelessWidget {
         ],
         const SizedBox(height: AppSpacing.s01),
         _buildDatas(),
-        if (prescricao.observacoes != null) ...[
+        if (prescricao.observacao != null) ...[
           const SizedBox(height: AppSpacing.s03),
           _buildObservacoes(),
         ],
@@ -178,7 +178,7 @@ class DbluesPrescricaocard extends StatelessWidget {
         ),
       ),
       child: Text(
-        prescricao.observacoes!,
+        prescricao.observacao!,
         style: Get.textTheme.labelSmall?.copyWith(
           color: AppColors.textSecondary,
           height: 1.45,

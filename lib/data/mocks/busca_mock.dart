@@ -1,4 +1,4 @@
-import '../models/busca_model.dart';
+import '../../features/core/busca/busca_model.dart';
 
 /// Especialidades em destaque no Dashboard (com imagem). O asset aponta para
 /// `lib/assets/images/especialidades/` quando portado ao Flutter.
@@ -91,109 +91,109 @@ const List<String> sugestoesLocalizacaoMock = [
 /// Total exibido no cabecalho da tela de Resultados.
 const int resultCountMock = 30;
 
-/// Provedores (medicos) retornados na tela de Resultados da busca.
-const List<BuscaProvedorModel> provedoresBuscaMock = [
-  BuscaProvedorModel(
+/// Profissionais retornados na tela de Resultados da busca.
+const List<ResultadoBuscaModel> provedoresBuscaMock = [
+  ResultadoBuscaModel(
     id: 'p1',
-    name: 'Dra. Helena Marques',
-    role: 'Ortopedista',
-    address: 'Av. Santos Dumont, 1500 · Aldeota, Fortaleza',
-    distanceKm: 2.4,
-    rating: 4.9,
-    reviews: 252,
-    sponsored: true,
-    telehealth: false,
-    highlights: [
+    nome: 'Dra. Helena Marques',
+    especialidade: 'Ortopedista',
+    endereco: 'Av. Santos Dumont, 1500 · Aldeota, Fortaleza',
+    distancia_km: 2.4,
+    nota: 4.9,
+    total_avaliacoes: 252,
+    patrocinado: true,
+    telemedicina: false,
+    destaques: [
       'Aceita novos pacientes',
       'Muito recomendado',
       'Baixo tempo de espera',
     ],
-    photo: 'https://randomuser.me/api/portraits/women/68.jpg',
-    availability: [
-      DisponibilidadeDiaModel(label: '8 Fev', count: 0),
-      DisponibilidadeDiaModel(label: '9 Fev', count: 6),
-      DisponibilidadeDiaModel(label: '10–11 Fev', count: 0),
-      DisponibilidadeDiaModel(label: '12 Fev', count: 2),
+    foto: 'https://randomuser.me/api/portraits/women/68.jpg',
+    disponibilidade: [
+      DisponibilidadeDiaModel(label: '8 Fev', total: 0),
+      DisponibilidadeDiaModel(label: '9 Fev', total: 6),
+      DisponibilidadeDiaModel(label: '10–11 Fev', total: 0),
+      DisponibilidadeDiaModel(label: '12 Fev', total: 2),
     ],
   ),
-  BuscaProvedorModel(
+  ResultadoBuscaModel(
     id: 'p2',
-    name: 'Dr. Bruno Aragão',
-    role: 'Medicina Esportiva',
-    address: 'R. Barbosa de Freitas, 900 · Meireles, Fortaleza',
-    distanceKm: 3.1,
-    rating: 5.0,
-    reviews: 112,
-    telehealth: true,
-    highlights: [
+    nome: 'Dr. Bruno Aragão',
+    especialidade: 'Medicina Esportiva',
+    endereco: 'R. Barbosa de Freitas, 900 · Meireles, Fortaleza',
+    distancia_km: 3.1,
+    nota: 5.0,
+    total_avaliacoes: 112,
+    telemedicina: true,
+    destaques: [
       'Aceita novos pacientes',
       'Atende por vídeo',
       'Muito recomendado',
     ],
-    photo: 'https://randomuser.me/api/portraits/men/75.jpg',
-    availability: [
-      DisponibilidadeDiaModel(label: '8 Fev', count: 5),
-      DisponibilidadeDiaModel(label: '9–11 Fev', count: 0),
-      DisponibilidadeDiaModel(label: '12 Fev', count: 4),
-      DisponibilidadeDiaModel(label: '13 Fev', count: 5),
+    foto: 'https://randomuser.me/api/portraits/men/75.jpg',
+    disponibilidade: [
+      DisponibilidadeDiaModel(label: '8 Fev', total: 5),
+      DisponibilidadeDiaModel(label: '9–11 Fev', total: 0),
+      DisponibilidadeDiaModel(label: '12 Fev', total: 4),
+      DisponibilidadeDiaModel(label: '13 Fev', total: 5),
     ],
   ),
-  BuscaProvedorModel(
+  ResultadoBuscaModel(
     id: 'p3',
-    name: 'Dr. Diego Macêdo',
-    role: 'Ortopedista',
-    address: 'Av. Dom Luís, 300 · Aldeota, Fortaleza',
-    distanceKm: 4.8,
-    rating: 5.0,
-    reviews: 47,
-    telehealth: false,
-    highlights: [
+    nome: 'Dr. Diego Macêdo',
+    especialidade: 'Ortopedista',
+    endereco: 'Av. Dom Luís, 300 · Aldeota, Fortaleza',
+    distancia_km: 4.8,
+    nota: 5.0,
+    total_avaliacoes: 47,
+    telemedicina: false,
+    destaques: [
       'Aceita novos pacientes',
       'Muito recomendado',
       'Baixo tempo de espera',
     ],
-    photo: 'https://randomuser.me/api/portraits/men/32.jpg',
-    availability: [
-      DisponibilidadeDiaModel(label: '8 Fev', count: 3),
-      DisponibilidadeDiaModel(label: '9 Fev', count: 2),
-      DisponibilidadeDiaModel(label: '10 Fev', count: 0),
-      DisponibilidadeDiaModel(label: '11 Fev', count: 4),
+    foto: 'https://randomuser.me/api/portraits/men/32.jpg',
+    disponibilidade: [
+      DisponibilidadeDiaModel(label: '8 Fev', total: 3),
+      DisponibilidadeDiaModel(label: '9 Fev', total: 2),
+      DisponibilidadeDiaModel(label: '10 Fev', total: 0),
+      DisponibilidadeDiaModel(label: '11 Fev', total: 4),
     ],
   ),
-  BuscaProvedorModel(
+  ResultadoBuscaModel(
     id: 'p4',
-    name: 'Dra. Camila Souza',
-    role: 'Fisioterapeuta',
-    address: 'R. Monsenhor Bruno, 1200 · Meireles, Fortaleza',
-    distanceKm: 5.2,
-    rating: 4.8,
-    reviews: 189,
-    telehealth: true,
-    highlights: ['Aceita novos pacientes', 'Atende por vídeo'],
-    photo: 'https://randomuser.me/api/portraits/women/44.jpg',
-    availability: [
-      DisponibilidadeDiaModel(label: '8 Fev', count: 0),
-      DisponibilidadeDiaModel(label: '9 Fev', count: 8),
-      DisponibilidadeDiaModel(label: '10 Fev', count: 3),
-      DisponibilidadeDiaModel(label: '11 Fev', count: 0),
+    nome: 'Dra. Camila Souza',
+    especialidade: 'Fisioterapeuta',
+    endereco: 'R. Monsenhor Bruno, 1200 · Meireles, Fortaleza',
+    distancia_km: 5.2,
+    nota: 4.8,
+    total_avaliacoes: 189,
+    telemedicina: true,
+    destaques: ['Aceita novos pacientes', 'Atende por vídeo'],
+    foto: 'https://randomuser.me/api/portraits/women/44.jpg',
+    disponibilidade: [
+      DisponibilidadeDiaModel(label: '8 Fev', total: 0),
+      DisponibilidadeDiaModel(label: '9 Fev', total: 8),
+      DisponibilidadeDiaModel(label: '10 Fev', total: 3),
+      DisponibilidadeDiaModel(label: '11 Fev', total: 0),
     ],
   ),
-  BuscaProvedorModel(
+  ResultadoBuscaModel(
     id: 'p5',
-    name: 'Dr. Rafael Tavares',
-    role: 'Ortopedista',
-    address: 'Av. Washington Soares, 800 · Edson Queiroz, Fortaleza',
-    distanceKm: 7.6,
-    rating: 4.7,
-    reviews: 76,
-    telehealth: false,
-    highlights: ['Aceita novos pacientes', 'Baixo tempo de espera'],
-    photo: 'https://randomuser.me/api/portraits/men/52.jpg',
-    availability: [
-      DisponibilidadeDiaModel(label: '8 Fev', count: 2),
-      DisponibilidadeDiaModel(label: '9 Fev', count: 0),
-      DisponibilidadeDiaModel(label: '10 Fev', count: 5),
-      DisponibilidadeDiaModel(label: '11 Fev', count: 1),
+    nome: 'Dr. Rafael Tavares',
+    especialidade: 'Ortopedista',
+    endereco: 'Av. Washington Soares, 800 · Edson Queiroz, Fortaleza',
+    distancia_km: 7.6,
+    nota: 4.7,
+    total_avaliacoes: 76,
+    telemedicina: false,
+    destaques: ['Aceita novos pacientes', 'Baixo tempo de espera'],
+    foto: 'https://randomuser.me/api/portraits/men/52.jpg',
+    disponibilidade: [
+      DisponibilidadeDiaModel(label: '8 Fev', total: 2),
+      DisponibilidadeDiaModel(label: '9 Fev', total: 0),
+      DisponibilidadeDiaModel(label: '10 Fev', total: 5),
+      DisponibilidadeDiaModel(label: '11 Fev', total: 1),
     ],
   ),
 ];

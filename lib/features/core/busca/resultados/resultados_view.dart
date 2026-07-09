@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 import '../../../../app_theme.dart';
 import '../../../../core/helpers/snackbar_service.dart';
-import '../../../../data/models/busca_model.dart';
+import '../busca_model.dart';
 import '../widgets/disponibilidadechip_widget.dart';
 import '../widgets/profissionalcard_widget.dart';
 import '../widgets/profissionalskeleton_widget.dart';
@@ -212,7 +212,7 @@ class ResultadosView extends StatelessWidget {
 
   Widget _buildProviderCard(
     ResultadosController controller,
-    BuscaProvedorModel p,
+    ResultadoBuscaModel p,
   ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -229,15 +229,15 @@ class ResultadosView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               DbluesProfissionalcard(
-                name: p.name,
-                role: p.role,
-                rating: p.rating,
-                reviews: p.reviews,
-                photo: p.photo,
-                address: p.address,
-                distanceKm: p.distanceKm,
-                highlights: p.highlights,
-                telehealth: p.telehealth,
+                name: p.nome,
+                role: p.especialidade,
+                rating: p.nota,
+                reviews: p.total_avaliacoes,
+                photo: p.foto,
+                address: p.endereco,
+                distanceKm: p.distancia_km,
+                highlights: p.destaques,
+                telehealth: p.telemedicina,
                 onTap: () => controller.abrirProfissional(p.id),
               ),
               const SizedBox(height: AppSpacing.s05),
@@ -248,7 +248,7 @@ class ResultadosView extends StatelessWidget {
                   return Wrap(
                     spacing: AppSpacing.s03,
                     runSpacing: AppSpacing.s03,
-                    children: p.availability.map((d) {
+                    children: p.disponibilidade.map((d) {
                       return SizedBox(
                         width: chip_width,
                         child: DbluesDisponibilidadechip(

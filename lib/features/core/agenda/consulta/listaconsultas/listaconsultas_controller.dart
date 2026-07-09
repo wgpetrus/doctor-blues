@@ -2,7 +2,7 @@ import 'package:get/get.dart';
 
 import 'package:doctorblues/data/mocks/consultas_mock.dart';
 import '../../../busca/pesquisar/pesquisar_view.dart';
-import '../../agenda_model.dart';
+import 'package:doctorblues/features/core/agenda/consulta/consulta_model.dart';
 
 /// Aba ativa na lista de consultas.
 enum ConsultaAba { futuras, completas, canceladas }
@@ -19,6 +19,8 @@ class ListaconsultasController extends GetxController {
   final nota_avaliacao = 0.obs;
   final dialogo_aberto = Rxn<ConsultaDialogo>();
   final consulta_dialogo = Rxn<ConsultaModel>();
+
+  bool get sheetAberto => avaliacao_aberta.value;
 
   @override
   void onInit() {

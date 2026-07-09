@@ -4,13 +4,14 @@ import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 
 import '../../../app_theme.dart';
-import '../../../features/core/home/home_view.dart';
+import '../../../features/core/agenda/consulta/listaconsultas/listaconsultas_controller.dart';
 import '../../../features/core/agenda/consulta/listaconsultas/listaconsultas_view.dart';
+import '../../../features/core/home/home_view.dart';
+import '../../../features/inner/config/config_controller.dart';
+import '../../../features/inner/config/config_view.dart';
 import '../../../features/inner/meuguia/meuguia_controller.dart';
 import '../../../features/inner/meuguia/meuguia_view.dart';
 import '../../../features/inner/meuguia/widgets/adicionarguia_widget.dart';
-import '../../../features/inner/config/config_controller.dart';
-import '../../../features/inner/config/config_view.dart';
 import '../../../features/inner/prescricao/prescricao_view.dart';
 
 /// Indices das abas do [DbluesBottomNav].
@@ -22,8 +23,11 @@ abstract final class BottomNavTab {
   static const perfil = 4;
 }
 
-/// Bottom Navigation Bar padrao do DoctorBlues (style 3).
-/// Referencia: `docs/docs-dev/doctorblues-ui/src/components/layout/BottomNav.tsx`
+/// Shell View do app — gerencia as abas da bottom navigation.
+///
+/// Atua como a tela receptora principal que contém todas as views
+/// navegáveis pela barra inferior. Registra os controllers globais
+/// e controla a visibilidade da barra quando sheets/modais estão abertos.
 class DbluesBottomNav extends StatefulWidget {
   const DbluesBottomNav({super.key});
 
@@ -32,7 +36,7 @@ class DbluesBottomNav extends StatefulWidget {
 }
 
 class _DbluesBottomNavViewState extends State<DbluesBottomNav> {
-  late final PersistentTabController _tabController;
+  late final PersistentTabController _tab_controller;
 
   static final _screens = [
     const HomeView(),
@@ -44,31 +48,31 @@ class _DbluesBottomNavViewState extends State<DbluesBottomNav> {
 
   static final _items = [
     PersistentBottomNavBarItem(
-      icon: const Icon(CarbonIcons.stethoscope, size: 20),
+      icon: const Icon(CarbonIcons.stethoscope, size: 24),
       title: 'Explorar',
       activeColorPrimary: AppColors.brand60,
       inactiveColorPrimary: AppColors.textSecondary,
     ),
     PersistentBottomNavBarItem(
-      icon: const Icon(CarbonIcons.calendar, size: 20),
+      icon: const Icon(CarbonIcons.calendar, size: 24),
       title: 'Consultas',
       activeColorPrimary: AppColors.brand60,
       inactiveColorPrimary: AppColors.textSecondary,
     ),
     PersistentBottomNavBarItem(
-      icon: const Icon(CarbonIcons.face_satisfied, size: 20),
+      icon: const Icon(CarbonIcons.face_satisfied, size: 24),
       title: 'Meu Guia',
       activeColorPrimary: AppColors.brand60,
       inactiveColorPrimary: AppColors.textSecondary,
     ),
     PersistentBottomNavBarItem(
-      icon: const Icon(CarbonIcons.document, size: 20),
+      icon: const Icon(CarbonIcons.document, size: 24),
       title: 'Prescrições',
       activeColorPrimary: AppColors.brand60,
       inactiveColorPrimary: AppColors.textSecondary,
     ),
     PersistentBottomNavBarItem(
-      icon: const Icon(CarbonIcons.settings, size: 20),
+      icon: const Icon(CarbonIcons.settings, size: 24),
       title: 'Perfil',
       activeColorPrimary: AppColors.brand60,
       inactiveColorPrimary: AppColors.textSecondary,
@@ -78,9 +82,10 @@ class _DbluesBottomNavViewState extends State<DbluesBottomNav> {
   @override
   void initState() {
     super.initState();
-    _tabController = PersistentTabController(initialIndex: _initialTabIndex());
+    _tab_controller = PersistentTabController(initialIndex: _initialTabIndex());
     Get.put(MeuguiaController());
     Get.put(ConfigController());
+    Get.put(ListaconsultasController());
   }
 
   int _initialTabIndex() {
@@ -94,28 +99,30 @@ class _DbluesBottomNavViewState extends State<DbluesBottomNav> {
 
   @override
   void dispose() {
-    _tabController.dispose();
+    _tab_controller.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      final esconderNav = Get.find<ConfigController>().sheetAberto;
+      final config_sheet = Get.find<ConfigController>().modal_aberto.value == ConfigModal.excluirConta;
+      final consultas_sheet = Get.find<ListaconsultasController>().avaliacao_aberta.value;
+      final esconder_nav = config_sheet || consultas_sheet;
 
       return Stack(
         fit: StackFit.expand,
         children: [
           PersistentTabView(
             context,
-            controller: _tabController,
+            controller: _tab_controller,
             screens: _screens,
             items: _items,
             navBarStyle: NavBarStyle.style3,
             navBarHeight: AppSizes.bottomNavHeight,
             backgroundColor: AppColors.layer01,
             confineToSafeArea: true,
-            isVisible: !esconderNav,
+            isVisible: !esconder_nav,
             popBehaviorOnSelectedNavBarItemPress: PopBehavior.all,
             handleAndroidBackButtonPress: true,
             resizeToAvoidBottomInset: true,

@@ -9,7 +9,7 @@ const List<MeuguiaItemModel> guiaMedsMock = [
     subtitulo: '1 comprimido · após o café',
     kind: MeuguiaKind.med,
     dias: [],
-    source: 'professional',
+    origem: 'professional',
     prescrito_por: 'Dra. Helena Marques',
   ),
   MeuguiaItemModel(
@@ -19,7 +19,7 @@ const List<MeuguiaItemModel> guiaMedsMock = [
     subtitulo: '1 comprimido · após o jantar',
     kind: MeuguiaKind.med,
     dias: [],
-    source: 'professional',
+    origem: 'professional',
     prescrito_por: 'Dra. Helena Marques',
   ),
 ];
@@ -33,7 +33,7 @@ const List<MeuguiaItemModel> guiaRotinaMock = [
     subtitulo: '30 min · ritmo leve',
     kind: MeuguiaKind.activity,
     dias: [],
-    source: 'user',
+    origem: 'user',
   ),
   MeuguiaItemModel(
     id: 'r2',
@@ -42,7 +42,7 @@ const List<MeuguiaItemModel> guiaRotinaMock = [
     subtitulo: 'Medir e anotar',
     kind: MeuguiaKind.measure,
     dias: [],
-    source: 'user',
+    origem: 'user',
   ),
   MeuguiaItemModel(
     id: 'r3',
@@ -51,7 +51,7 @@ const List<MeuguiaItemModel> guiaRotinaMock = [
     subtitulo: 'Ao longo do dia',
     kind: MeuguiaKind.habito,
     dias: [],
-    source: 'user',
+    origem: 'user',
   ),
   MeuguiaItemModel(
     id: 'r4',
@@ -60,7 +60,7 @@ const List<MeuguiaItemModel> guiaRotinaMock = [
     subtitulo: '10 min antes de dormir',
     kind: MeuguiaKind.activity,
     dias: [],
-    source: 'user',
+    origem: 'user',
   ),
 ];
 

@@ -5,7 +5,7 @@ import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 import 'package:doctorblues/app_theme.dart';
 import 'package:doctorblues/core/helpers/snackbar_service.dart';
 import 'package:doctorblues/core/widgets/buttons/dblues_button.dart';
-import '../../agenda_model.dart';
+import '../consulta_model.dart';
 import '../../agenda_helper.dart';
 import '../detalheconsulta/detalheconsulta_view.dart';
 import '../../widgets/consultamodal_widget.dart';
@@ -20,8 +20,6 @@ class ListaconsultasView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Get.put(ListaconsultasController());
-
     return Scaffold(
       backgroundColor: AppColors.bg,
       body: Stack(

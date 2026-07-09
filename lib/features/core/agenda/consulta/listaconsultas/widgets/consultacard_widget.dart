@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 
 import 'package:doctorblues/app_theme.dart';
-import '../../../agenda_model.dart';
+import 'package:doctorblues/features/core/agenda/consulta/consulta_model.dart';
 import '../../../agenda_helper.dart';
 
 /// Card de consulta exibido na lista.

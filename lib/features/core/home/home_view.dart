@@ -220,12 +220,12 @@ class HomeView extends StatelessWidget {
               return Padding(
                 padding: const EdgeInsets.only(right: AppSpacing.s04),
                 child: DbluesProfissionaldestaque(
-                  name: profissional.name,
-                  role: profissional.role,
-                  rating: profissional.rating,
-                  reviews: profissional.reviews,
-                  photo: profissional.photo,
-                  telehealth: profissional.telehealth,
+                  name: profissional.nome,
+                  role: profissional.especialidade,
+                  rating: profissional.nota,
+                  reviews: profissional.total_avaliacoes,
+                  photo: profissional.foto,
+                  telehealth: profissional.telemedicina,
                   onTap: () => controller.abrirProfissional(profissional.id),
                 ),
               );

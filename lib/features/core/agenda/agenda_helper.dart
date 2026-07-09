@@ -1,4 +1,4 @@
-import 'agenda_model.dart';
+import 'consulta/consulta_model.dart';
 
 /// Helpers de formatação de datas e status para a feature de agenda.
 abstract final class AgendaHelper {

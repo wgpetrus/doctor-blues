@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../app_theme.dart';
-import '../../../../data/models/busca_model.dart';
+import '../busca_model.dart';
 
 /// Chip de disponibilidade (dia com horarios).
 class DbluesDisponibilidadechip extends StatelessWidget {
@@ -12,7 +12,7 @@ class DbluesDisponibilidadechip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final has_slots = day.count > 0;
+    final has_slots = day.total > 0;
 
     return GestureDetector(
       onTap: has_slots ? onTap : null,
@@ -38,7 +38,7 @@ class DbluesDisponibilidadechip extends StatelessWidget {
             const SizedBox(height: AppSpacing.s01),
             Text(
               has_slots
-                  ? '${day.count} horário${day.count > 1 ? 's' : ''}'
+                  ? '${day.total} horário${day.total > 1 ? 's' : ''}'
                   : 'Sem horários',
               style: Get.textTheme.labelSmall?.copyWith(
                 color: has_slots

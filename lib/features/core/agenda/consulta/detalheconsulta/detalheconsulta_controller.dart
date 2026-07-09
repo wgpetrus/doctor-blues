@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 
 import 'package:doctorblues/data/mocks/consultas_mock.dart';
-import '../../agenda_model.dart';
+import '../consulta_model.dart';
 
 /// Gerencia estado e fluxo do detalhe da consulta.
 class DetalheconsultaController extends GetxController {

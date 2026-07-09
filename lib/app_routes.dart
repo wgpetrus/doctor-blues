@@ -17,10 +17,10 @@ abstract final class AppRoutes {
   static const initial = home;
 
   static List<GetPage<dynamic>> get pages => [
-    // TODO: registrar SplashView em [wrapper] quando feature wrapper existir
-    // GetPage(name: wrapper, page: SplashView.new),
+    // TODO: registrar WrapperView em [wrapper] quando feature wrapper existir
+    // GetPage(name: wrapper, page: () => const WrapperView()),
     // TODO: registrar fluxo de auth em [auth] quando feature auth existir
-    // GetPage(name: auth, page: AuthView.new),
+    // GetPage(name: auth, page: () => const AuthView()),
     GetPage(name: home, page: () => const DbluesBottomNav()),
   ];
 }

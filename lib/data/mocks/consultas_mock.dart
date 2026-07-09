@@ -1,4 +1,4 @@
-import '../../features/core/agenda/agenda_model.dart';
+import '../../features/core/agenda/consulta/consulta_model.dart';
 import '../../features/inner/prescricao/prescricao_model.dart';
 
 /// Gera um horario ISO relativo a "agora" para manter os rotulos coerentes.
@@ -116,7 +116,7 @@ const List<PrescricaoModel> prescricoesMock = [
     especialidade: 'Ortopedista',
     emitida_em: '2026-06-24',
     expira_em: '2026-12-24',
-    observacoes:
+    observacao:
         'Tomar após as refeições. Suspender em caso de dor no estômago.',
   ),
   PrescricaoModel(

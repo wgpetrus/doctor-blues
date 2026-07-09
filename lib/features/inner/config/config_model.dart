@@ -1,50 +1,47 @@
-/// Usuario logado no app (paciente).
+/// Usuário logado no app (paciente).
 class UsuarioModel {
   final String nome;
   final String email;
-  final String phone;
+  final String telefone;
   final String sexo;
   final String nascimento;
 
   const UsuarioModel({
     required this.nome,
     required this.email,
-    this.phone = '',
+    this.telefone = '',
     this.sexo = '',
     this.nascimento = '',
   });
 
   factory UsuarioModel.fromMap(Map<String, dynamic> map) {
-    return UsuarioModel(
-      nome: map['nome'] ?? '',
-      email: map['email'] ?? '',
-      phone: map['phone'] ?? '',
-      sexo: map['sexo'] ?? '',
-      nascimento: map['nascimento'] ?? '',
-    );
+    // TODO: implementar desserialização do backend
+    throw UnimplementedError();
   }
 
   Map<String, dynamic> toMap() {
-    return {
-      'nome': nome,
-      'email': email,
-      'phone': phone,
-      'sexo': sexo,
-      'nascimento': nascimento,
-    };
+    // TODO: implementar serialização para o backend
+    throw UnimplementedError();
   }
 }
 
-/// Texto legal/institucional exibido no Perfil (termos, privacidade, sobre).
+/// Texto legal/institucional exibido no Perfil.
 class TextoLegalModel {
-  final String title;
-  final String body;
+  final String titulo;
+  final String corpo;
 
-  const TextoLegalModel({required this.title, required this.body});
+  const TextoLegalModel({
+    required this.titulo,
+    required this.corpo,
+  });
 
   factory TextoLegalModel.fromMap(Map<String, dynamic> map) {
-    return TextoLegalModel(title: map['title'] ?? '', body: map['body'] ?? '');
+    // TODO: implementar desserialização do backend
+    throw UnimplementedError();
   }
 
-  Map<String, dynamic> toMap() => {'title': title, 'body': body};
+  Map<String, dynamic> toMap() {
+    // TODO: implementar serialização para o backend
+    throw UnimplementedError();
+  }
 }

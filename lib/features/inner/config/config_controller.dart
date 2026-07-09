@@ -77,7 +77,7 @@ class ConfigController extends GetxController {
     };
   }
 
-  String corpoLegal(ConfigModal modal) => _textoLegal(modal)?.body ?? '';
+  String corpoLegal(ConfigModal modal) => _textoLegal(modal)?.corpo ?? '';
 
-  String tituloLegal(ConfigModal modal) => _textoLegal(modal)?.title ?? '';
+  String tituloLegal(ConfigModal modal) => _textoLegal(modal)?.titulo ?? '';
 }

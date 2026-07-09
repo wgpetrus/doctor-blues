@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 import '../../medico/detalhesmedico/detalhesmedico_view.dart';
 import '../../../../data/mocks/busca_mock.dart';
-import '../../../../data/models/busca_model.dart';
+import 'package:doctorblues/features/core/busca/busca_model.dart';
 
 /// Controlador da tela de resultados da busca.
 class ResultadosController extends GetxController {
@@ -10,7 +10,7 @@ class ResultadosController extends GetxController {
   final modo = 'local'.obs;
   final quando_id = 'any'.obs;
   final convenio_id = 'any'.obs;
-  final provedores = <BuscaProvedorModel>[].obs;
+  final provedores = <ResultadoBuscaModel>[].obs;
   final total = 0.obs;
   final is_loading = false.obs;
 

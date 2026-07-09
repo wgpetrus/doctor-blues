@@ -7,83 +7,83 @@ const Map<String, MedicoModel> medicoMock = {
     id: 'p1',
     bio:
         'Especialista em ortopedia com foco em lesões esportivas e reabilitação. Atende adultos e atletas amadores, com abordagem conservadora sempre que possível.',
-    acceptingNewPatients: true,
-    waitTimeRating: 4.9,
-    bedsideRating: 5.0,
-    locations: [
-      LocalMedicoModel(
+    aceita_novos: true,
+    nota_espera: 4.9,
+    nota_atendimento: 5.0,
+    consultorios: [
+      ConsultorioModel(
         label: 'Consultório Aldeota',
-        address: 'Av. Santos Dumont, 1500 · Aldeota, Fortaleza',
+        endereco: 'Av. Santos Dumont, 1500 · Aldeota, Fortaleza',
       ),
-      LocalMedicoModel(
+      ConsultorioModel(
         label: 'Consultório Meireles',
-        address: 'R. Barbosa de Freitas, 210 · Meireles, Fortaleza',
+        endereco: 'R. Barbosa de Freitas, 210 · Meireles, Fortaleza',
       ),
     ],
-    insurances: [
-      ConvenioMedicoModel(id: 'i1', name: 'Amil'),
-      ConvenioMedicoModel(id: 'i2', name: 'Bradesco Saúde'),
-      ConvenioMedicoModel(id: 'i3', name: 'SulAmérica'),
-      ConvenioMedicoModel(id: 'i4', name: 'Unimed'),
-      ConvenioMedicoModel(id: 'i5', name: 'NotreDame Intermédica'),
+    convenios: [
+      ConvenioModel(id: 'i1', nome: 'Amil'),
+      ConvenioModel(id: 'i2', nome: 'Bradesco Saúde'),
+      ConvenioModel(id: 'i3', nome: 'SulAmérica'),
+      ConvenioModel(id: 'i4', nome: 'Unimed'),
+      ConvenioModel(id: 'i5', nome: 'NotreDame Intermédica'),
     ],
-    insuranceConfirmedPct: 99,
-    education: [
+    percentual_convenio: 99,
+    formacao: [
       'Medicina — Universidade Federal do Ceará',
       'Residência em Ortopedia e Traumatologia — Hospital das Clínicas (USP)',
       'Fellowship em Medicina do Esporte — Dartmouth College',
     ],
-    practiceNames: ['Centro de Ortopedia e Esporte'],
-    hospitalAffiliations: ['Hospital São Carlos', 'Hospital Monte Klinikum'],
-    boardCertifications: [
+    nomes_clinica: ['Centro de Ortopedia e Esporte'],
+    afiliacoes: ['Hospital São Carlos', 'Hospital Monte Klinikum'],
+    certificacoes: [
       'Sociedade Brasileira de Ortopedia e Traumatologia',
       'Sociedade Brasileira de Medicina do Exercício e do Esporte',
     ],
-    languages: ['Português', 'Inglês'],
-    photoCount: 6,
-    slots: [
+    idiomas: ['Português', 'Inglês'],
+    total_fotos: 6,
+    horarios: [
       GrupoHorarioModel(
-        date: 'Qui, 8 fev',
-        times: ['10:30', '11:15', '13:00', '14:00', '16:00'],
+        data: 'Qui, 8 fev',
+        horarios: ['10:30', '11:15', '13:00', '14:00', '16:00'],
       ),
       GrupoHorarioModel(
-        date: 'Seg, 12 fev',
-        times: ['10:30', '11:15', '14:00', '16:00'],
+        data: 'Seg, 12 fev',
+        horarios: ['10:30', '11:15', '14:00', '16:00'],
       ),
       GrupoHorarioModel(
-        date: 'Ter, 13 fev',
-        times: ['10:30', '11:15', '13:00', '14:00', '16:00'],
+        data: 'Ter, 13 fev',
+        horarios: ['10:30', '11:15', '13:00', '14:00', '16:00'],
       ),
     ],
-    reviews: [
-      AvaliacaoModel(
-        author: 'Dana F.',
-        date: '12/12/2025',
-        rating: 5,
-        comment:
+    avaliacoes: [
+      ReviewMedicoModel(
+        autor: 'Dana F.',
+        data: '12/12/2025',
+        nota: 5,
+        comentario:
             'Experiência ótima! Equipe atenciosa e consulta bem detalhada. Recomendo muito.',
-        verified: true,
+        verificada: true,
       ),
-      AvaliacaoModel(
-        author: 'Renato M.',
-        date: '02/12/2025',
-        rating: 5,
-        comment: 'Explicou tudo com calma e o tempo de espera foi mínimo.',
-        verified: true,
+      ReviewMedicoModel(
+        autor: 'Renato M.',
+        data: '02/12/2025',
+        nota: 5,
+        comentario: 'Explicou tudo com calma e o tempo de espera foi mínimo.',
+        verificada: true,
       ),
-      AvaliacaoModel(
-        author: 'Camila S.',
-        date: '20/11/2025',
-        rating: 4,
-        comment: 'Bom atendimento, só achei o consultório um pouco apertado.',
-        verified: false,
+      ReviewMedicoModel(
+        autor: 'Camila S.',
+        data: '20/11/2025',
+        nota: 4,
+        comentario: 'Bom atendimento, só achei o consultório um pouco apertado.',
+        verificada: false,
       ),
-      AvaliacaoModel(
-        author: 'Pedro L.',
-        date: '05/11/2025',
-        rating: 5,
-        comment: 'Já é a terceira vez que consulto e sempre saio satisfeito.',
-        verified: true,
+      ReviewMedicoModel(
+        autor: 'Pedro L.',
+        data: '05/11/2025',
+        nota: 5,
+        comentario: 'Já é a terceira vez que consulto e sempre saio satisfeito.',
+        verificada: true,
       ),
     ],
   ),
@@ -91,58 +91,58 @@ const Map<String, MedicoModel> medicoMock = {
     id: 'p2',
     bio:
         'Médico especializado em medicina esportiva, com experiência em acompanhamento de atletas de alto rendimento e reabilitação pós-lesão.',
-    acceptingNewPatients: true,
-    waitTimeRating: 5.0,
-    bedsideRating: 5.0,
-    locations: [
-      LocalMedicoModel(
+    aceita_novos: true,
+    nota_espera: 5.0,
+    nota_atendimento: 5.0,
+    consultorios: [
+      ConsultorioModel(
         label: 'Consultório Meireles',
-        address: 'R. Barbosa de Freitas, 900 · Meireles, Fortaleza',
+        endereco: 'R. Barbosa de Freitas, 900 · Meireles, Fortaleza',
       ),
     ],
-    insurances: [
-      ConvenioMedicoModel(id: 'i1', name: 'Amil'),
-      ConvenioMedicoModel(id: 'i2', name: 'Hapvida'),
-      ConvenioMedicoModel(id: 'i3', name: 'Unimed'),
+    convenios: [
+      ConvenioModel(id: 'i1', nome: 'Amil'),
+      ConvenioModel(id: 'i2', nome: 'Hapvida'),
+      ConvenioModel(id: 'i3', nome: 'Unimed'),
     ],
-    insuranceConfirmedPct: 97,
-    education: [
+    percentual_convenio: 97,
+    formacao: [
       'Medicina — Universidade de Fortaleza',
       'Residência em Medicina do Esporte — Universidade Federal de São Paulo',
     ],
-    practiceNames: ['Clínica de Medicina Esportiva Meireles'],
-    hospitalAffiliations: ['Hospital Geral de Fortaleza'],
-    boardCertifications: [
+    nomes_clinica: ['Clínica de Medicina Esportiva Meireles'],
+    afiliacoes: ['Hospital Geral de Fortaleza'],
+    certificacoes: [
       'Sociedade Brasileira de Medicina do Exercício e do Esporte',
     ],
-    languages: ['Português', 'Espanhol'],
-    photoCount: 4,
-    slots: [
+    idiomas: ['Português', 'Espanhol'],
+    total_fotos: 4,
+    horarios: [
       GrupoHorarioModel(
-        date: 'Qui, 8 fev',
-        times: ['08:00', '09:30', '11:00', '15:00', '17:00'],
+        data: 'Qui, 8 fev',
+        horarios: ['08:00', '09:30', '11:00', '15:00', '17:00'],
       ),
-      GrupoHorarioModel(date: 'Sex, 9 fev', times: ['08:00', '10:00']),
+      GrupoHorarioModel(data: 'Sex, 9 fev', horarios: ['08:00', '10:00']),
       GrupoHorarioModel(
-        date: 'Ter, 13 fev',
-        times: ['08:00', '09:30', '11:00', '15:00', '17:00'],
+        data: 'Ter, 13 fev',
+        horarios: ['08:00', '09:30', '11:00', '15:00', '17:00'],
       ),
     ],
-    reviews: [
-      AvaliacaoModel(
-        author: 'Bruna K.',
-        date: '18/12/2025',
-        rating: 5,
-        comment:
+    avaliacoes: [
+      ReviewMedicoModel(
+        autor: 'Bruna K.',
+        data: '18/12/2025',
+        nota: 5,
+        comentario:
             'Atendimento por vídeo funcionou perfeitamente, muito prático.',
-        verified: true,
+        verificada: true,
       ),
-      AvaliacaoModel(
-        author: 'Igor T.',
-        date: '01/12/2025',
-        rating: 5,
-        comment: 'Excelente profissional, resolveu meu problema rapidamente.',
-        verified: true,
+      ReviewMedicoModel(
+        autor: 'Igor T.',
+        data: '01/12/2025',
+        nota: 5,
+        comentario: 'Excelente profissional, resolveu meu problema rapidamente.',
+        verificada: true,
       ),
     ],
   ),
@@ -150,54 +150,54 @@ const Map<String, MedicoModel> medicoMock = {
     id: 'p3',
     bio:
         'Ortopedista com atuação em cirurgia de joelho e quadril, priorizando tratamentos minimamente invasivos.',
-    acceptingNewPatients: true,
-    waitTimeRating: 4.8,
-    bedsideRating: 4.9,
-    locations: [
-      LocalMedicoModel(
+    aceita_novos: true,
+    nota_espera: 4.8,
+    nota_atendimento: 4.9,
+    consultorios: [
+      ConsultorioModel(
         label: 'Consultório Aldeota',
-        address: 'Av. Dom Luís, 300 · Aldeota, Fortaleza',
+        endereco: 'Av. Dom Luís, 300 · Aldeota, Fortaleza',
       ),
     ],
-    insurances: [
-      ConvenioMedicoModel(id: 'i1', name: 'Bradesco Saúde'),
-      ConvenioMedicoModel(id: 'i2', name: 'SulAmérica'),
-      ConvenioMedicoModel(id: 'i3', name: 'Unimed'),
-      ConvenioMedicoModel(id: 'i4', name: 'Cassi'),
+    convenios: [
+      ConvenioModel(id: 'i1', nome: 'Bradesco Saúde'),
+      ConvenioModel(id: 'i2', nome: 'SulAmérica'),
+      ConvenioModel(id: 'i3', nome: 'Unimed'),
+      ConvenioModel(id: 'i4', nome: 'Cassi'),
     ],
-    insuranceConfirmedPct: 98,
-    education: [
+    percentual_convenio: 98,
+    formacao: [
       'Medicina — Universidade Federal do Ceará',
       'Residência em Ortopedia e Traumatologia — Hospital Geral de Fortaleza',
     ],
-    practiceNames: ['Centro de Ortopedia Dom Luís'],
-    hospitalAffiliations: ['Hospital Monte Klinikum'],
-    boardCertifications: ['Sociedade Brasileira de Ortopedia e Traumatologia'],
-    languages: ['Português'],
-    photoCount: 3,
-    slots: [
-      GrupoHorarioModel(date: 'Qui, 8 fev', times: ['09:00', '10:00', '13:30']),
-      GrupoHorarioModel(date: 'Sex, 9 fev', times: ['09:00', '11:00']),
+    nomes_clinica: ['Centro de Ortopedia Dom Luís'],
+    afiliacoes: ['Hospital Monte Klinikum'],
+    certificacoes: ['Sociedade Brasileira de Ortopedia e Traumatologia'],
+    idiomas: ['Português'],
+    total_fotos: 3,
+    horarios: [
+      GrupoHorarioModel(data: 'Qui, 8 fev', horarios: ['09:00', '10:00', '13:30']),
+      GrupoHorarioModel(data: 'Sex, 9 fev', horarios: ['09:00', '11:00']),
       GrupoHorarioModel(
-        date: 'Seg, 12 fev',
-        times: ['09:00', '10:00', '13:30', '15:00'],
+        data: 'Seg, 12 fev',
+        horarios: ['09:00', '10:00', '13:30', '15:00'],
       ),
     ],
-    reviews: [
-      AvaliacaoModel(
-        author: 'Fernanda C.',
-        date: '22/12/2025',
-        rating: 5,
-        comment:
+    avaliacoes: [
+      ReviewMedicoModel(
+        autor: 'Fernanda C.',
+        data: '22/12/2025',
+        nota: 5,
+        comentario:
             'Muito atencioso e explicou todo o pós-operatório com clareza.',
-        verified: true,
+        verificada: true,
       ),
-      AvaliacaoModel(
-        author: 'Lucas A.',
-        date: '10/12/2025',
-        rating: 5,
-        comment: 'Recomendo, atendimento rápido e eficiente.',
-        verified: true,
+      ReviewMedicoModel(
+        autor: 'Lucas A.',
+        data: '10/12/2025',
+        nota: 5,
+        comentario: 'Recomendo, atendimento rápido e eficiente.',
+        verificada: true,
       ),
     ],
   ),
@@ -205,53 +205,53 @@ const Map<String, MedicoModel> medicoMock = {
     id: 'p4',
     bio:
         'Fisioterapeuta com foco em reabilitação ortopédica e recuperação funcional pós-cirúrgica.',
-    acceptingNewPatients: true,
-    waitTimeRating: 4.7,
-    bedsideRating: 4.9,
-    locations: [
-      LocalMedicoModel(
+    aceita_novos: true,
+    nota_espera: 4.7,
+    nota_atendimento: 4.9,
+    consultorios: [
+      ConsultorioModel(
         label: 'Consultório Meireles',
-        address: 'R. Monsenhor Bruno, 1200 · Meireles, Fortaleza',
+        endereco: 'R. Monsenhor Bruno, 1200 · Meireles, Fortaleza',
       ),
     ],
-    insurances: [
-      ConvenioMedicoModel(id: 'i1', name: 'Amil'),
-      ConvenioMedicoModel(id: 'i2', name: 'Hapvida'),
+    convenios: [
+      ConvenioModel(id: 'i1', nome: 'Amil'),
+      ConvenioModel(id: 'i2', nome: 'Hapvida'),
     ],
-    insuranceConfirmedPct: 95,
-    education: [
+    percentual_convenio: 95,
+    formacao: [
       'Fisioterapia — Universidade de Fortaleza',
       'Especialização em Fisioterapia Ortopédica e Esportiva',
     ],
-    practiceNames: ['Studio de Reabilitação Monsenhor Bruno'],
-    hospitalAffiliations: [],
-    boardCertifications: [
+    nomes_clinica: ['Studio de Reabilitação Monsenhor Bruno'],
+    afiliacoes: [],
+    certificacoes: [
       'Conselho Regional de Fisioterapia e Terapia Ocupacional',
     ],
-    languages: ['Português', 'Inglês'],
-    photoCount: 5,
-    slots: [
+    idiomas: ['Português', 'Inglês'],
+    total_fotos: 5,
+    horarios: [
       GrupoHorarioModel(
-        date: 'Sex, 9 fev',
-        times: ['08:00', '09:00', '10:00', '16:00'],
+        data: 'Sex, 9 fev',
+        horarios: ['08:00', '09:00', '10:00', '16:00'],
       ),
-      GrupoHorarioModel(date: 'Sáb, 10 fev', times: ['08:00', '09:00']),
+      GrupoHorarioModel(data: 'Sáb, 10 fev', horarios: ['08:00', '09:00']),
     ],
-    reviews: [
-      AvaliacaoModel(
-        author: 'Marina V.',
-        date: '15/12/2025',
-        rating: 5,
-        comment:
+    avaliacoes: [
+      ReviewMedicoModel(
+        autor: 'Marina V.',
+        data: '15/12/2025',
+        nota: 5,
+        comentario:
             'Sessões muito bem conduzidas, evolução visível a cada semana.',
-        verified: true,
+        verificada: true,
       ),
-      AvaliacaoModel(
-        author: 'Diego M.',
-        date: '03/12/2025',
-        rating: 4,
-        comment: 'Ótimo profissional, só a agenda é um pouco concorrida.',
-        verified: false,
+      ReviewMedicoModel(
+        autor: 'Diego M.',
+        data: '03/12/2025',
+        nota: 4,
+        comentario: 'Ótimo profissional, só a agenda é um pouco concorrida.',
+        verificada: false,
       ),
     ],
   ),
@@ -259,51 +259,51 @@ const Map<String, MedicoModel> medicoMock = {
     id: 'p5',
     bio:
         'Ortopedista clínico-geral, com atendimento humanizado voltado a lesões do dia a dia e acompanhamento contínuo.',
-    acceptingNewPatients: true,
-    waitTimeRating: 4.6,
-    bedsideRating: 4.8,
-    locations: [
-      LocalMedicoModel(
+    aceita_novos: true,
+    nota_espera: 4.6,
+    nota_atendimento: 4.8,
+    consultorios: [
+      ConsultorioModel(
         label: 'Consultório Edson Queiroz',
-        address: 'Av. Washington Soares, 800 · Edson Queiroz, Fortaleza',
+        endereco: 'Av. Washington Soares, 800 · Edson Queiroz, Fortaleza',
       ),
     ],
-    insurances: [
-      ConvenioMedicoModel(id: 'i1', name: 'Unimed'),
-      ConvenioMedicoModel(id: 'i2', name: 'SulAmérica'),
+    convenios: [
+      ConvenioModel(id: 'i1', nome: 'Unimed'),
+      ConvenioModel(id: 'i2', nome: 'SulAmérica'),
     ],
-    insuranceConfirmedPct: 96,
-    education: [
+    percentual_convenio: 96,
+    formacao: [
       'Medicina — Unichristus',
       'Residência em Ortopedia e Traumatologia — Hospital Geral de Fortaleza',
     ],
-    practiceNames: ['Clínica Washington Soares'],
-    hospitalAffiliations: ['Hospital Geral de Fortaleza'],
-    boardCertifications: ['Sociedade Brasileira de Ortopedia e Traumatologia'],
-    languages: ['Português'],
-    photoCount: 2,
-    slots: [
-      GrupoHorarioModel(date: 'Qui, 8 fev', times: ['10:00', '14:00']),
+    nomes_clinica: ['Clínica Washington Soares'],
+    afiliacoes: ['Hospital Geral de Fortaleza'],
+    certificacoes: ['Sociedade Brasileira de Ortopedia e Traumatologia'],
+    idiomas: ['Português'],
+    total_fotos: 2,
+    horarios: [
+      GrupoHorarioModel(data: 'Qui, 8 fev', horarios: ['10:00', '14:00']),
       GrupoHorarioModel(
-        date: 'Sáb, 10 fev',
-        times: ['09:00', '10:00', '11:00', '15:00', '16:00'],
+        data: 'Sáb, 10 fev',
+        horarios: ['09:00', '10:00', '11:00', '15:00', '16:00'],
       ),
-      GrupoHorarioModel(date: 'Dom, 11 fev', times: ['09:00']),
+      GrupoHorarioModel(data: 'Dom, 11 fev', horarios: ['09:00']),
     ],
-    reviews: [
-      AvaliacaoModel(
-        author: 'Letícia O.',
-        date: '28/11/2025',
-        rating: 5,
-        comment: 'Consulta tranquila e explicações bem claras.',
-        verified: true,
+    avaliacoes: [
+      ReviewMedicoModel(
+        autor: 'Letícia O.',
+        data: '28/11/2025',
+        nota: 5,
+        comentario: 'Consulta tranquila e explicações bem claras.',
+        verificada: true,
       ),
-      AvaliacaoModel(
-        author: 'Bruno A.',
-        date: '14/11/2025',
-        rating: 4,
-        comment: 'Bom médico, recomendo para dores no dia a dia.',
-        verified: true,
+      ReviewMedicoModel(
+        autor: 'Bruno A.',
+        data: '14/11/2025',
+        nota: 4,
+        comentario: 'Bom médico, recomendo para dores no dia a dia.',
+        verificada: true,
       ),
     ],
   ),
@@ -311,49 +311,49 @@ const Map<String, MedicoModel> medicoMock = {
     id: '1',
     bio:
         'Clínico geral com atendimento humanizado, focado em prevenção e acompanhamento contínuo da saúde do paciente.',
-    acceptingNewPatients: true,
-    waitTimeRating: 4.9,
-    bedsideRating: 5.0,
-    locations: [
-      LocalMedicoModel(
+    aceita_novos: true,
+    nota_espera: 4.9,
+    nota_atendimento: 5.0,
+    consultorios: [
+      ConsultorioModel(
         label: 'Consultório Aldeota',
-        address: 'Av. Santos Dumont, 1200 · Aldeota, Fortaleza',
+        endereco: 'Av. Santos Dumont, 1200 · Aldeota, Fortaleza',
       ),
     ],
-    insurances: [
-      ConvenioMedicoModel(id: 'i1', name: 'Amil'),
-      ConvenioMedicoModel(id: 'i2', name: 'Unimed'),
-      ConvenioMedicoModel(id: 'i3', name: 'Bradesco Saúde'),
+    convenios: [
+      ConvenioModel(id: 'i1', nome: 'Amil'),
+      ConvenioModel(id: 'i2', nome: 'Unimed'),
+      ConvenioModel(id: 'i3', nome: 'Bradesco Saúde'),
     ],
-    insuranceConfirmedPct: 98,
-    education: [
+    percentual_convenio: 98,
+    formacao: [
       'Medicina — Universidade Federal do Ceará',
       'Residência em Clínica Médica — Hospital Geral de Fortaleza',
     ],
-    practiceNames: ['Clínica Geral Aldeota'],
-    hospitalAffiliations: ['Hospital São Carlos'],
-    boardCertifications: ['Sociedade Brasileira de Clínica Médica'],
-    languages: ['Português', 'Inglês'],
-    photoCount: 4,
-    slots: [
-      GrupoHorarioModel(date: 'Qui, 8 fev', times: ['09:00', '10:00', '14:00']),
-      GrupoHorarioModel(date: 'Sex, 9 fev', times: ['09:00', '11:00', '15:00']),
+    nomes_clinica: ['Clínica Geral Aldeota'],
+    afiliacoes: ['Hospital São Carlos'],
+    certificacoes: ['Sociedade Brasileira de Clínica Médica'],
+    idiomas: ['Português', 'Inglês'],
+    total_fotos: 4,
+    horarios: [
+      GrupoHorarioModel(data: 'Qui, 8 fev', horarios: ['09:00', '10:00', '14:00']),
+      GrupoHorarioModel(data: 'Sex, 9 fev', horarios: ['09:00', '11:00', '15:00']),
     ],
-    reviews: [
-      AvaliacaoModel(
-        author: 'Marina V.',
-        date: '10/12/2025',
-        rating: 5,
-        comment:
+    avaliacoes: [
+      ReviewMedicoModel(
+        autor: 'Marina V.',
+        data: '10/12/2025',
+        nota: 5,
+        comentario:
             'Atendimento excelente, muito atencioso e explicou tudo direitinho.',
-        verified: true,
+        verificada: true,
       ),
-      AvaliacaoModel(
-        author: 'Pedro L.',
-        date: '28/11/2025',
-        rating: 5,
-        comment: 'Sempre consulto com ele, recomendo muito.',
-        verified: true,
+      ReviewMedicoModel(
+        autor: 'Pedro L.',
+        data: '28/11/2025',
+        nota: 5,
+        comentario: 'Sempre consulto com ele, recomendo muito.',
+        verificada: true,
       ),
     ],
   ),
@@ -361,50 +361,50 @@ const Map<String, MedicoModel> medicoMock = {
     id: '2',
     bio:
         'Pediatra dedicada ao acompanhamento do crescimento e desenvolvimento infantil, do recém-nascido à adolescência.',
-    acceptingNewPatients: true,
-    waitTimeRating: 4.8,
-    bedsideRating: 5.0,
-    locations: [
-      LocalMedicoModel(
+    aceita_novos: true,
+    nota_espera: 4.8,
+    nota_atendimento: 5.0,
+    consultorios: [
+      ConsultorioModel(
         label: 'Consultório Meireles',
-        address: 'R. Barbosa de Freitas, 450 · Meireles, Fortaleza',
+        endereco: 'R. Barbosa de Freitas, 450 · Meireles, Fortaleza',
       ),
     ],
-    insurances: [
-      ConvenioMedicoModel(id: 'i1', name: 'Hapvida'),
-      ConvenioMedicoModel(id: 'i2', name: 'Unimed'),
+    convenios: [
+      ConvenioModel(id: 'i1', nome: 'Hapvida'),
+      ConvenioModel(id: 'i2', nome: 'Unimed'),
     ],
-    insuranceConfirmedPct: 97,
-    education: [
+    percentual_convenio: 97,
+    formacao: [
       'Medicina — Universidade de Fortaleza',
       'Residência em Pediatria — Hospital Infantil Albert Sabin',
     ],
-    practiceNames: ['Clínica Pediátrica Meireles'],
-    hospitalAffiliations: ['Hospital Infantil Albert Sabin'],
-    boardCertifications: ['Sociedade Brasileira de Pediatria'],
-    languages: ['Português'],
-    photoCount: 3,
-    slots: [
-      GrupoHorarioModel(date: 'Qui, 8 fev', times: ['08:30', '09:30', '13:00']),
+    nomes_clinica: ['Clínica Pediátrica Meireles'],
+    afiliacoes: ['Hospital Infantil Albert Sabin'],
+    certificacoes: ['Sociedade Brasileira de Pediatria'],
+    idiomas: ['Português'],
+    total_fotos: 3,
+    horarios: [
+      GrupoHorarioModel(data: 'Qui, 8 fev', horarios: ['08:30', '09:30', '13:00']),
       GrupoHorarioModel(
-        date: 'Seg, 12 fev',
-        times: ['08:30', '09:30', '10:30'],
+        data: 'Seg, 12 fev',
+        horarios: ['08:30', '09:30', '10:30'],
       ),
     ],
-    reviews: [
-      AvaliacaoModel(
-        author: 'Camila S.',
-        date: '05/12/2025',
-        rating: 5,
-        comment: 'Ótima com crianças, minha filha adorou a consulta.',
-        verified: true,
+    avaliacoes: [
+      ReviewMedicoModel(
+        autor: 'Camila S.',
+        data: '05/12/2025',
+        nota: 5,
+        comentario: 'Ótima com crianças, minha filha adorou a consulta.',
+        verificada: true,
       ),
-      AvaliacaoModel(
-        author: 'Diego M.',
-        date: '19/11/2025',
-        rating: 5,
-        comment: 'Muito atenciosa e paciente com os pequenos.',
-        verified: true,
+      ReviewMedicoModel(
+        autor: 'Diego M.',
+        data: '19/11/2025',
+        nota: 5,
+        comentario: 'Muito atenciosa e paciente com os pequenos.',
+        verificada: true,
       ),
     ],
   ),
@@ -412,50 +412,50 @@ const Map<String, MedicoModel> medicoMock = {
     id: '3',
     bio:
         'Ortopedista com experiência em traumatologia e tratamento de lesões articulares e musculares.',
-    acceptingNewPatients: true,
-    waitTimeRating: 4.6,
-    bedsideRating: 4.7,
-    locations: [
-      LocalMedicoModel(
+    aceita_novos: true,
+    nota_espera: 4.6,
+    nota_atendimento: 4.7,
+    consultorios: [
+      ConsultorioModel(
         label: 'Consultório Centro',
-        address: 'R. Major Facundo, 500 · Centro, Fortaleza',
+        endereco: 'R. Major Facundo, 500 · Centro, Fortaleza',
       ),
     ],
-    insurances: [
-      ConvenioMedicoModel(id: 'i1', name: 'SulAmérica'),
-      ConvenioMedicoModel(id: 'i2', name: 'Bradesco Saúde'),
+    convenios: [
+      ConvenioModel(id: 'i1', nome: 'SulAmérica'),
+      ConvenioModel(id: 'i2', nome: 'Bradesco Saúde'),
     ],
-    insuranceConfirmedPct: 95,
-    education: [
+    percentual_convenio: 95,
+    formacao: [
       'Medicina — Unichristus',
       'Residência em Ortopedia e Traumatologia — Hospital Geral de Fortaleza',
     ],
-    practiceNames: ['Clínica Ortopédica Centro'],
-    hospitalAffiliations: ['Hospital Geral de Fortaleza'],
-    boardCertifications: ['Sociedade Brasileira de Ortopedia e Traumatologia'],
-    languages: ['Português'],
-    photoCount: 2,
-    slots: [
-      GrupoHorarioModel(date: 'Sex, 9 fev', times: ['10:00', '11:00']),
+    nomes_clinica: ['Clínica Ortopédica Centro'],
+    afiliacoes: ['Hospital Geral de Fortaleza'],
+    certificacoes: ['Sociedade Brasileira de Ortopedia e Traumatologia'],
+    idiomas: ['Português'],
+    total_fotos: 2,
+    horarios: [
+      GrupoHorarioModel(data: 'Sex, 9 fev', horarios: ['10:00', '11:00']),
       GrupoHorarioModel(
-        date: 'Ter, 13 fev',
-        times: ['10:00', '11:00', '16:00'],
+        data: 'Ter, 13 fev',
+        horarios: ['10:00', '11:00', '16:00'],
       ),
     ],
-    reviews: [
-      AvaliacaoModel(
-        author: 'Fernanda C.',
-        date: '02/12/2025',
-        rating: 5,
-        comment: 'Resolveu meu problema no joelho rapidamente.',
-        verified: true,
+    avaliacoes: [
+      ReviewMedicoModel(
+        autor: 'Fernanda C.',
+        data: '02/12/2025',
+        nota: 5,
+        comentario: 'Resolveu meu problema no joelho rapidamente.',
+        verificada: true,
       ),
-      AvaliacaoModel(
-        author: 'Bruno A.',
-        date: '15/11/2025',
-        rating: 4,
-        comment: 'Bom atendimento, um pouco de espera.',
-        verified: false,
+      ReviewMedicoModel(
+        autor: 'Bruno A.',
+        data: '15/11/2025',
+        nota: 4,
+        comentario: 'Bom atendimento, um pouco de espera.',
+        verificada: false,
       ),
     ],
   ),
@@ -463,48 +463,48 @@ const Map<String, MedicoModel> medicoMock = {
     id: '4',
     bio:
         'Dermatologista com atuação em dermatologia clínica e estética, com foco em cuidados personalizados.',
-    acceptingNewPatients: false,
-    waitTimeRating: 4.9,
-    bedsideRating: 4.9,
-    locations: [
-      LocalMedicoModel(
+    aceita_novos: false,
+    nota_espera: 4.9,
+    nota_atendimento: 4.9,
+    consultorios: [
+      ConsultorioModel(
         label: 'Consultório Aldeota',
-        address: 'Av. Santos Dumont, 2200 · Aldeota, Fortaleza',
+        endereco: 'Av. Santos Dumont, 2200 · Aldeota, Fortaleza',
       ),
     ],
-    insurances: [
-      ConvenioMedicoModel(id: 'i1', name: 'Amil'),
-      ConvenioMedicoModel(id: 'i2', name: 'SulAmérica'),
+    convenios: [
+      ConvenioModel(id: 'i1', nome: 'Amil'),
+      ConvenioModel(id: 'i2', nome: 'SulAmérica'),
     ],
-    insuranceConfirmedPct: 96,
-    education: [
+    percentual_convenio: 96,
+    formacao: [
       'Medicina — Universidade Federal do Ceará',
       'Residência em Dermatologia — Hospital das Clínicas (USP)',
     ],
-    practiceNames: ['Clínica Dermatológica Aldeota'],
-    hospitalAffiliations: [],
-    boardCertifications: ['Sociedade Brasileira de Dermatologia'],
-    languages: ['Português', 'Inglês'],
-    photoCount: 5,
-    slots: [
-      GrupoHorarioModel(date: 'Seg, 12 fev', times: ['14:00', '15:00']),
-      GrupoHorarioModel(date: 'Qua, 14 fev', times: ['09:00', '10:00']),
+    nomes_clinica: ['Clínica Dermatológica Aldeota'],
+    afiliacoes: [],
+    certificacoes: ['Sociedade Brasileira de Dermatologia'],
+    idiomas: ['Português', 'Inglês'],
+    total_fotos: 5,
+    horarios: [
+      GrupoHorarioModel(data: 'Seg, 12 fev', horarios: ['14:00', '15:00']),
+      GrupoHorarioModel(data: 'Qua, 14 fev', horarios: ['09:00', '10:00']),
     ],
-    reviews: [
-      AvaliacaoModel(
-        author: 'Letícia O.',
-        date: '22/11/2025',
-        rating: 5,
-        comment:
+    avaliacoes: [
+      ReviewMedicoModel(
+        autor: 'Letícia O.',
+        data: '22/11/2025',
+        nota: 5,
+        comentario:
             'Tratamento excelente, pele muito melhor depois de algumas sessões.',
-        verified: true,
+        verificada: true,
       ),
-      AvaliacaoModel(
-        author: 'Renato M.',
-        date: '08/11/2025',
-        rating: 5,
-        comment: 'Profissional muito cuidadosa e atenciosa.',
-        verified: true,
+      ReviewMedicoModel(
+        autor: 'Renato M.',
+        data: '08/11/2025',
+        nota: 5,
+        comentario: 'Profissional muito cuidadosa e atenciosa.',
+        verificada: true,
       ),
     ],
   ),
@@ -512,51 +512,51 @@ const Map<String, MedicoModel> medicoMock = {
     id: '5',
     bio:
         'Ginecologista com abordagem acolhedora, dedicada à saúde da mulher em todas as fases da vida.',
-    acceptingNewPatients: true,
-    waitTimeRating: 5.0,
-    bedsideRating: 5.0,
-    locations: [
-      LocalMedicoModel(
+    aceita_novos: true,
+    nota_espera: 5.0,
+    nota_atendimento: 5.0,
+    consultorios: [
+      ConsultorioModel(
         label: 'Consultório Cocó',
-        address: 'Av. Rogaciano Leite, 800 · Cocó, Fortaleza',
+        endereco: 'Av. Rogaciano Leite, 800 · Cocó, Fortaleza',
       ),
     ],
-    insurances: [
-      ConvenioMedicoModel(id: 'i1', name: 'Unimed'),
-      ConvenioMedicoModel(id: 'i2', name: 'Hapvida'),
-      ConvenioMedicoModel(id: 'i3', name: 'NotreDame Intermédica'),
+    convenios: [
+      ConvenioModel(id: 'i1', nome: 'Unimed'),
+      ConvenioModel(id: 'i2', nome: 'Hapvida'),
+      ConvenioModel(id: 'i3', nome: 'NotreDame Intermédica'),
     ],
-    insuranceConfirmedPct: 99,
-    education: [
+    percentual_convenio: 99,
+    formacao: [
       'Medicina — Universidade Federal do Ceará',
       'Residência em Ginecologia e Obstetrícia — Maternidade Escola Assis Chateaubriand',
     ],
-    practiceNames: ['Clínica da Mulher Cocó'],
-    hospitalAffiliations: ['Maternidade Escola Assis Chateaubriand'],
-    boardCertifications: ['Federação Brasileira de Ginecologia e Obstetrícia'],
-    languages: ['Português', 'Espanhol'],
-    photoCount: 4,
-    slots: [
+    nomes_clinica: ['Clínica da Mulher Cocó'],
+    afiliacoes: ['Maternidade Escola Assis Chateaubriand'],
+    certificacoes: ['Federação Brasileira de Ginecologia e Obstetrícia'],
+    idiomas: ['Português', 'Espanhol'],
+    total_fotos: 4,
+    horarios: [
       GrupoHorarioModel(
-        date: 'Qui, 8 fev',
-        times: ['09:00', '10:00', '11:00', '15:00'],
+        data: 'Qui, 8 fev',
+        horarios: ['09:00', '10:00', '11:00', '15:00'],
       ),
-      GrupoHorarioModel(date: 'Sex, 9 fev', times: ['09:00', '14:00']),
+      GrupoHorarioModel(data: 'Sex, 9 fev', horarios: ['09:00', '14:00']),
     ],
-    reviews: [
-      AvaliacaoModel(
-        author: 'Ana B.',
-        date: '18/12/2025',
-        rating: 5,
-        comment: 'Consulta muito acolhedora, me senti super à vontade.',
-        verified: true,
+    avaliacoes: [
+      ReviewMedicoModel(
+        autor: 'Ana B.',
+        data: '18/12/2025',
+        nota: 5,
+        comentario: 'Consulta muito acolhedora, me senti super à vontade.',
+        verificada: true,
       ),
-      AvaliacaoModel(
-        author: 'Camila S.',
-        date: '30/11/2025',
-        rating: 5,
-        comment: 'Excelente profissional, super recomendo.',
-        verified: true,
+      ReviewMedicoModel(
+        autor: 'Camila S.',
+        data: '30/11/2025',
+        nota: 5,
+        comentario: 'Excelente profissional, super recomendo.',
+        verificada: true,
       ),
     ],
   ),

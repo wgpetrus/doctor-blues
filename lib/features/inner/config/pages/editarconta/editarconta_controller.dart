@@ -9,7 +9,7 @@ class EditarcontaController extends GetxController {
   final config_repository = ConfigRepository();
 
   final nome_controller = TextEditingController(text: usuarioMock.nome);
-  final phone_controller = TextEditingController(text: usuarioMock.phone);
+  final phone_controller = TextEditingController(text: usuarioMock.telefone);
   final rua_controller = TextEditingController();
   final complemento_controller = TextEditingController();
   final cidade_controller = TextEditingController();

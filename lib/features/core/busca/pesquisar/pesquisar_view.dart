@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 import '../../../../app_theme.dart';
 import '../../../../data/mocks/busca_mock.dart';
-import '../../../../data/models/busca_model.dart';
+import '../busca_model.dart';
 import '../widgets/campobusca_widget.dart';
 import '../widgets/opcaobusca_widget.dart';
 import '../widgets/rotulosessao_widget.dart';

@@ -7,7 +7,7 @@ class MedicoRepository {
     throw UnimplementedError();
   }
 
-  Future<MedicoResumoModel?> buscarResumo(String id) async {
+  Future<MedicoCardModel?> buscarResumo(String id) async {
     // TODO: integrar com endpoint GET /medicos/:id/resumo
     throw UnimplementedError();
   }

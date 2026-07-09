@@ -3,8 +3,9 @@ import 'package:get/get.dart';
 import '../../../../app_routes.dart';
 import '../../../../core/widgets/navigation/dblues_bottomnav.dart';
 
-import '../agenda_model.dart';
+import '../consulta/consulta_model.dart';
 import '../agenda_repository.dart';
+import 'agendamento_model.dart';
 
 /// Gerencia o fluxo de agendamento (confirmar horário e consulta agendada).
 class AgendamentoController extends GetxController {
@@ -56,9 +57,18 @@ class AgendamentoController extends GetxController {
     local_endereco.value = endereco;
   }
 
-  AgendamentopacienteModel? montarSolicitacao() {
-    // TODO: montar payload
-    return null;
+  AgendamentoModel? montarSolicitacao() {
+    if (!slot_aberto) return null;
+
+    return AgendamentoModel(
+      medico_id: medico_id,
+      medico_nome: medico_nome,
+      presencial: presencial,
+      local_atendimento: presencial ? local_endereco.value : null,
+      data: slot_data.value!,
+      horario: slot_hora.value!,
+      paciente_novo: is_novo.value,
+    );
   }
 
   Future<void> confirmarHorario() async {

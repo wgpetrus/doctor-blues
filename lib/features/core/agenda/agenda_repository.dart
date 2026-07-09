@@ -1,4 +1,5 @@
-import 'agenda_model.dart';
+import 'agendamento/agendamento_model.dart';
+import 'consulta/consulta_model.dart';
 
 /// Repository de consultas do paciente.
 class AgendaRepository {
@@ -43,7 +44,7 @@ class AgendaRepository {
 
   /// Agenda uma nova consulta.
   Future<ConsultaModel?> agendarConsulta(
-    AgendamentopacienteModel solicitacao,
+    AgendamentoModel solicitacao,
   ) async {
     // TODO: integrar com endpoint POST /consultas
     // TODO: mapear resposta para ConsultaModel

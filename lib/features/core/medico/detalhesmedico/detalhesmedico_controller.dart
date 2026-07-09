@@ -17,7 +17,7 @@ class DetalhesmedicoController extends GetxController {
   final nota = 0.0.obs;
   final total_avaliacoes = 0.obs;
   final foto = ''.obs;
-  final telehealth = false.obs;
+  final telemedicina = false.obs;
   final medico = Rxn<MedicoModel>();
 
   final local_index = 0.obs;
@@ -41,58 +41,63 @@ class DetalhesmedicoController extends GetxController {
 
     medico.value = perfil;
 
-    final resumo = _buscarResumoMock();
-    if (resumo == null) {
+    if (!_aplicarResumoDeMocks(perfil)) {
       voltar();
-      return;
     }
-
-    _aplicarResumo(resumo);
   }
 
-  MedicoResumoModel? _buscarResumoMock() {
+  bool _aplicarResumoDeMocks(MedicoModel perfil) {
     for (final item in provedoresBuscaMock) {
       if (item.id == medico_id) {
-        return MedicoResumoModel(
-          id: item.id,
-          name: item.name,
-          role: item.role,
-          address: item.address,
-          rating: item.rating,
-          reviews: item.reviews,
-          photo: item.photo,
-          telehealth: item.telehealth,
+        _aplicarResumo(
+          nome: item.nome,
+          especialidade: item.especialidade,
+          endereco: item.endereco,
+          nota: item.nota,
+          total_avaliacoes: item.total_avaliacoes,
+          foto: item.foto,
+          telemedicina: item.telemedicina,
         );
+        return true;
       }
     }
 
     for (final item in profissionaisRecomendadosMock) {
       if (item.id == medico_id) {
-        final perfil = medico.value;
-        return MedicoResumoModel(
-          id: item.id,
-          name: item.name,
-          role: item.role,
-          address: perfil?.locations.first.address ?? '',
-          rating: item.rating,
-          reviews: item.reviews,
-          photo: item.photo,
-          telehealth: item.telehealth,
+        _aplicarResumo(
+          nome: item.nome,
+          especialidade: item.especialidade,
+          endereco: perfil.consultorios.isNotEmpty
+              ? perfil.consultorios.first.endereco
+              : '',
+          nota: item.nota,
+          total_avaliacoes: item.total_avaliacoes,
+          foto: item.foto,
+          telemedicina: item.telemedicina,
         );
+        return true;
       }
     }
 
-    return null;
+    return false;
   }
 
-  void _aplicarResumo(MedicoResumoModel resumo) {
-    nome.value = resumo.name;
-    especialidade.value = resumo.role;
-    endereco.value = resumo.address;
-    nota.value = resumo.rating;
-    total_avaliacoes.value = resumo.reviews;
-    foto.value = resumo.photo;
-    telehealth.value = resumo.telehealth;
+  void _aplicarResumo({
+    required String nome,
+    required String especialidade,
+    required String endereco,
+    required double nota,
+    required int total_avaliacoes,
+    required String foto,
+    required bool telemedicina,
+  }) {
+    this.nome.value = nome;
+    this.especialidade.value = especialidade;
+    this.endereco.value = endereco;
+    this.nota.value = nota;
+    this.total_avaliacoes.value = total_avaliacoes;
+    this.foto.value = foto;
+    this.telemedicina.value = telemedicina;
   }
 
   void voltar() => Get.back();
@@ -111,19 +116,19 @@ class DetalhesmedicoController extends GetxController {
 
   void expandirAvaliacoes() => avaliacoes_abertas.value = true;
 
-  LocalMedicoModel? get local_atual {
+  ConsultorioModel? get local_atual {
     final perfil = medico.value;
-    if (perfil == null || perfil.locations.isEmpty) return null;
-    final index = local_index.value.clamp(0, perfil.locations.length - 1);
-    return perfil.locations[index];
+    if (perfil == null || perfil.consultorios.isEmpty) return null;
+    final index = local_index.value.clamp(0, perfil.consultorios.length - 1);
+    return perfil.consultorios[index];
   }
 
-  List<AvaliacaoModel> get avaliacoes_visiveis {
+  List<ReviewMedicoModel> get avaliacoes_visiveis {
     final perfil = medico.value;
     if (perfil == null) return const [];
 
-    if (avaliacoes_abertas.value) return perfil.reviews;
-    return perfil.reviews.take(3).toList(growable: false);
+    if (avaliacoes_abertas.value) return perfil.avaliacoes;
+    return perfil.avaliacoes.take(3).toList(growable: false);
   }
 
   @override

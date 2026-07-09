@@ -1,8 +1,17 @@
 /// Natureza do item do guia (usada para o ícone).
-enum MeuguiaKind { med, activity, measure, habito }
+enum MeuguiaKind {
+  med,
+  activity,
+  measure,
+  habito,
+}
 
 /// Tipo escolhido pelo usuário ao adicionar um item ao guia.
-enum MeuguiaTipo { atividade, medida, habito }
+enum MeuguiaTipo {
+  atividade,
+  medida,
+  habito,
+}
 
 /// Item da rotina/medicação exibido em "Meu Guia".
 class MeuguiaItemModel {
@@ -13,7 +22,7 @@ class MeuguiaItemModel {
   final MeuguiaKind kind;
   final List<int> dias;
   final String? prescrito_por;
-  final String source;
+  final String origem;
 
   const MeuguiaItemModel({
     required this.id,
@@ -21,35 +30,19 @@ class MeuguiaItemModel {
     required this.titulo,
     required this.subtitulo,
     required this.kind,
+    required this.origem,
     this.dias = const [],
     this.prescrito_por,
-    required this.source,
   });
 
   factory MeuguiaItemModel.fromMap(Map<String, dynamic> map) {
-    return MeuguiaItemModel(
-      id: map['id'] ?? '',
-      horario: map['horario'] ?? map['time'] ?? '',
-      titulo: map['titulo'] ?? map['title'] ?? '',
-      subtitulo: map['subtitulo'] ?? map['sub'] ?? '',
-      kind: MeuguiaKind.values.byName(map['kind'] ?? 'habito'),
-      dias: List<int>.from(map['dias'] ?? map['days'] ?? const []),
-      prescrito_por: map['prescrito_por'] ?? map['prescribedBy'],
-      source: map['source'] ?? 'user',
-    );
+    // TODO: implementar desserialização do backend
+    throw UnimplementedError();
   }
 
   Map<String, dynamic> toMap() {
-    return {
-      'id': id,
-      'horario': horario,
-      'titulo': titulo,
-      'subtitulo': subtitulo,
-      'kind': kind.name,
-      'dias': dias,
-      'prescrito_por': prescrito_por,
-      'source': source,
-    };
+    // TODO: implementar serialização para o backend
+    throw UnimplementedError();
   }
 }
 

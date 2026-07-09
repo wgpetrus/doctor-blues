@@ -13,35 +13,33 @@ class DbluesConsultaagendada extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.find<AgendamentoController>();
 
-    return Obx(
-      () => DbluesAgendamentosheet(
-        label: 'Agendamento',
-        title: 'Consulta agendada',
-        onClose: controller.fecharAgendado,
-        actions: [
-          AgendamentoModalAction(
-            label: 'Ver agenda',
-            primary: true,
-            onTap: controller.verAgenda,
+    return DbluesAgendamentosheet(
+      label: 'Agendamento',
+      title: 'Consulta agendada',
+      onClose: controller.fecharAgendado,
+      actions: [
+        AgendamentoModalAction(
+          label: 'Ver agenda',
+          primary: true,
+          onTap: controller.verAgenda,
+        ),
+      ],
+      child: Text.rich(
+        TextSpan(
+          style: Get.textTheme.bodyMedium?.copyWith(
+            color: AppColors.textSecondary,
           ),
-        ],
-        child: Text.rich(
-          TextSpan(
-            style: Get.textTheme.bodyMedium?.copyWith(
-              color: AppColors.textSecondary,
-            ),
-            children: [
-              const TextSpan(text: 'Sua consulta com '),
-              TextSpan(
-                text: controller.medico_nome,
-                style: Get.textTheme.bodyMedium?.copyWith(
-                  color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w600,
-                ),
+          children: [
+            const TextSpan(text: 'Sua consulta com '),
+            TextSpan(
+              text: controller.medico_nome,
+              style: Get.textTheme.bodyMedium?.copyWith(
+                color: AppColors.textPrimary,
+                fontWeight: FontWeight.w600,
               ),
-              const TextSpan(text: ' foi agendada com sucesso.'),
-            ],
-          ),
+            ),
+            const TextSpan(text: ' foi agendada com sucesso.'),
+          ],
         ),
       ),
     );

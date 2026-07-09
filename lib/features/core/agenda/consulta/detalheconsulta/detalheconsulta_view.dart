@@ -4,7 +4,7 @@ import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 
 import 'package:doctorblues/app_theme.dart';
 import 'package:doctorblues/core/helpers/snackbar_service.dart';
-import '../../agenda_model.dart';
+import '../consulta_model.dart';
 import '../../agenda_helper.dart';
 import 'detalheconsulta_controller.dart';
 import 'widgets/consultaalterar_widget.dart';

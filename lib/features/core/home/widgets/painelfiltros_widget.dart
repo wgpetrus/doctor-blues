@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 import '../../../../app_theme.dart';
 import '../../../../data/mocks/busca_mock.dart';
-import '../../../../data/models/busca_model.dart';
+import 'package:doctorblues/features/core/busca/busca_model.dart';
 import '../home_controller.dart';
 
 /// Painel de filtros da Home (disponibilidade + convênio).
