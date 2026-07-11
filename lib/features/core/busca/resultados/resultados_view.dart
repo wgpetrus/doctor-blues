@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 import '../../../../app_theme.dart';
 import '../../../../core/helpers/snackbar_service.dart';
-import '../busca_model.dart';
+import '../helpers/busca_model.dart';
 import '../widgets/disponibilidadechip_widget.dart';
 import '../widgets/profissionalcard_widget.dart';
 import '../widgets/profissionalskeleton_widget.dart';

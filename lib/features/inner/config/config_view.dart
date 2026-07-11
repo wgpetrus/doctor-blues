@@ -5,10 +5,11 @@ import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 import '../../../../app_theme.dart';
 import 'config_controller.dart';
 import 'widgets/cartoidentificacao_widget.dart';
-import 'widgets/configmodal_widget.dart';
+import 'package:doctorblues/core/widgets/buttons/dblues_button.dart';
+import 'package:doctorblues/core/widgets/modals/dblues_bottomsheet.dart';
+import 'package:doctorblues/core/widgets/modals/dblues_modal.dart';
 import 'widgets/opcaoperfil_widget.dart';
 import 'widgets/secaoperfil_widget.dart';
-import 'widgets/confirmacaosheet_widget.dart';
 
 /// Tela de configuracoes do paciente.
 class ConfigView extends StatelessWidget {
@@ -186,24 +187,10 @@ class ConfigView extends StatelessWidget {
       ),
       child: Column(
         children: [
-          GestureDetector(
-            onTap: controller.abrirLogout,
-            child: Container(
-              width: double.infinity,
-              constraints: const BoxConstraints(minHeight: 48),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: AppColors.layer01,
-                border: Border.all(color: AppColors.dangerBorder),
-              ),
-              child: Text(
-                'Sair da conta',
-                style: Get.textTheme.labelLarge?.copyWith(
-                  color: AppColors.dangerText,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
+          DbluesButton(
+            label: 'Sair da conta',
+            variant: DbluesButtonVariant.outline_perigo,
+            on_pressed: controller.abrirLogout,
           ),
           const SizedBox(height: AppSpacing.s05),
           Text(
@@ -223,15 +210,15 @@ class ConfigView extends StatelessWidget {
     if (modal == ConfigModal.excluirConta) return const SizedBox.shrink();
 
     if (modal == ConfigModal.emBreve) {
-      return DbluesConfigModal(
+      return DbluesModal(
         label: 'Em breve',
         title: controller.nome_feature.value,
-        onClose: controller.fecharModal,
+        on_close: controller.fecharModal,
         acoes: [
-          ConfigModalAcao(
+          DbluesModalAction(
             label: 'Entendi',
-            estilo: ConfigModalEstilo.primario,
-            onTap: controller.fecharModal,
+            estilo: DbluesModalActionStyle.primario,
+            on_tap: controller.fecharModal,
           ),
         ],
         child: Text(
@@ -244,19 +231,19 @@ class ConfigView extends StatelessWidget {
     }
 
     if (modal == ConfigModal.logout) {
-      return DbluesConfigModal(
+      return DbluesModal(
         label: 'Conta',
         title: 'Sair da conta?',
-        onClose: controller.fecharModal,
+        on_close: controller.fecharModal,
         acoes: [
-          ConfigModalAcao(
+          DbluesModalAction(
             label: 'Cancelar',
-            onTap: controller.fecharModal,
+            on_tap: controller.fecharModal,
           ),
-          ConfigModalAcao(
+          DbluesModalAction(
             label: 'Sair',
-            estilo: ConfigModalEstilo.primario,
-            onTap: controller.sairDaConta,
+            estilo: DbluesModalActionStyle.primario,
+            on_tap: controller.sairDaConta,
           ),
         ],
         child: Text(
@@ -268,15 +255,15 @@ class ConfigView extends StatelessWidget {
       );
     }
 
-    return DbluesConfigModal(
+    return DbluesModal(
       label: 'DoctorBlues',
       title: controller.tituloLegal(modal),
-      onClose: controller.fecharModal,
+      on_close: controller.fecharModal,
       acoes: [
-        ConfigModalAcao(
+        DbluesModalAction(
           label: 'Fechar',
-          estilo: ConfigModalEstilo.primario,
-          onTap: controller.fecharModal,
+          estilo: DbluesModalActionStyle.primario,
+          on_tap: controller.fecharModal,
         ),
       ],
       child: Text(
@@ -290,14 +277,49 @@ class ConfigView extends StatelessWidget {
   }
 
   Widget _buildExcluirSheet(ConfigController controller) {
-    return DbluesConfirmacaosheet(
-      isOpen: controller.modal_aberto.value == ConfigModal.excluirConta,
-      onClose: controller.fecharModal,
-      onConfirm: controller.excluirConta,
-      title: 'Deseja excluir permanentemente sua conta?',
-      description:
+    return DbluesBottomSheet(
+      esta_aberto: controller.modal_aberto.value == ConfigModal.excluirConta,
+      on_close: controller.fecharModal,
+      titulo: 'Deseja excluir permanentemente sua conta?',
+      acoes: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.s05,
+          0,
+          AppSpacing.s05,
+          AppSpacing.s06,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            DbluesButton(
+              label: 'Excluir minha conta',
+              variant: DbluesButtonVariant.perigo,
+              on_pressed: controller.excluirConta,
+            ),
+            const SizedBox(height: AppSpacing.s03),
+            DbluesButton(
+              label: 'Cancelar',
+              variant: DbluesButtonVariant.fantasma,
+              on_pressed: controller.fecharModal,
+            ),
+          ],
+        ),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.s05,
+          AppSpacing.s05,
+          AppSpacing.s05,
+          AppSpacing.s06,
+        ),
+        child: Text(
           'Ao fazer isso, você não poderá mais agendar consultas nem ver seu histórico de atendimentos. Deseja continuar?',
-      confirmLabel: 'Excluir minha conta',
+          style: Get.textTheme.bodyMedium?.copyWith(
+            color: AppColors.textSecondary,
+            height: 1.55,
+          ),
+        ),
+      ),
     );
   }
 }

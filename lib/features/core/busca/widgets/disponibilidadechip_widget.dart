@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../app_theme.dart';
-import '../busca_model.dart';
+import '../helpers/busca_model.dart';
 
 /// Chip de disponibilidade (dia com horarios).
 class DbluesDisponibilidadechip extends StatelessWidget {

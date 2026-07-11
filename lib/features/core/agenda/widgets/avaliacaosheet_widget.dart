@@ -3,6 +3,9 @@ import 'package:get/get.dart';
 import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 
 import '../../../../app_theme.dart';
+import '../../../../core/widgets/buttons/dblues_button.dart';
+import '../../../../core/widgets/inputs/dbluestextfield_widget.dart';
+import '../../../../core/widgets/modals/dblues_bottomsheet.dart';
 import '../consulta/listaconsultas/listaconsultas_controller.dart';
 
 /// Bottom sheet de avaliação de atendimento.
@@ -39,63 +42,44 @@ class _DbluesConsultavaluationState extends State<DbluesAvaliacaosheet> {
       }
       _sheet_aberta = aberta;
 
-      if (!aberta) {
+      final consulta = controller.consulta_avaliacao.value;
+      if (!aberta || consulta == null) {
         return const SizedBox.shrink();
       }
 
-      final consulta = controller.consulta_avaliacao.value;
-      if (consulta == null) return const SizedBox.shrink();
-
-      return Stack(
-        children: [
-          Positioned.fill(
-            child: GestureDetector(
-              onTap: controller.fecharAvaliacao,
-              child: const ColoredBox(color: AppColors.scrim),
-            ),
-          ),
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: Material(
-              color: AppColors.layer01,
-              elevation: 16,
-              shadowColor: AppColors.shadowDark,
-              child: SafeArea(
-                top: false,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    _buildHead(controller, consulta.nome_medico),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(
-                        AppSpacing.s05,
-                        AppSpacing.s06,
-                        AppSpacing.s05,
-                        AppSpacing.s06,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          _buildStars(controller),
-                          const SizedBox(height: AppSpacing.s05),
-                          _buildCommentField(),
-                          const SizedBox(height: AppSpacing.s05),
-                          Obx(() => _buildSubmitButton(controller)),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+      return DbluesBottomSheet(
+        esta_aberto: aberta,
+        on_close: controller.fecharAvaliacao,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _buildCabecalho(controller, consulta.nome_medico),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.s05,
+                AppSpacing.s06,
+                AppSpacing.s05,
+                AppSpacing.s06,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _buildEstrelas(controller),
+                  const SizedBox(height: AppSpacing.s05),
+                  _buildCampoComentario(),
+                  const SizedBox(height: AppSpacing.s05),
+                  Obx(() => _buildBotaoEnviar(controller)),
+                ],
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       );
     });
   }
 
-  Widget _buildHead(ListaconsultasController controller, String medico) {
+  Widget _buildCabecalho(ListaconsultasController controller, String medico) {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.s05),
       decoration: const BoxDecoration(
@@ -142,7 +126,7 @@ class _DbluesConsultavaluationState extends State<DbluesAvaliacaosheet> {
     );
   }
 
-  Widget _buildStars(ListaconsultasController controller) {
+  Widget _buildEstrelas(ListaconsultasController controller) {
     return Obx(
       () => Row(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -170,63 +154,27 @@ class _DbluesConsultavaluationState extends State<DbluesAvaliacaosheet> {
     );
   }
 
-  Widget _buildCommentField() {
-    return TextField(
-      controller: comentario_controller,
-      maxLines: 3,
-      maxLength: 300,
-      style: Get.textTheme.bodyMedium,
-      decoration: InputDecoration(
-        hintText: 'Deixe um comentário (opcional)',
-        hintStyle: Get.textTheme.bodyMedium?.copyWith(
-          color: AppColors.textPlaceholder,
-        ),
-        counterStyle: Get.textTheme.labelSmall?.copyWith(
-          color: AppColors.textSecondary,
-        ),
-        contentPadding: const EdgeInsets.all(AppSpacing.s04),
-        filled: true,
-        fillColor: AppColors.layer01,
-        enabledBorder: const OutlineInputBorder(
-          borderRadius: AppRadius.none,
-          borderSide: BorderSide(color: AppColors.borderStrong),
-        ),
-        focusedBorder: const OutlineInputBorder(
-          borderRadius: AppRadius.none,
-          borderSide: BorderSide(color: AppColors.brand60, width: 2),
-        ),
-        border: const OutlineInputBorder(
-          borderRadius: AppRadius.none,
-          borderSide: BorderSide(color: AppColors.borderStrong),
-        ),
-      ),
+  Widget _buildCampoComentario() {
+    return DbluesTextField.texto(
+      controlador: comentario_controller,
+      sugestao: 'Deixe um comentário (opcional)',
+      linhas_maximas: 3,
+      comprimento_maximo: 300,
     );
   }
 
-  Widget _buildSubmitButton(ListaconsultasController controller) {
+  Widget _buildBotaoEnviar(ListaconsultasController controller) {
     final habilitado = controller.nota_avaliacao.value > 0;
 
-    return Opacity(
-      opacity: habilitado ? 1 : 0.55,
-      child: GestureDetector(
-        onTap: habilitado
-            ? () => controller.enviarAvaliacao(
-                  comentario_controller.text.trim(),
-                )
-            : null,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 48),
-          alignment: Alignment.center,
-          color: AppColors.brand60,
-          child: Text(
-            'Enviar avaliação',
-            style: Get.textTheme.labelLarge?.copyWith(
-              color: AppColors.textOnColor,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
-      ),
+    return DbluesButton(
+      label: 'Enviar avaliação',
+      variant: DbluesButtonVariant.primario,
+      is_disabled: !habilitado,
+      on_pressed: habilitado
+          ? () => controller.enviarAvaliacao(
+                comentario_controller.text.trim(),
+              )
+          : null,
     );
   }
 }

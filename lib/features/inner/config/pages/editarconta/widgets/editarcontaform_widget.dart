@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 
 import '../../../../../../app_theme.dart';
+import '../../../../../../core/widgets/inputs/dbluestextfield_widget.dart';
 import '../editarconta_controller.dart';
 
 /// Formulario de edicao de conta.
@@ -108,21 +109,11 @@ class DbluesEditarcontaForm extends StatelessWidget {
     TextEditingController fieldController, {
     TextInputType type = TextInputType.text,
   }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _fieldLabel(label),
-        const SizedBox(height: AppSpacing.s03),
-        SizedBox(
-          height: 48,
-          child: TextField(
-            controller: fieldController,
-            keyboardType: type,
-            style: Get.textTheme.bodyMedium?.copyWith(fontSize: 15),
-            decoration: _inputDecoration(),
-          ),
-        ),
-      ],
+    return DbluesTextField.linhaUnica(
+      controlador: fieldController,
+      rotulo: label,
+      tipo_teclado: type,
+      altura_fixa: 48,
     );
   }
 
@@ -130,7 +121,7 @@ class DbluesEditarcontaForm extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _fieldLabel(label),
+        DbluesCampoRotulo(rotulo: label),
         const SizedBox(height: AppSpacing.s03),
         Container(
           height: 48,
@@ -156,7 +147,7 @@ class DbluesEditarcontaForm extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _fieldLabel('Senha'),
+        DbluesCampoRotulo(rotulo: 'Senha'),
         const SizedBox(height: AppSpacing.s03),
         GestureDetector(
           onTap: controller.alterarSenha,
@@ -191,7 +182,7 @@ class DbluesEditarcontaForm extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _fieldLabel('Endereço'),
+        DbluesCampoRotulo(rotulo: 'Endereço'),
         const SizedBox(height: AppSpacing.s03),
         Container(
           decoration: BoxDecoration(
@@ -263,10 +254,11 @@ class DbluesEditarcontaForm extends StatelessWidget {
               : BorderSide.none,
         ),
       ),
-      child: TextField(
-        controller: fieldController,
-        style: Get.textTheme.bodyMedium?.copyWith(fontSize: 15),
-        decoration: _inputDecoration(hint: hint, grouped: true),
+      child: DbluesTextField.linhaUnica(
+        controlador: fieldController,
+        sugestao: hint,
+        agrupado: true,
+        altura_fixa: 48,
       ),
     );
   }
@@ -275,7 +267,7 @@ class DbluesEditarcontaForm extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _fieldLabel('Sexo'),
+        DbluesCampoRotulo(rotulo: 'Sexo'),
         const SizedBox(height: AppSpacing.s03),
         Obx(
           () => Container(
@@ -354,7 +346,7 @@ class DbluesEditarcontaForm extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _fieldLabel('Data de nascimento'),
+        DbluesCampoRotulo(rotulo: 'Data de nascimento'),
         const SizedBox(height: AppSpacing.s03),
         Row(
           children: [
@@ -376,56 +368,15 @@ class DbluesEditarcontaForm extends StatelessWidget {
     );
   }
 
-  Widget _fieldLabel(String label) {
-    return Text(
-      label.toUpperCase(),
-      style: Get.textTheme.labelSmall?.copyWith(
-        color: AppColors.textSecondary,
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0.4,
-      ),
-    );
-  }
-
   Widget _buildStandaloneInput(
     TextEditingController fieldController,
     String hint,
   ) {
-    return SizedBox(
-      height: 48,
-      child: TextField(
-        controller: fieldController,
-        style: Get.textTheme.bodyMedium?.copyWith(fontSize: 15),
-        decoration: _inputDecoration(hint: hint),
-      ),
+    return DbluesTextField.linhaUnica(
+      controlador: fieldController,
+      sugestao: hint,
+      altura_fixa: 48,
     );
   }
 
-  InputDecoration _inputDecoration({String? hint, bool grouped = false}) {
-    return InputDecoration(
-      hintText: hint,
-      hintStyle: Get.textTheme.bodyMedium?.copyWith(
-        color: AppColors.textPlaceholder,
-      ),
-      filled: true,
-      fillColor: AppColors.layer01,
-      contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.s04),
-      border: grouped
-          ? InputBorder.none
-          : const OutlineInputBorder(
-              borderRadius: AppRadius.none,
-              borderSide: BorderSide(color: AppColors.borderStrong),
-            ),
-      enabledBorder: grouped
-          ? InputBorder.none
-          : const OutlineInputBorder(
-              borderRadius: AppRadius.none,
-              borderSide: BorderSide(color: AppColors.borderStrong),
-            ),
-      focusedBorder: const OutlineInputBorder(
-        borderRadius: AppRadius.none,
-        borderSide: BorderSide(color: AppColors.focus, width: 2),
-      ),
-    );
-  }
 }

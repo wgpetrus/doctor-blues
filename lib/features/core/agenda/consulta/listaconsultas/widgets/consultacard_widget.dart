@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 
 import 'package:doctorblues/app_theme.dart';
+import 'package:doctorblues/core/widgets/buttons/dblues_button.dart';
 import 'package:doctorblues/features/core/agenda/consulta/consulta_model.dart';
 import '../../../helpers/agenda_helper.dart';
 
@@ -60,16 +61,20 @@ class DbluesConsultacard extends StatelessWidget {
               child: Row(
                 children: [
                   Expanded(
-                    child: _buildOutlineButton(
+                    child: DbluesButton(
                       label: 'Cancelar',
-                      onTap: onCancel,
+                      variant: DbluesButtonVariant.outline,
+                      height: 42,
+                      on_pressed: onCancel,
                     ),
                   ),
                   const SizedBox(width: AppSpacing.s04),
                   Expanded(
-                    child: _buildPrimaryButton(
+                    child: DbluesButton(
                       label: 'Remarcar',
-                      onTap: onReschedule,
+                      variant: DbluesButtonVariant.primario,
+                      height: 42,
+                      on_pressed: onReschedule,
                     ),
                   ),
                 ],
@@ -86,11 +91,16 @@ class DbluesConsultacard extends StatelessWidget {
                 horizontal: AppSpacing.s05,
                 vertical: AppSpacing.s04,
               ),
-              child: _buildOutlineButton(
+              child: DbluesButton(
                 label: 'Avaliar atendimento',
-                onTap: onReview,
+                variant: DbluesButtonVariant.outline,
+                height: 40,
                 icon: CarbonIcons.star_filled,
-                iconColor: AppColors.warning,
+                icon_position: DbluesIconPosition.start,
+                icon_color: AppColors.warning,
+                icon_size: 14,
+                icon_gap: AppSpacing.s02,
+                on_pressed: onReview,
               ),
             ),
           ],
@@ -279,62 +289,6 @@ class DbluesConsultacard extends StatelessWidget {
         style: Get.textTheme.labelSmall?.copyWith(
           color: AppColors.brand70,
           fontWeight: FontWeight.w600,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildOutlineButton({
-    required String label,
-    VoidCallback? onTap,
-    IconData? icon,
-    Color? iconColor,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 42),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          border: Border.all(color: AppColors.brand60),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (icon != null) ...[
-              Icon(icon, size: 14, color: iconColor ?? AppColors.brand60),
-              const SizedBox(width: AppSpacing.s02),
-            ],
-            Text(
-              label,
-              style: Get.textTheme.labelLarge?.copyWith(
-                color: AppColors.brand60,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildPrimaryButton({
-    required String label,
-    VoidCallback? onTap,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 42),
-        alignment: Alignment.center,
-        color: AppColors.brand60,
-        child: Text(
-          label,
-          style: Get.textTheme.labelLarge?.copyWith(
-            color: AppColors.textOnColor,
-            fontWeight: FontWeight.w600,
-          ),
         ),
       ),
     );

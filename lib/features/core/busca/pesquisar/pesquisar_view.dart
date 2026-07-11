@@ -3,8 +3,8 @@ import 'package:get/get.dart';
 import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 import '../../../../app_theme.dart';
 import '../../../../data/mocks/busca_mock.dart';
-import '../busca_model.dart';
-import '../widgets/campobusca_widget.dart';
+import '../../../../core/widgets/inputs/dbluestextfield_widget.dart';
+import '../helpers/busca_model.dart';
 import '../widgets/opcaobusca_widget.dart';
 import '../widgets/rotulosessao_widget.dart';
 import '../widgets/topbar_widget.dart';
@@ -29,13 +29,12 @@ class PesquisarView extends StatelessWidget {
               leftLabel: 'Cancelar',
               onLeftTap: controller.cancelar,
             ),
-            Obx(
-              () => DbluesCampobusca(
-                query: controller.query.value,
-                placeholder: 'Busque por especialidade, sintoma ou médico',
-                onChanged: controller.atualizarQuery,
-                onClear: controller.limparQuery,
-              ),
+            DbluesTextField.busca(
+              controlador: controller.query_controller,
+              sugestao: 'Busque por especialidade, sintoma ou médico',
+              onChanged: controller.atualizarQuery,
+              onClear: controller.limparQuery,
+              autofocus: true,
             ),
             Expanded(child: Obx(() => _buildContent(controller))),
           ],

@@ -69,7 +69,9 @@ class DbluesMedicoratingsummary extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: Get.textTheme.bodySmall),
+        Flexible(
+          child: Text(label, style: Get.textTheme.bodySmall),
+        ),
         Row(
           children: [
             Text(

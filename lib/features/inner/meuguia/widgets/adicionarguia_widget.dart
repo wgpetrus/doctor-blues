@@ -4,7 +4,10 @@ import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 
 import '../../../../app_theme.dart';
 import '../../../../core/helpers/snackbar_service.dart';
+import '../../../../core/widgets/buttons/dblues_button.dart';
 import '../../../../core/widgets/inputs/dblues_timeselector.dart';
+import '../../../../core/widgets/inputs/dbluestextfield_widget.dart';
+import '../../../../core/widgets/modals/dblues_bottomsheet.dart';
 import '../meuguia_controller.dart';
 import '../meuguia_helper.dart';
 import '../meuguia_model.dart';
@@ -117,78 +120,63 @@ class _DbluesAdicionarguiaState extends State<DbluesAdicionarguia> {
       }
       _sheet_aberta = aberta;
 
-      if (!aberta) return const SizedBox.shrink();
-
-      return Stack(
-        children: [
-          Positioned.fill(
-            child: GestureDetector(
-              onTap: controller.fecharSheet,
-              child: const ColoredBox(color: AppColors.scrim),
-            ),
+      return DbluesBottomSheet(
+        esta_aberto: aberta,
+        on_close: controller.fecharSheet,
+        titulo: 'Adicionar ao guia',
+        rolavel: true,
+        acoes: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.s05,
+            0,
+            AppSpacing.s05,
+            AppSpacing.s06,
           ),
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: Material(
-              color: AppColors.layer01,
-              elevation: 16,
-              shadowColor: AppColors.shadowDark,
-              child: SafeArea(
-                top: false,
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxHeight: MediaQuery.sizeOf(context).height * 0.88,
-                  ),
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppSpacing.s05,
-                      AppSpacing.s05,
-                      AppSpacing.s05,
-                      AppSpacing.s06,
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Text(
-                          'Adicionar ao guia',
-                          style: Get.textTheme.titleLarge?.copyWith(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(height: AppSpacing.s05),
-                        _buildTipoField(),
-                        _buildTituloField(),
-                        _buildHorarioField(),
-                        _buildDescricaoField(),
-                        _buildDiasField(),
-                        const SizedBox(height: AppSpacing.s06),
-                        _buildActions(),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
+          child: _buildAcoes(),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.s05,
+            AppSpacing.s05,
+            AppSpacing.s05,
+            AppSpacing.s06,
           ),
-        ],
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _buildCampoTipo(),
+              _buildCampoTitulo(),
+              _buildCampoHorario(),
+              _buildCampoDescricao(),
+              _buildCampoDias(),
+            ],
+          ),
+        ),
       );
     });
   }
 
-  Widget _buildTipoField() {
+  Widget _buildCampoTipo() {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.s05),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _fieldLabel('Tipo'),
+          Text(
+            'TIPO',
+            style: Get.textTheme.labelSmall?.copyWith(
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.66,
+              color: AppColors.textSecondary,
+            ),
+          ),
           const SizedBox(height: AppSpacing.s03),
           Row(
             children: [
               Expanded(
-                child: _buildTipoBtn(
+                child: _buildBotaoTipo(
                   'Atividade',
                   CarbonIcons.run,
                   _tipo == MeuguiaTipo.atividade,
@@ -197,7 +185,7 @@ class _DbluesAdicionarguiaState extends State<DbluesAdicionarguia> {
               ),
               const SizedBox(width: AppSpacing.s03),
               Expanded(
-                child: _buildTipoBtn(
+                child: _buildBotaoTipo(
                   'Medida',
                   CarbonIcons.meter,
                   _tipo == MeuguiaTipo.medida,
@@ -206,7 +194,7 @@ class _DbluesAdicionarguiaState extends State<DbluesAdicionarguia> {
               ),
               const SizedBox(width: AppSpacing.s03),
               Expanded(
-                child: _buildTipoBtn(
+                child: _buildBotaoTipo(
                   'Hábito',
                   CarbonIcons.star,
                   _tipo == MeuguiaTipo.habito,
@@ -220,7 +208,7 @@ class _DbluesAdicionarguiaState extends State<DbluesAdicionarguia> {
     );
   }
 
-  Widget _buildTipoBtn(
+  Widget _buildBotaoTipo(
     String label,
     IconData icon,
     bool is_ativo,
@@ -265,27 +253,33 @@ class _DbluesAdicionarguiaState extends State<DbluesAdicionarguia> {
     );
   }
 
-  Widget _buildTituloField() {
+  Widget _buildCampoTitulo() {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.s05),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _fieldLabel('Título'),
-          const SizedBox(height: AppSpacing.s03),
-          _buildCampo(titulo_controller, 'Ex: Caminhada, Glicemia…'),
-        ],
+      child: DbluesTextField.linhaUnica(
+        controlador: titulo_controller,
+        rotulo: 'Título',
+        sugestao: 'Ex: Caminhada, Glicemia…',
+        altura_fixa: 46,
       ),
     );
   }
 
-  Widget _buildHorarioField() {
+  Widget _buildCampoHorario() {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.s05),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _fieldLabel('Horário'),
+          Text(
+            'HORÁRIO',
+            style: Get.textTheme.labelSmall?.copyWith(
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.66,
+              color: AppColors.textSecondary,
+            ),
+          ),
           const SizedBox(height: AppSpacing.s03),
           DbluesTimeselector(
             key: ValueKey(_form_versao),
@@ -297,53 +291,19 @@ class _DbluesAdicionarguiaState extends State<DbluesAdicionarguia> {
     );
   }
 
-  Widget _buildDescricaoField() {
+  Widget _buildCampoDescricao() {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.s05),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _fieldLabel('Descrição (opcional)'),
-          const SizedBox(height: AppSpacing.s03),
-          _buildCampo(descricao_controller, 'Ex: 30 min · ritmo leve'),
-        ],
+      child: DbluesTextField.linhaUnica(
+        controlador: descricao_controller,
+        rotulo: 'Descrição (opcional)',
+        sugestao: 'Ex: 30 min · ritmo leve',
+        altura_fixa: 46,
       ),
     );
   }
 
-  Widget _buildCampo(TextEditingController controller, String hint) {
-    return SizedBox(
-      height: 46,
-      child: TextField(
-        controller: controller,
-        style: Get.textTheme.bodyMedium?.copyWith(fontSize: 15),
-        decoration: InputDecoration(
-          hintText: hint,
-          hintStyle: Get.textTheme.bodyMedium?.copyWith(
-            color: AppColors.textPlaceholder,
-          ),
-          filled: true,
-          fillColor: AppColors.layer01,
-          contentPadding:
-              const EdgeInsets.symmetric(horizontal: AppSpacing.s04),
-          border: const OutlineInputBorder(
-            borderRadius: AppRadius.none,
-            borderSide: BorderSide(color: AppColors.borderStrong),
-          ),
-          enabledBorder: const OutlineInputBorder(
-            borderRadius: AppRadius.none,
-            borderSide: BorderSide(color: AppColors.borderStrong),
-          ),
-          focusedBorder: const OutlineInputBorder(
-            borderRadius: AppRadius.none,
-            borderSide: BorderSide(color: AppColors.focus, width: 2),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildDiasField() {
+  Widget _buildCampoDias() {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.s05),
       child: Column(
@@ -351,7 +311,15 @@ class _DbluesAdicionarguiaState extends State<DbluesAdicionarguia> {
         children: [
           Row(
             children: [
-              _fieldLabel('Dias'),
+              Text(
+                'DIAS',
+                style: Get.textTheme.labelSmall?.copyWith(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0.66,
+                  color: AppColors.textSecondary,
+                ),
+              ),
               const Spacer(),
               GestureDetector(
                 onTap: () => setState(_dias.clear),
@@ -424,70 +392,27 @@ class _DbluesAdicionarguiaState extends State<DbluesAdicionarguia> {
     );
   }
 
-  Widget _buildActions() {
-    final controller = Get.find<MeuguiaController>();
-
+  Widget _buildAcoes() {
     return Row(
       children: [
         Expanded(
-          child: GestureDetector(
-            onTap: controller.fecharSheet,
-            behavior: HitTestBehavior.opaque,
-            child: Container(
-              constraints: const BoxConstraints(minHeight: 48),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: AppColors.layer01,
-                border: Border.all(color: AppColors.borderStrong),
-              ),
-              child: Text(
-                'Cancelar',
-                style: Get.textTheme.titleMedium?.copyWith(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
+          child: DbluesButton(
+            label: 'Cancelar',
+            variant: DbluesButtonVariant.fantasma,
+            on_pressed: Get.find<MeuguiaController>().fecharSheet,
           ),
         ),
         const SizedBox(width: AppSpacing.s03),
         Expanded(
           flex: 2,
-          child: GestureDetector(
-            onTap: _titulo_valido ? _salvar : null,
-            behavior: HitTestBehavior.opaque,
-            child: Container(
-              constraints: const BoxConstraints(minHeight: 48),
-              alignment: Alignment.center,
-              color: _titulo_valido
-                  ? AppColors.brand60
-                  : AppColors.layerHover,
-              child: Text(
-                'Salvar',
-                style: Get.textTheme.titleMedium?.copyWith(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                  color: _titulo_valido
-                      ? AppColors.textOnColor
-                      : AppColors.textPlaceholder,
-                ),
-              ),
-            ),
+          child: DbluesButton(
+            label: 'Salvar',
+            variant: DbluesButtonVariant.primario,
+            is_disabled: !_titulo_valido,
+            on_pressed: _salvar,
           ),
         ),
       ],
-    );
-  }
-
-  Widget _fieldLabel(String text) {
-    return Text(
-      text.toUpperCase(),
-      style: Get.textTheme.labelSmall?.copyWith(
-        fontSize: 11,
-        fontWeight: FontWeight.w700,
-        letterSpacing: 0.66,
-        color: AppColors.textSecondary,
-      ),
     );
   }
 }

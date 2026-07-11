@@ -4,9 +4,9 @@ import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 import '../../../../app_theme.dart';
 import '../../../../core/helpers/snackbar_service.dart';
 import '../../../../core/widgets/feedback/dblues_rating.dart';
+import '../../../../core/widgets/modals/dblues_modal.dart';
 import '../../agenda/agendamento/agendamento_controller.dart';
-import '../../agenda/agendamento/widgets/confirmarhorario_widget.dart';
-import '../../agenda/agendamento/widgets/consultaagendada_widget.dart';
+import '../../agenda/agendamento/widgets/agendamentodetail_widget.dart';
 import 'detalhesmedico_controller.dart';
 import '../medico_model.dart';
 import 'widgets/medicoavatar_widget.dart';
@@ -69,10 +69,10 @@ class DetalhesmedicoView extends StatelessWidget {
               ),
             ),
             Obx(() => agendamentoController.slot_aberto
-                ? const DbluesConfirmarhorario()
+                ? _buildConfirmarHorario(agendamentoController)
                 : const SizedBox.shrink()),
             Obx(() => agendamentoController.agendado.value
-                ? const DbluesConsultaagendada()
+                ? _buildConsultaAgendada(agendamentoController)
                 : const SizedBox.shrink()),
           ],
         ),
@@ -282,6 +282,87 @@ class DetalhesmedicoView extends StatelessWidget {
               (grupo) => DbluesMedicogrupohorarios(
                   agendamentoController: agendamentoController, grupo: grupo)),
         ],
+      ),
+    );
+  }
+
+  Widget _buildConfirmarHorario(AgendamentoController controller) {
+    final local = controller.local_endereco.value;
+
+    return DbluesModal(
+      label: 'Agendamento',
+      title: 'Confirmar horário',
+      on_close: controller.cancelarHorario,
+      acoes: [
+        DbluesModalAction(
+          label: 'Cancelar',
+          on_tap: controller.cancelarHorario,
+        ),
+        DbluesModalAction(
+          label: 'Confirmar',
+          estilo: DbluesModalActionStyle.primario,
+          on_tap: controller.confirmarHorario,
+        ),
+      ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          DbluesAgendamentodetail(
+            label: 'Médico',
+            value: controller.medico_nome,
+          ),
+          DbluesAgendamentodetail(
+            label: 'Tipo',
+            value: controller.presencial ? 'Presencial' : 'Vídeo',
+          ),
+          if (controller.presencial && local != null)
+            DbluesAgendamentodetail(
+              label: 'Local',
+              value: local,
+            ),
+          DbluesAgendamentodetail(
+            label: 'Data',
+            value: controller.slot_data.value ?? '',
+          ),
+          DbluesAgendamentodetail(
+            label: 'Horário',
+            value: controller.slot_hora.value ?? '',
+            showDivider: false,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildConsultaAgendada(AgendamentoController controller) {
+    return DbluesModal(
+      label: 'Agendamento',
+      title: 'Consulta agendada',
+      on_close: controller.fecharAgendado,
+      acoes: [
+        DbluesModalAction(
+          label: 'Ver agenda',
+          estilo: DbluesModalActionStyle.primario,
+          on_tap: controller.verAgenda,
+        ),
+      ],
+      child: Text.rich(
+        TextSpan(
+          style: Get.textTheme.bodyMedium?.copyWith(
+            color: AppColors.textSecondary,
+          ),
+          children: [
+            const TextSpan(text: 'Sua consulta com '),
+            TextSpan(
+              text: controller.medico_nome,
+              style: Get.textTheme.bodyMedium?.copyWith(
+                color: AppColors.textPrimary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const TextSpan(text: ' foi agendada com sucesso.'),
+          ],
+        ),
       ),
     );
   }

@@ -39,10 +39,7 @@ class DbluesCardbusca extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 GestureDetector(
-                  onTap: () {
-                    controller.abrirBusca();
-                    SnackbarService.emDesenvolvimento();
-                  },
+                  onTap: controller.abrirBusca,
                   child: Container(
                     height: AppSizes.searchRowHeight,
                     padding: const EdgeInsets.symmetric(
@@ -80,8 +77,9 @@ class DbluesCardbusca extends StatelessWidget {
           DbluesButton(
             label: 'Ver resultados',
             icon: CarbonIcons.arrow_right,
-            iconPosition: DbluesIconPosition.end,
-            onPressed: () {
+            icon_position: DbluesIconPosition.end,
+            content_alignment: DbluesButtonContentAlignment.entre,
+            on_pressed: () {
               controller.verResultados();
               SnackbarService.emDesenvolvimento();
             },

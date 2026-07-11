@@ -4,10 +4,11 @@ import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 
 import 'package:doctorblues/app_theme.dart';
 import 'package:doctorblues/core/helpers/snackbar_service.dart';
+import 'package:doctorblues/core/widgets/buttons/dblues_button.dart';
+import 'package:doctorblues/core/widgets/modals/dblues_bottomsheet.dart';
 import '../consulta_model.dart';
 import '../../helpers/agenda_helper.dart';
 import 'detalheconsulta_controller.dart';
-import 'widgets/consultaalterar_widget.dart';
 import 'package:doctorblues/data/mocks/consultas_mock.dart';
 import 'widgets/consultachecklist_widget.dart';
 import 'widgets/consultarecomendacoes_widget.dart';
@@ -66,7 +67,7 @@ class DetalheconsultaView extends StatelessWidget {
                 ),
               ),
             ),
-            const DbluesConsultaalterar(),
+            _buildAlterarSheet(controller),
           ],
         ),
       );
@@ -313,6 +314,51 @@ class DetalheconsultaView extends StatelessWidget {
           ],
           child,
         ],
+      ),
+    );
+  }
+
+  Widget _buildAlterarSheet(DetalheconsultaController controller) {
+    return DbluesBottomSheet(
+      esta_aberto: controller.alterar_aberto.value,
+      on_close: controller.fecharAlterar,
+      titulo: 'Alterar consulta',
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.s05,
+          AppSpacing.s05,
+          AppSpacing.s05,
+          AppSpacing.s06,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            DbluesButton(
+              label: 'Buscar outro horário',
+              variant: DbluesButtonVariant.fantasma,
+              on_pressed: () {
+                controller.buscarOutroHorario();
+                SnackbarService.emDesenvolvimento();
+              },
+            ),
+            const SizedBox(height: AppSpacing.s03),
+            DbluesButton(
+              label: 'Cancelar consulta',
+              variant: DbluesButtonVariant.fantasma,
+              on_pressed: () {
+                controller.cancelarConsulta();
+                SnackbarService.emDesenvolvimento();
+              },
+            ),
+            const SizedBox(height: AppSpacing.s03),
+            DbluesButton(
+              label: 'Manter consulta',
+              variant: DbluesButtonVariant.primario,
+              on_pressed: controller.fecharAlterar,
+            ),
+          ],
+        ),
       ),
     );
   }

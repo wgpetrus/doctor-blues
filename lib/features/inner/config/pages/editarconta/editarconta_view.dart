@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 
 import '../../../../../app_theme.dart';
+import '../../../../../core/widgets/buttons/dblues_button.dart';
 import 'editarconta_controller.dart';
 import 'widgets/editarcontaform_widget.dart';
 
@@ -71,21 +72,10 @@ class EditarcontaView extends StatelessWidget {
         border: Border(top: BorderSide(color: AppColors.borderSubtle)),
       ),
       child: Obx(
-        () => GestureDetector(
-          onTap: controller.salvar,
-          child: Container(
-            width: double.infinity,
-            constraints: const BoxConstraints(minHeight: 48),
-            alignment: Alignment.center,
-            color: AppColors.brand60,
-            child: Text(
-              controller.is_salvo.value ? 'Salvo!' : 'Salvar',
-              style: Get.textTheme.titleMedium?.copyWith(
-                color: AppColors.textOnColor,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
+        () => DbluesButton(
+          label: controller.is_salvo.value ? 'Salvo!' : 'Salvar',
+          variant: DbluesButtonVariant.primario,
+          on_pressed: controller.salvar,
         ),
       ),
     );

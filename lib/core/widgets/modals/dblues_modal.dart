@@ -2,47 +2,47 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 
-import '../../../../../app_theme.dart';
+import '../../../app_theme.dart';
 
-/// Estilo de acao do modal de configuracoes.
-enum ConfigModalEstilo { secundario, primario, perigo }
+/// Estilo visual da ação no rodapé do modal.
+enum DbluesModalActionStyle { secundario, primario, perigo }
 
-/// Acao exibida no rodape do modal de configuracoes.
-class ConfigModalAcao {
-  const ConfigModalAcao({
+/// Ação exibida no rodapé do modal.
+class DbluesModalAction {
+  const DbluesModalAction({
     required this.label,
-    required this.onTap,
-    this.estilo = ConfigModalEstilo.secundario,
+    required this.on_tap,
+    this.estilo = DbluesModalActionStyle.secundario,
   });
 
   final String label;
-  final VoidCallback onTap;
-  final ConfigModalEstilo estilo;
+  final VoidCallback on_tap;
+  final DbluesModalActionStyle estilo;
 }
 
-/// Modal generico para configuracoes.
-class DbluesConfigModal extends StatelessWidget {
-  const DbluesConfigModal({
+/// Modal centralizado com header, conteúdo e ações no rodapé.
+class DbluesModal extends StatelessWidget {
+  const DbluesModal({
     super.key,
     required this.label,
     required this.title,
     required this.child,
     required this.acoes,
-    required this.onClose,
+    required this.on_close,
   });
 
   final String label;
   final String title;
   final Widget child;
-  final List<ConfigModalAcao> acoes;
-  final VoidCallback onClose;
+  final List<DbluesModalAction> acoes;
+  final VoidCallback on_close;
 
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
         GestureDetector(
-          onTap: onClose,
+          onTap: on_close,
           child: const ColoredBox(
             color: AppColors.scrim,
             child: SizedBox.expand(),
@@ -100,7 +100,7 @@ class DbluesConfigModal extends StatelessWidget {
             ),
           ),
           GestureDetector(
-            onTap: onClose,
+            onTap: on_close,
             child: const SizedBox(
               width: 32,
               height: 32,
@@ -126,7 +126,7 @@ class DbluesConfigModal extends StatelessWidget {
           for (final acao in acoes)
             Expanded(
               child: GestureDetector(
-                onTap: acao.onTap,
+                onTap: acao.on_tap,
                 child: Container(
                   constraints: const BoxConstraints(minHeight: 64),
                   alignment: Alignment.centerLeft,
@@ -149,13 +149,13 @@ class DbluesConfigModal extends StatelessWidget {
     );
   }
 
-  Color _corAcao(ConfigModalEstilo estilo) {
+  Color _corAcao(DbluesModalActionStyle estilo) {
     switch (estilo) {
-      case ConfigModalEstilo.primario:
+      case DbluesModalActionStyle.primario:
         return AppColors.brand60;
-      case ConfigModalEstilo.perigo:
+      case DbluesModalActionStyle.perigo:
         return AppColors.danger;
-      case ConfigModalEstilo.secundario:
+      case DbluesModalActionStyle.secundario:
         return AppColors.textPrimary;
     }
   }

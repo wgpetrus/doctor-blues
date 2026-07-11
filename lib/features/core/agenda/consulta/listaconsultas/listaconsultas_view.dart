@@ -8,7 +8,7 @@ import 'package:doctorblues/core/widgets/buttons/dblues_button.dart';
 import '../consulta_model.dart';
 import '../../helpers/agenda_helper.dart';
 import '../detalheconsulta/detalheconsulta_view.dart';
-import '../../widgets/consultamodal_widget.dart';
+import '../../../../../core/widgets/modals/dblues_modal.dart';
 import '../../widgets/avaliacaosheet_widget.dart';
 import 'listaconsultas_controller.dart';
 import 'widgets/consultacard_widget.dart';
@@ -129,8 +129,9 @@ class ListaconsultasView extends StatelessWidget {
       child: DbluesButton(
         label: 'Agendar nova consulta',
         icon: CarbonIcons.add,
-        iconPosition: DbluesIconPosition.start,
-        onPressed: controller.agendarNova,
+        icon_position: DbluesIconPosition.start,
+        icon_size: 18,
+        on_pressed: controller.agendarNova,
       ),
     );
   }
@@ -189,19 +190,19 @@ class ListaconsultasView extends StatelessWidget {
 
     switch (tipo) {
       case ConsultaDialogo.cancelar:
-        return DbluesConsultamodal(
+        return DbluesModal(
           label: 'Consulta',
           title: 'Cancelar consulta',
-          onClose: controller.fecharDialogo,
+          on_close: controller.fecharDialogo,
           acoes: [
-            ConsultaModalAcao(
+            DbluesModalAction(
               label: 'Voltar',
-              onTap: controller.fecharDialogo,
+              on_tap: controller.fecharDialogo,
             ),
-            ConsultaModalAcao(
+            DbluesModalAction(
               label: 'Confirmar',
-              estilo: ConsultaModalEstilo.perigo,
-              onTap: () {
+              estilo: DbluesModalActionStyle.perigo,
+              on_tap: () {
                 controller.confirmarCancelamento();
                 SnackbarService.emDesenvolvimento();
               },
@@ -227,15 +228,15 @@ class ListaconsultasView extends StatelessWidget {
           ),
         );
       case ConsultaDialogo.cancelBloqueado:
-        return DbluesConsultamodal(
+        return DbluesModal(
           label: 'Consulta',
           title: 'Cancelamento não permitido',
-          onClose: controller.fecharDialogo,
+          on_close: controller.fecharDialogo,
           acoes: [
-            ConsultaModalAcao(
+            DbluesModalAction(
               label: 'Entendi',
-              estilo: ConsultaModalEstilo.primario,
-              onTap: controller.fecharDialogo,
+              estilo: DbluesModalActionStyle.primario,
+              on_tap: controller.fecharDialogo,
             ),
           ],
           child: Text(
@@ -246,15 +247,15 @@ class ListaconsultasView extends StatelessWidget {
           ),
         );
       case ConsultaDialogo.remarcar:
-        return DbluesConsultamodal(
+        return DbluesModal(
           label: 'Consulta',
           title: 'Remarcar consulta',
-          onClose: controller.fecharDialogo,
+          on_close: controller.fecharDialogo,
           acoes: [
-            ConsultaModalAcao(
+            DbluesModalAction(
               label: 'Fechar',
-              estilo: ConsultaModalEstilo.primario,
-              onTap: controller.fecharDialogo,
+              estilo: DbluesModalActionStyle.primario,
+              on_tap: controller.fecharDialogo,
             ),
           ],
           child: Text(

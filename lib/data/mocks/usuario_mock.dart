@@ -1,4 +1,4 @@
-import '../../features/inner/config/config_model.dart';
+import '../../features/inner/config/helpers/config_model.dart';
 
 /// Usuario logado no app (paciente) — mock estatico do prototipo.
 const UsuarioModel usuarioMock = UsuarioModel(

@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 
 import '../../../../../app_theme.dart';
+import '../../../../../core/widgets/buttons/dblues_button.dart';
 
 /// Card de identidade do usuario na tela de configuracoes.
 class DbluesCartoidentificacao extends StatelessWidget {
@@ -68,34 +69,15 @@ class DbluesCartoidentificacao extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.s05),
-          GestureDetector(
-            onTap: onEdit,
-            child: Container(
-              width: double.infinity,
-              constraints: const BoxConstraints(minHeight: 42),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                border: Border.all(color: AppColors.brand60),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(
-                    CarbonIcons.edit,
-                    size: 15,
-                    color: AppColors.brand60,
-                  ),
-                  const SizedBox(width: AppSpacing.s02),
-                  Text(
-                    'Editar perfil',
-                    style: Get.textTheme.labelLarge?.copyWith(
-                      color: AppColors.brand60,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+          DbluesButton(
+            label: 'Editar perfil',
+            variant: DbluesButtonVariant.outline,
+            height: 42,
+            icon: CarbonIcons.edit,
+            icon_position: DbluesIconPosition.start,
+            icon_size: 15,
+            icon_gap: AppSpacing.s02,
+            on_pressed: onEdit,
           ),
         ],
       ),

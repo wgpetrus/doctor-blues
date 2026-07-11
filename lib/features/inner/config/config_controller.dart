@@ -2,8 +2,8 @@ import 'package:get/get.dart';
 
 import '../../../../data/mocks/usuario_mock.dart';
 import 'pages/editarconta/editarconta_view.dart';
-import 'config_model.dart';
-import 'config_repository.dart';
+import 'helpers/config_model.dart';
+import 'helpers/config_repository.dart';
 
 /// Tipo de modal aberto na tela de configuracoes.
 enum ConfigModal {

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../../data/mocks/usuario_mock.dart';
-import '../../../config/config_repository.dart';
+import '../../helpers/config_repository.dart';
 
 /// Gerencia estado e fluxo da tela de editar conta.
 class EditarcontaController extends GetxController {

@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 import '../../medico/detalhesmedico/detalhesmedico_view.dart';
 import '../../../../data/mocks/busca_mock.dart';
-import 'package:doctorblues/features/core/busca/busca_model.dart';
+import 'package:doctorblues/features/core/busca/helpers/busca_model.dart';
 
 /// Controlador da tela de resultados da busca.
 class ResultadosController extends GetxController {

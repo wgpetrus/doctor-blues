@@ -1,4 +1,4 @@
-import '../../features/core/busca/busca_model.dart';
+import '../../features/core/busca/helpers/busca_model.dart';
 
 /// Especialidades em destaque no Dashboard (com imagem). O asset aponta para
 /// `lib/assets/images/especialidades/` quando portado ao Flutter.

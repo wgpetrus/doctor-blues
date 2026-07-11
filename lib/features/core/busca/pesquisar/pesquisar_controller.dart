@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../data/mocks/busca_mock.dart';
-import '../busca_model.dart';
+import '../helpers/busca_model.dart';
 import '../localizacao/localizacao_view.dart';
 
 /// Controlador da tela de busca de especialidades.
