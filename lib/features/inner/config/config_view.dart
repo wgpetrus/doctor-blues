@@ -8,6 +8,7 @@ import 'widgets/cartoidentificacao_widget.dart';
 import 'package:doctorblues/core/widgets/buttons/dblues_button.dart';
 import 'package:doctorblues/core/widgets/modals/dblues_bottomsheet.dart';
 import 'package:doctorblues/core/widgets/modals/dblues_modal.dart';
+import 'package:doctorblues/core/widgets/navigation/dblues_appbar.dart';
 import 'widgets/opcaoperfil_widget.dart';
 import 'widgets/secaoperfil_widget.dart';
 
@@ -30,7 +31,7 @@ class ConfigView extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _buildHeader(),
+                  DbluesAppBar.minimo(titulo: 'Perfil'),
                   Obx(
                     () => DbluesCartoidentificacao(
                       nome: controller.usuario.value.nome,
@@ -50,29 +51,6 @@ class ConfigView extends StatelessWidget {
           Obx(() => _buildOverlay(controller)),
           Obx(() => _buildExcluirSheet(controller)),
         ],
-      ),
-    );
-  }
-
-  Widget _buildHeader() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.s05,
-        AppSpacing.s05,
-        AppSpacing.s05,
-        AppSpacing.s04,
-      ),
-      decoration: const BoxDecoration(
-        color: AppColors.layer01,
-        border: Border(bottom: BorderSide(color: AppColors.borderSubtle)),
-      ),
-      child: Text(
-        'Perfil',
-        style: Get.textTheme.displaySmall?.copyWith(
-          fontSize: 22,
-          letterSpacing: -0.1,
-        ),
       ),
     );
   }

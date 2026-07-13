@@ -1,3 +1,5 @@
+import 'package:doctorblues/core/helpers/iniciais_helper.dart';
+
 import '../consulta/consulta_model.dart';
 
 /// Helpers de formatação de datas e status para a feature de agenda.
@@ -55,13 +57,7 @@ abstract final class AgendaHelper {
   }
 
   /// Iniciais do nome do médico para avatar fallback.
-  static String iniciais(String nome) {
-    final partes = nome.trim().split(RegExp(r'\s+'));
-    if (partes.length >= 2) {
-      return '${partes.first[0]}${partes.last[0]}'.toUpperCase();
-    }
-    return partes.first.isNotEmpty ? partes.first[0].toUpperCase() : '?';
-  }
+  static String iniciais(String nome) => IniciaisHelper.extrair(nome);
 
   /// Formata um ISO string para "Domingo, 5 jul às 09:00".
   static String formatarQuandoCompleto(String iso) {

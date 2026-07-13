@@ -23,33 +23,50 @@ class HomeView extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.bg,
-      body: SafeArea(
-        bottom: false,
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              _buildHero(),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: AppSpacing.s05),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.s05,
-                      ),
-                      child: _buildEspecialidades(),
-                    ),
-                    const SizedBox(height: AppSpacing.s04),
-                    _buildProfissionais(),
-                    const SizedBox(height: AppSpacing.s07),
-                  ],
-                ),
-              ),
-            ],
+      body: Stack(
+        children: [
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            child: ColoredBox(
+              color: AppColors.heroBg,
+              child: SizedBox(height: MediaQuery.paddingOf(context).top),
+            ),
           ),
-        ),
+          SingleChildScrollView(
+            physics: const ClampingScrollPhysics(),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ColoredBox(
+                  color: AppColors.heroBg,
+                  child: SafeArea(
+                    bottom: false,
+                    child: _buildHero(),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.s05),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.s05,
+                        ),
+                        child: _buildEspecialidades(),
+                      ),
+                      const SizedBox(height: AppSpacing.s04),
+                      _buildProfissionais(),
+                      const SizedBox(height: AppSpacing.s07),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

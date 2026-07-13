@@ -4,8 +4,10 @@ import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 
 import 'package:doctorblues/app_theme.dart';
 import 'package:doctorblues/core/helpers/snackbar_service.dart';
+import 'package:doctorblues/core/widgets/avatars/dblues_avatar.dart';
 import 'package:doctorblues/core/widgets/buttons/dblues_button.dart';
 import 'package:doctorblues/core/widgets/modals/dblues_bottomsheet.dart';
+import 'package:doctorblues/core/widgets/navigation/dblues_appbar.dart';
 import '../consulta_model.dart';
 import '../../helpers/agenda_helper.dart';
 import 'detalheconsulta_controller.dart';
@@ -95,17 +97,15 @@ class DetalheconsultaView extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              GestureDetector(
-                onTap: controller.voltar,
-                child: const Icon(
-                  CarbonIcons.arrow_left,
-                  size: 20,
-                  color: AppColors.iconPrimary,
-                ),
-              ),
+          DbluesAppBar(
+            titulo: '',
+            mostrar_titulo: false,
+            mostrar_borda: false,
+            altura_fixa: false,
+            mostrar_voltar: true,
+            on_voltar: controller.voltar,
+            padding: EdgeInsets.zero,
+            acoes_direita: [
               GestureDetector(
                 onTap: SnackbarService.emDesenvolvimento,
                 child: Row(
@@ -130,7 +130,18 @@ class DetalheconsultaView extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.s05),
-          _buildAvatar(consulta),
+          DbluesAvatar(
+            nome: consulta.nome_medico,
+            foto_url: consulta.foto,
+            tamanho: DbluesAvatarSize.extra_grande,
+            formato: DbluesAvatarShape.arredondado,
+            raio: BorderRadius.circular(AppSpacing.s05),
+            estilo_sombra: DbluesAvatarSombra.suave,
+            estilo_iniciais: Get.textTheme.headlineMedium?.copyWith(
+              color: AppColors.brand70,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
           const SizedBox(height: AppSpacing.s05),
           Text(
             '$titulo\n${consulta.nome_medico}',
@@ -160,46 +171,6 @@ class DetalheconsultaView extends StatelessWidget {
           const SizedBox(height: AppSpacing.s05),
           _buildQuickActions(controller, consulta),
         ],
-      ),
-    );
-  }
-
-  Widget _buildAvatar(ConsultaModel consulta) {
-    final foto = consulta.foto;
-    return Container(
-      width: 96,
-      height: 96,
-      decoration: BoxDecoration(
-        color: AppColors.brand10,
-        borderRadius: BorderRadius.circular(AppSpacing.s05),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.shadowLight,
-            blurRadius: 3,
-            offset: Offset(0, 1),
-          ),
-        ],
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: foto != null && foto.isNotEmpty
-          ? Image.network(
-              foto,
-              fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) =>
-                  _buildInitials(consulta.nome_medico),
-            )
-          : _buildInitials(consulta.nome_medico),
-    );
-  }
-
-  Widget _buildInitials(String nome) {
-    return Center(
-      child: Text(
-        AgendaHelper.iniciais(nome),
-        style: Get.textTheme.headlineMedium?.copyWith(
-          color: AppColors.brand70,
-          fontWeight: FontWeight.w700,
-        ),
       ),
     );
   }

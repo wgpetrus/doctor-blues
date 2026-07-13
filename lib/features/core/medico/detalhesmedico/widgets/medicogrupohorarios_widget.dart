@@ -10,15 +10,15 @@ import '../../medico_model.dart';
 class DbluesMedicogrupohorarios extends StatelessWidget {
   const DbluesMedicogrupohorarios({
     super.key,
-    required this.agendamentoController,
     required this.grupo,
   });
 
-  final AgendamentoController agendamentoController;
   final GrupoHorarioModel grupo;
 
   @override
   Widget build(BuildContext context) {
+    final agendamentoController = Get.find<AgendamentoController>();
+
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.s06),
       child: Column(

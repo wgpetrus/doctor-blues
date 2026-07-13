@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 
-import '../../../../../app_theme.dart';
+import 'package:doctorblues/app_theme.dart';
+import 'package:doctorblues/core/widgets/cards/dblues_card.dart';
+import 'package:doctorblues/core/widgets/chips/dblues_chip.dart';
 import '../prescricao_model.dart';
 
 /// Card de prescricao exibido na lista.
@@ -13,12 +15,9 @@ class DbluesPrescricaocard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.layer01,
-        border: Border(bottom: BorderSide(color: AppColors.bg, width: 8)),
-      ),
-      padding: const EdgeInsets.all(AppSpacing.s05),
+    return DbluesCard(
+      borda_inferior: true,
+      mostrar_borda: false,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -60,7 +59,15 @@ class DbluesPrescricaocard extends StatelessWidget {
               ),
             ),
             const SizedBox(width: AppSpacing.s03),
-            _buildStatusTag(),
+            DbluesChip(
+              rotulo: _rotuloStatus(),
+              estilo: switch (prescricao.status) {
+                PrescricaoStatus.ativa => DbluesChipStyle.sucesso,
+                PrescricaoStatus.expirada => DbluesChipStyle.neutro,
+                PrescricaoStatus.suspensa => DbluesChipStyle.alerta,
+              },
+              mostrar_borda: false,
+            ),
           ],
         ),
         const SizedBox(height: AppSpacing.s02),
@@ -106,35 +113,6 @@ class DbluesPrescricaocard extends StatelessWidget {
     if (prescricao.profissional != null) partes.add(prescricao.profissional!);
     if (prescricao.especialidade != null) partes.add(prescricao.especialidade!);
     return partes.join(' · ');
-  }
-
-  Widget _buildStatusTag() {
-    final (cor, fundo) = switch (prescricao.status) {
-      PrescricaoStatus.ativa => (AppColors.success, AppColors.successBg),
-      PrescricaoStatus.expirada => (
-          AppColors.textSecondary,
-          AppColors.layer02,
-        ),
-      PrescricaoStatus.suspensa => (
-          AppColors.suspensaText,
-          AppColors.warningBg,
-        ),
-    };
-
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.s03,
-        vertical: AppSpacing.s01,
-      ),
-      decoration: BoxDecoration(color: fundo),
-      child: Text(
-        _rotuloStatus(),
-        style: Get.textTheme.labelSmall?.copyWith(
-          color: cor,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-    );
   }
 
   String _rotuloStatus() {

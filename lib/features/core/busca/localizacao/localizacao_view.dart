@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 import '../../../../app_theme.dart';
+import '../../../../core/widgets/cards/dblues_listtile.dart';
 import '../../../../core/widgets/inputs/dbluestextfield_widget.dart';
-import '../widgets/topbar_widget.dart';
+import '../../../../core/widgets/navigation/dblues_appbar.dart';
 import 'localizacao_controller.dart';
 
 /// Tela de selecao de localizacao.
@@ -20,10 +21,11 @@ class LocalizacaoView extends StatelessWidget {
         bottom: false,
         child: Column(
           children: [
-            DbluesTopbar(
-              title: 'Localização',
-              leftLabel: 'Voltar',
-              onLeftTap: controller.voltar,
+            DbluesAppBar.padrao(
+              titulo: 'Localização',
+              rotulo_esquerda: 'Voltar',
+              on_rotulo_tap: controller.voltar,
+              mostrar_voltar: false,
             ),
             DbluesTextField.busca(
               controlador: controller.query_controller,
@@ -90,44 +92,12 @@ class LocalizacaoView extends StatelessWidget {
     required VoidCallback onTap,
     bool is_muted = false,
   }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.s05,
-          vertical: AppSpacing.s05,
-        ),
-        decoration: BoxDecoration(
-          color: AppColors.layer01,
-          border: Border(bottom: BorderSide(color: AppColors.borderSubtle)),
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(
-                color: is_muted ? null : AppColors.brand10,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                icon,
-                size: 16,
-                color: is_muted ? AppColors.textSecondary : AppColors.brand60,
-              ),
-            ),
-            const SizedBox(width: AppSpacing.s04),
-            Expanded(
-              child: Text(
-                label,
-                style: Get.textTheme.bodyLarge?.copyWith(
-                  color: AppColors.textPrimary,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
+    return DbluesListTile(
+      titulo: label,
+      icone: icon,
+      on_tap: onTap,
+      icone_destaque: !is_muted,
+      icone_mudo: is_muted,
     );
   }
 }

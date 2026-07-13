@@ -17,25 +17,12 @@ class DbluesBottomSheet extends StatelessWidget {
     this.altura_maxima = 0.88,
   });
 
-  /// Controla a renderização do sheet.
   final bool esta_aberto;
-
-  /// Callback para fechar via scrim ou botão do cabeçalho.
   final VoidCallback on_close;
-
-  /// Título opcional exibido no cabeçalho com botão de fechar.
   final String? titulo;
-
-  /// Conteúdo principal do sheet.
   final Widget child;
-
-  /// Rodapé opcional com botões de ação.
   final Widget? acoes;
-
-  /// Envolve o conteúdo em [SingleChildScrollView] quando true.
   final bool rolavel;
-
-  /// Proporção máxima da altura da tela (0 a 1).
   final double altura_maxima;
 
   @override

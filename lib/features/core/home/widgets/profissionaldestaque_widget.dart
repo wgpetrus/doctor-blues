@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 import '../../../../app_theme.dart';
+import '../../../../core/widgets/cards/dblues_card.dart';
 import '../../../../core/widgets/feedback/dblues_rating.dart';
 
 /// Tile de profissional recomendado exibido na Home.
@@ -36,15 +37,11 @@ class DbluesProfissionaldestaque extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: AppSizes.proTileWidth,
-        decoration: BoxDecoration(
-          color: AppColors.layer01,
-          border: Border.all(color: AppColors.borderSubtle),
-        ),
-        // CORREÇÃO: O espaçamento de cima e debaixo agora é idêntico ao das laterais
+    return SizedBox(
+      width: AppSizes.proTileWidth,
+      child: DbluesCard(
+        on_tap: onTap,
+        borda_completa: true,
         padding: const EdgeInsets.all(AppSpacing.s04),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

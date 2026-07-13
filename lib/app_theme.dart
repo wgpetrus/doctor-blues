@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 /// Tokens visuais do DoctorBlues — fonte única de design do projeto.
 /// Valores derivados de `docs/doctorblues-ui/src/styles/vars.ts`.
@@ -218,6 +219,18 @@ abstract final class AppTypography {
 
 /// Tema Material/GetX do aplicativo.
 abstract final class AppTheme {
+  static const SystemUiOverlayStyle statusBarHero = SystemUiOverlayStyle(
+    statusBarColor: AppColors.heroBg,
+    statusBarIconBrightness: Brightness.light,
+    statusBarBrightness: Brightness.dark,
+  );
+
+  static const SystemUiOverlayStyle statusBarClaro = SystemUiOverlayStyle(
+    statusBarColor: AppColors.transparent,
+    statusBarIconBrightness: Brightness.dark,
+    statusBarBrightness: Brightness.light,
+  );
+
   static ThemeData get light => _build(Brightness.light);
 
   static ThemeData _build(Brightness brightness) {
@@ -274,6 +287,7 @@ abstract final class AppTheme {
         backgroundColor: AppColors.headerBg,
         foregroundColor: AppColors.textOnColor,
         surfaceTintColor: AppColors.headerBg,
+        systemOverlayStyle: statusBarClaro,
         toolbarHeight: AppSizes.headerHeight,
         titleTextStyle: textTheme.titleLarge?.copyWith(
           color: AppColors.textOnColor,

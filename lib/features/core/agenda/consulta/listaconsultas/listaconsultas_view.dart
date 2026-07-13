@@ -5,6 +5,7 @@ import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 import 'package:doctorblues/app_theme.dart';
 import 'package:doctorblues/core/helpers/snackbar_service.dart';
 import 'package:doctorblues/core/widgets/buttons/dblues_button.dart';
+import 'package:doctorblues/core/widgets/navigation/dblues_appbar.dart';
 import '../consulta_model.dart';
 import '../../helpers/agenda_helper.dart';
 import '../detalheconsulta/detalheconsulta_view.dart';
@@ -29,7 +30,11 @@ class ListaconsultasView extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _buildHead(),
+                DbluesAppBar.minimo(
+                  titulo: 'Consultas',
+                  subtitulo: 'Acompanhe suas consultas',
+                  estilo_titulo: DbluesAppBarTituloEstilo.secao,
+                ),
                 Obx(() {
                   final controller = Get.find<ListaconsultasController>();
                   final abaIndex = controller.aba_selecionada.value.index;
@@ -46,40 +51,6 @@ class ListaconsultasView extends StatelessWidget {
           ),
           const DbluesAvaliacaosheet(),
           Obx(_buildDialogo),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildHead() {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.s05,
-        AppSpacing.s05,
-        AppSpacing.s05,
-        AppSpacing.s04,
-      ),
-      decoration: const BoxDecoration(
-        color: AppColors.layer01,
-        border: Border(bottom: BorderSide(color: AppColors.borderSubtle)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Consultas',
-            style: Get.textTheme.headlineMedium?.copyWith(
-              fontWeight: FontWeight.w600,
-              letterSpacing: -0.16,
-            ),
-          ),
-          const SizedBox(height: AppSpacing.s01),
-          Text(
-            'Acompanhe suas consultas',
-            style: Get.textTheme.bodyMedium?.copyWith(
-              color: AppColors.textSecondary,
-            ),
-          ),
         ],
       ),
     );

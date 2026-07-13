@@ -5,6 +5,7 @@ import '../../../../app_theme.dart';
 import '../../../../core/helpers/snackbar_service.dart';
 import '../../../../core/widgets/feedback/dblues_rating.dart';
 import '../../../../core/widgets/modals/dblues_modal.dart';
+import '../../../../core/widgets/navigation/dblues_appbar.dart';
 import '../../agenda/agendamento/agendamento_controller.dart';
 import '../../agenda/agendamento/widgets/agendamentodetail_widget.dart';
 import 'detalhesmedico_controller.dart';
@@ -91,52 +92,45 @@ class DetalhesmedicoView extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              GestureDetector(
-                onTap: controller.voltar,
-                child: const Icon(
-                  CarbonIcons.arrow_left,
-                  size: 20,
-                  color: AppColors.iconPrimary,
+          DbluesAppBar(
+            titulo: '',
+            mostrar_titulo: false,
+            mostrar_borda: false,
+            altura_fixa: false,
+            mostrar_voltar: true,
+            on_voltar: controller.voltar,
+            padding: EdgeInsets.zero,
+            acoes_direita: [
+              Obx(
+                () => GestureDetector(
+                  onTap: controller.alternarFavorito,
+                  child: Icon(
+                    controller.favorito.value
+                        ? CarbonIcons.favorite_filled
+                        : CarbonIcons.favorite,
+                    size: 20,
+                    color: AppColors.iconPrimary,
+                  ),
                 ),
               ),
-              Row(
-                children: [
-                  Obx(
-                    () => GestureDetector(
-                      onTap: controller.alternarFavorito,
-                      child: Icon(
-                        controller.favorito.value
-                            ? CarbonIcons.favorite_filled
-                            : CarbonIcons.favorite,
-                        size: 20,
-                        color: AppColors.iconPrimary,
+              GestureDetector(
+                onTap: SnackbarService.emDesenvolvimento,
+                child: Row(
+                  children: [
+                    const Icon(
+                      CarbonIcons.share,
+                      size: 16,
+                      color: AppColors.brand60,
+                    ),
+                    const SizedBox(width: AppSpacing.s02),
+                    Text(
+                      'Compartilhar',
+                      style: Get.textTheme.labelLarge?.copyWith(
+                        color: AppColors.brand60,
                       ),
                     ),
-                  ),
-                  const SizedBox(width: AppSpacing.s04),
-                  GestureDetector(
-                    onTap: SnackbarService.emDesenvolvimento,
-                    child: Row(
-                      children: [
-                        const Icon(
-                          CarbonIcons.share,
-                          size: 16,
-                          color: AppColors.brand60,
-                        ),
-                        const SizedBox(width: AppSpacing.s02),
-                        Text(
-                          'Compartilhar',
-                          style: Get.textTheme.labelLarge?.copyWith(
-                            color: AppColors.brand60,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ],
           ),
@@ -272,15 +266,11 @@ class DetalhesmedicoView extends StatelessWidget {
           const SizedBox(height: AppSpacing.s05),
           Obx(() {
             if (!agendamentoController.presencial) return const SizedBox.shrink();
-            return DbluesMedicolocalcard(
-              agendamentoController: agendamentoController,
-              medicoController: medicoController,
-              perfil: perfil,
-            );
+            return const DbluesMedicolocalcard();
           }),
           ...perfil.horarios.map(
-              (grupo) => DbluesMedicogrupohorarios(
-                  agendamentoController: agendamentoController, grupo: grupo)),
+            (grupo) => DbluesMedicogrupohorarios(grupo: grupo),
+          ),
         ],
       ),
     );

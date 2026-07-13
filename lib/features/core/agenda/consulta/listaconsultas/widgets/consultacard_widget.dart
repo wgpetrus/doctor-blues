@@ -3,7 +3,10 @@ import 'package:get/get.dart';
 import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 
 import 'package:doctorblues/app_theme.dart';
+import 'package:doctorblues/core/widgets/avatars/dblues_avatar.dart';
 import 'package:doctorblues/core/widgets/buttons/dblues_button.dart';
+import 'package:doctorblues/core/widgets/cards/dblues_card.dart';
+import 'package:doctorblues/core/widgets/chips/dblues_chip.dart';
 import 'package:doctorblues/features/core/agenda/consulta/consulta_model.dart';
 import '../../../helpers/agenda_helper.dart';
 
@@ -28,11 +31,10 @@ class DbluesConsultacard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.layer01,
-        border: Border(bottom: BorderSide(color: AppColors.bg, width: 8)),
-      ),
+    return DbluesCard(
+      borda_inferior: true,
+      mostrar_borda: false,
+      padding: EdgeInsets.zero,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -44,7 +46,14 @@ class DbluesConsultacard extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _buildAvatar(),
+                  DbluesAvatar(
+                    nome: consulta.nome_medico,
+                    foto_url: consulta.foto,
+                    tamanho: DbluesAvatarSize.medio,
+                    formato: DbluesAvatarShape.arredondado,
+                    altura: 64,
+                    alinhamento_imagem: Alignment.topCenter,
+                  ),
                   const SizedBox(width: AppSpacing.s04),
                   Expanded(child: _buildMain()),
                 ],
@@ -109,39 +118,6 @@ class DbluesConsultacard extends StatelessWidget {
     );
   }
 
-  Widget _buildAvatar() {
-    final foto = consulta.foto;
-    return Container(
-      width: 56,
-      height: 64,
-      decoration: BoxDecoration(
-        color: AppColors.brand10,
-        borderRadius: AppRadius.sm,
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: foto != null && foto.isNotEmpty
-          ? Image.network(
-              foto,
-              fit: BoxFit.cover,
-              alignment: Alignment.topCenter,
-              errorBuilder: (_, __, ___) => _buildInitials(),
-            )
-          : _buildInitials(),
-    );
-  }
-
-  Widget _buildInitials() {
-    return Center(
-      child: Text(
-        AgendaHelper.iniciais(consulta.nome_medico),
-        style: Get.textTheme.titleMedium?.copyWith(
-          color: AppColors.brand70,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-    );
-  }
-
   Widget _buildMain() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -159,7 +135,14 @@ class DbluesConsultacard extends StatelessWidget {
               ),
             ),
             const SizedBox(width: AppSpacing.s03),
-            _buildStatusTag(),
+            DbluesChip(
+              rotulo: AgendaHelper.rotuloStatus(consulta.status),
+              estilo: switch (consulta.status) {
+                ConsultaStatus.aguardando => DbluesChipStyle.informacao,
+                ConsultaStatus.concluida => DbluesChipStyle.sucesso,
+                ConsultaStatus.cancelada => DbluesChipStyle.perigo,
+              },
+            ),
           ],
         ),
         const SizedBox(height: AppSpacing.s02),
@@ -177,7 +160,19 @@ class DbluesConsultacard extends StatelessWidget {
               ),
             ),
             const SizedBox(width: AppSpacing.s03),
-            _buildKindBadge(),
+            DbluesChip(
+              rotulo: '',
+              icone: consulta.tipo == ConsultaTipo.online
+                  ? CarbonIcons.video_chat
+                  : CarbonIcons.location,
+              estilo: consulta.tipo == ConsultaTipo.online
+                  ? DbluesChipStyle.informacao
+                  : DbluesChipStyle.presencial,
+              tamanho: DbluesChipSize.pequeno,
+              icone_tamanho: 14,
+              largura_fixa: 26,
+              altura_fixa: 22,
+            ),
           ],
         ),
         const SizedBox(height: AppSpacing.s04),
@@ -194,69 +189,16 @@ class DbluesConsultacard extends StatelessWidget {
               CarbonIcons.time,
               AgendaHelper.formatarHora(consulta.inicio),
             ),
-            if (showActions) _buildRelativeBadge(),
+            if (showActions)
+              DbluesChip(
+                rotulo: AgendaHelper.formatarRelativo(consulta.inicio),
+                estilo: DbluesChipStyle.informacao,
+                cor_texto: AppColors.brand70,
+                mostrar_borda: false,
+              ),
           ],
         ),
       ],
-    );
-  }
-
-  Widget _buildStatusTag() {
-    final (color, border, background) = switch (consulta.status) {
-      ConsultaStatus.aguardando => (
-          AppColors.brand60,
-          AppColors.brand40,
-          AppColors.brand10,
-        ),
-      ConsultaStatus.concluida => (
-          AppColors.success,
-          AppColors.successBorder,
-          AppColors.successBg,
-        ),
-      ConsultaStatus.cancelada => (
-          AppColors.danger,
-          AppColors.dangerBorderSoft,
-          AppColors.dangerBg,
-        ),
-    };
-
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.s03,
-        vertical: AppSpacing.s01,
-      ),
-      decoration: BoxDecoration(
-        color: background,
-        border: Border.all(color: border),
-      ),
-      child: Text(
-        AgendaHelper.rotuloStatus(consulta.status),
-        style: Get.textTheme.labelSmall?.copyWith(
-          color: color,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildKindBadge() {
-    final isOnline = consulta.tipo == ConsultaTipo.online;
-
-    return Container(
-      width: 26,
-      height: 22,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: isOnline ? AppColors.brand10 : AppColors.presencialBg,
-        border: Border.all(
-          color: isOnline ? AppColors.brand40 : AppColors.presencialBorder,
-        ),
-      ),
-      child: Icon(
-        isOnline ? CarbonIcons.video_chat : CarbonIcons.location,
-        size: 14,
-        color: isOnline ? AppColors.brand60 : AppColors.presencialIcon,
-      ),
     );
   }
 
@@ -274,23 +216,6 @@ class DbluesConsultacard extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-
-  Widget _buildRelativeBadge() {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.s03,
-        vertical: AppSpacing.s01,
-      ),
-      color: AppColors.brand10,
-      child: Text(
-        AgendaHelper.formatarRelativo(consulta.inicio),
-        style: Get.textTheme.labelSmall?.copyWith(
-          color: AppColors.brand70,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
     );
   }
 }

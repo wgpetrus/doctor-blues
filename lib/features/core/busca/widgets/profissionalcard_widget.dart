@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 import '../../../../app_theme.dart';
+import '../../../../core/widgets/avatars/dblues_avatar.dart';
 import '../../../../core/widgets/feedback/dblues_rating.dart';
 
 /// Card de profissional nos resultados da busca.
@@ -40,14 +41,11 @@ class DbluesProfissionalcard extends StatelessWidget {
         children: [
           Row(
             children: [
-              ClipRRect(
-                borderRadius: AppRadius.full,
-                child: Image.network(
-                  photo,
-                  width: AppSizes.avatarMd,
-                  height: AppSizes.avatarMd,
-                  fit: BoxFit.cover,
-                ),
+              DbluesAvatar(
+                nome: name,
+                foto_url: photo,
+                tamanho: DbluesAvatarSize.grande,
+                formato: DbluesAvatarShape.circular,
               ),
               const SizedBox(width: AppSpacing.s04),
               Expanded(

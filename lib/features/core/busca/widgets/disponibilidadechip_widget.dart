@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import '../../../../app_theme.dart';
+
+import 'package:doctorblues/core/widgets/chips/dblues_chip.dart';
 import '../helpers/busca_model.dart';
 
 /// Chip de disponibilidade (dia com horarios).
@@ -14,41 +14,17 @@ class DbluesDisponibilidadechip extends StatelessWidget {
   Widget build(BuildContext context) {
     final has_slots = day.total > 0;
 
-    return GestureDetector(
-      onTap: has_slots ? onTap : null,
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.s02,
-          vertical: AppSpacing.s03,
-        ),
-        decoration: BoxDecoration(
-          color: has_slots ? AppColors.brand60 : AppColors.layer02,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              day.label,
-              style: Get.textTheme.labelLarge?.copyWith(
-                color: has_slots
-                    ? AppColors.textOnColor
-                    : AppColors.textPlaceholder,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.s01),
-            Text(
-              has_slots
-                  ? '${day.total} horário${day.total > 1 ? 's' : ''}'
-                  : 'Sem horários',
-              style: Get.textTheme.labelSmall?.copyWith(
-                color: has_slots
-                    ? AppColors.textOnColor
-                    : AppColors.textPlaceholder,
-              ),
-            ),
-          ],
-        ),
-      ),
+    return DbluesChip(
+      rotulo: day.label,
+      subtitulo: has_slots
+          ? '${day.total} horário${day.total > 1 ? 's' : ''}'
+          : 'Sem horários',
+      estilo: has_slots
+          ? DbluesChipStyle.destaque
+          : DbluesChipStyle.desabilitado,
+      layout: DbluesChipLayout.coluna,
+      mostrar_borda: false,
+      on_tap: has_slots ? onTap : null,
     );
   }
 }

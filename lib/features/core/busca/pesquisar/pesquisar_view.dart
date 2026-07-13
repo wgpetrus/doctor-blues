@@ -7,7 +7,7 @@ import '../../../../core/widgets/inputs/dbluestextfield_widget.dart';
 import '../helpers/busca_model.dart';
 import '../widgets/opcaobusca_widget.dart';
 import '../widgets/rotulosessao_widget.dart';
-import '../widgets/topbar_widget.dart';
+import '../../../../core/widgets/navigation/dblues_appbar.dart';
 import 'pesquisar_controller.dart';
 
 /// Tela de busca de especialidades.
@@ -24,10 +24,11 @@ class PesquisarView extends StatelessWidget {
         bottom: false,
         child: Column(
           children: [
-            DbluesTopbar(
-              title: 'Buscar',
-              leftLabel: 'Cancelar',
-              onLeftTap: controller.cancelar,
+            DbluesAppBar.padrao(
+              titulo: 'Buscar',
+              rotulo_esquerda: 'Cancelar',
+              on_rotulo_tap: controller.cancelar,
+              mostrar_voltar: false,
             ),
             DbluesTextField.busca(
               controlador: controller.query_controller,
@@ -89,7 +90,7 @@ class PesquisarView extends StatelessWidget {
           .map(
             (item) => DbluesOpcaobusca(
               label: item.label,
-              icon: const Icon(CarbonIcons.search),
+              icon: CarbonIcons.search,
               onTap: () => controller.selecionarEspecialidade(item.label),
             ),
           )

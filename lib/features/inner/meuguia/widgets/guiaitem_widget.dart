@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 
 import '../../../../app_theme.dart';
+import '../../../../core/widgets/cards/dblues_card.dart';
 import '../meuguia_model.dart';
 
 /// Item individual exibido na lista do guia (medicamento, atividade, etc.).
@@ -22,12 +23,9 @@ class DbluesGuiaitem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Opacity(
       opacity: is_concluido ? 0.55 : 1,
-      child: Container(
+      child: DbluesCard(
+        borda_completa: true,
         padding: const EdgeInsets.all(AppSpacing.s04),
-        decoration: BoxDecoration(
-          color: AppColors.layer01,
-          border: Border.all(color: AppColors.borderSubtle),
-        ),
         child: Row(
           children: [
             _buildTime(),

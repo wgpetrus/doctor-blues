@@ -7,6 +7,7 @@ import '../helpers/busca_model.dart';
 import '../widgets/disponibilidadechip_widget.dart';
 import '../widgets/profissionalcard_widget.dart';
 import '../widgets/profissionalskeleton_widget.dart';
+import '../widgets/resultadosappbar_widget.dart';
 import 'resultados_controller.dart';
 
 /// Tela de resultados da busca de profissionais.
@@ -23,106 +24,25 @@ class ResultadosView extends StatelessWidget {
         bottom: false,
         child: Column(
           children: [
-            _buildHeader(controller),
+            Obx(
+              () => DbluesResultadosappbar(
+                especialidade: controller.especialidade.value.isEmpty
+                    ? 'Ortopedista'
+                    : controller.especialidade.value,
+                localizacao: controller.localizacao.value.isEmpty
+                    ? 'Aldeota, Fortaleza - CE'
+                    : controller.localizacao.value,
+                on_voltar: controller.voltar,
+                on_editar_busca: () {
+                  controller.editarBusca();
+                  SnackbarService.emDesenvolvimento();
+                },
+              ),
+            ),
             _buildToolbar(controller),
             Expanded(child: Obx(() => _buildList(controller))),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildHeader(ResultadosController controller) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.s04,
-        vertical: AppSpacing.s05,
-      ),
-      color: AppColors.heroBg,
-      child: Column(
-        children: [
-          Row(
-            children: [
-              GestureDetector(
-                onTap: controller.voltar,
-                child: const Icon(
-                  CarbonIcons.arrow_left,
-                  size: 20,
-                  color: AppColors.textOnColor,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.s04),
-          GestureDetector(
-            onTap: () {
-              controller.editarBusca();
-              SnackbarService.emDesenvolvimento();
-            },
-            child: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.s05,
-                vertical: AppSpacing.s04,
-              ),
-              decoration: BoxDecoration(
-                border: Border(
-                  top: BorderSide(
-                    color: AppColors.textSecondary,
-                    width: 2,
-                  ),
-                  left: BorderSide(
-                    color: AppColors.textSecondary,
-                    width: 2,
-                  ),
-                  right: BorderSide(
-                    color: AppColors.textPrimary,
-                    width: 2,
-                  ),
-                  bottom: BorderSide(
-                    color: AppColors.textPrimary,
-                    width: 2,
-                  ),
-                ),
-                color: AppColors.layer01,
-                boxShadow: AppShadows.dropdown,
-              ),
-              child: Row(
-                children: [
-                  const Icon(
-                    CarbonIcons.search,
-                    size: 20,
-                    color: AppColors.textSecondary,
-                  ),
-                  const SizedBox(width: AppSpacing.s03),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          controller.especialidade.value.isEmpty
-                              ? 'Ortopedista'
-                              : controller.especialidade.value,
-                          style: Get.textTheme.titleLarge?.copyWith(
-                            color: AppColors.textPrimary,
-                          ),
-                        ),
-                        Text(
-                          controller.localizacao.value.isEmpty
-                              ? 'Aldeota, Fortaleza - CE'
-                              : controller.localizacao.value,
-                          style: Get.textTheme.bodySmall?.copyWith(
-                            color: AppColors.textSecondary,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }

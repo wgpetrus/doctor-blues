@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 
 import '../../../app_theme.dart';
+import '../../../core/widgets/navigation/dblues_appbar.dart';
 import 'meuguia_controller.dart';
 import 'meuguia_helper.dart';
 import 'meuguia_model.dart';
@@ -22,70 +23,40 @@ class MeuguiaView extends StatelessWidget {
         bottom: false,
         child: Column(
           children: [
-            _buildHeader(controller),
-            _buildDaystrip(controller),
-            Expanded(child: _buildContent(controller)),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildHeader(MeuguiaController controller) {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.s05,
-        AppSpacing.s05,
-        AppSpacing.s05,
-        AppSpacing.s04,
-      ),
-      decoration: const BoxDecoration(
-        color: AppColors.layer01,
-        border: Border(bottom: BorderSide(color: AppColors.borderSubtle)),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Meu Guia',
-                  style: Get.textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: -0.2,
-                  ),
-                ),
-                Obx(
-                  () => Text(
+            Obx(() => DbluesAppBar.minimo(
+                  titulo: 'Meu Guia',
+                  estilo_titulo: DbluesAppBarTituloEstilo.secao,
+                  widget_subtitulo: Text(
                     controller.subtitulo_head,
                     style: Get.textTheme.bodySmall?.copyWith(
                       fontSize: 13,
                       color: AppColors.textSecondary,
                     ),
                   ),
-                ),
-              ],
-            ),
-          ),
-          GestureDetector(
-            onTap: controller.abrirSheet,
-            behavior: HitTestBehavior.opaque,
-            child: Container(
-              width: 40,
-              height: 40,
-              decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                color: AppColors.brand60,
-              ),
-              child: const Icon(
-                CarbonIcons.add,
-                size: 20,
-                color: AppColors.textOnColor,
-              ),
-            ),
-          ),
-        ],
+                  acoes_direita: [
+                    GestureDetector(
+                      onTap: controller.abrirSheet,
+                      behavior: HitTestBehavior.opaque,
+                      child: Container(
+                        width: 40,
+                        height: 40,
+                        decoration: const BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: AppColors.brand60,
+                        ),
+                        child: const Icon(
+                          CarbonIcons.add,
+                          size: 20,
+                          color: AppColors.textOnColor,
+                        ),
+                      ),
+                    ),
+                  ],
+                )),
+            _buildDaystrip(controller),
+            Expanded(child: _buildContent(controller)),
+          ],
+        ),
       ),
     );
   }

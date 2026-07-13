@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 
 import '../../../../../app_theme.dart';
 import '../../../../../core/widgets/buttons/dblues_button.dart';
+import '../../../../../core/widgets/navigation/dblues_appbar.dart';
 import 'editarconta_controller.dart';
 import 'widgets/editarcontaform_widget.dart';
 
@@ -20,7 +20,10 @@ class EditarcontaView extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            _buildHeader(controller),
+            DbluesAppBar.padrao(
+              titulo: 'Conta',
+              on_voltar: controller.voltar,
+            ),
             const Expanded(
               child: SingleChildScrollView(
                 child: DbluesEditarcontaForm(),
@@ -29,37 +32,6 @@ class EditarcontaView extends StatelessWidget {
             _buildSaveBar(controller),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildHeader(EditarcontaController controller) {
-    return Container(
-      height: AppSizes.headerHeight,
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s04),
-      decoration: const BoxDecoration(
-        color: AppColors.layer01,
-        border: Border(bottom: BorderSide(color: AppColors.borderSubtle)),
-      ),
-      child: Row(
-        children: [
-          GestureDetector(
-            onTap: controller.voltar,
-            child: const Icon(
-              CarbonIcons.arrow_left,
-              size: 20,
-              color: AppColors.iconPrimary,
-            ),
-          ),
-          Expanded(
-            child: Text(
-              'Conta',
-              textAlign: TextAlign.center,
-              style: Get.textTheme.titleLarge,
-            ),
-          ),
-          const SizedBox(width: AppSizes.appBarSpacing),
-        ],
       ),
     );
   }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 
@@ -72,9 +73,15 @@ class _DbluesBottomNavViewState extends State<DbluesBottomNav> {
     return Obx(() {
       final config_sheet = Get.find<ConfigController>().modal_aberto.value == ConfigModal.excluirConta;
       final consultas_sheet = Get.find<ListaconsultasController>().avaliacao_aberta.value;
-      final esconder_nav = config_sheet || consultas_sheet;
+      final guia_sheet = Get.find<MeuguiaController>().sheet_aberto.value;
+      final esconder_nav = config_sheet || consultas_sheet || guia_sheet;
+      final status_bar = _current_index == BottomNavTab.explorar
+          ? AppTheme.statusBarHero
+          : AppTheme.statusBarClaro;
 
-      return Scaffold(
+      return AnnotatedRegion<SystemUiOverlayStyle>(
+        value: status_bar,
+        child: Scaffold(
         body: Stack(
           fit: StackFit.expand,
           children: [
@@ -116,6 +123,7 @@ class _DbluesBottomNavViewState extends State<DbluesBottomNav> {
                   ),
                 ),
               ),
+        ),
       );
     });
   }

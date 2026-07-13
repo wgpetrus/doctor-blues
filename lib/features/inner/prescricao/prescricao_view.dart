@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../app_theme.dart';
+import '../../../core/widgets/navigation/dblues_appbar.dart';
 import 'prescricao_controller.dart';
 import 'widgets/prescricaocard_widget.dart';
 
@@ -18,7 +19,10 @@ class PrescricaoView extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            _buildHeader(),
+            DbluesAppBar.minimo(
+              titulo: 'Prescrições',
+              subtitulo: 'Medicamentos prescritos pelos seus médicos',
+            ),
             Expanded(
               child: Obx(() {
                 if (controller.is_loading.value) {
@@ -43,41 +47,6 @@ class PrescricaoView extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildHeader() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.only(
-        top: AppSpacing.s05,
-        left: AppSpacing.s05,
-        right: AppSpacing.s05,
-        bottom: AppSpacing.s04,
-      ),
-      decoration: const BoxDecoration(
-        color: AppColors.layer01,
-        border: Border(bottom: BorderSide(color: AppColors.borderSubtle)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Prescrições',
-            style: Get.textTheme.displaySmall?.copyWith(
-              fontSize: 22,
-              letterSpacing: -0.1,
-            ),
-          ),
-          const SizedBox(height: AppSpacing.s01),
-          Text(
-            'Medicamentos prescritos pelos seus médicos',
-            style: Get.textTheme.bodyMedium?.copyWith(
-              color: AppColors.textSecondary,
-            ),
-          ),
-        ],
       ),
     );
   }

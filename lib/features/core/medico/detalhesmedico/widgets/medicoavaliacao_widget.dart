@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 import '../../../../../app_theme.dart';
+import '../../../../../core/widgets/avatars/dblues_avatar.dart';
 import '../../../../../core/widgets/feedback/dblues_rating.dart';
 
 /// Card de avaliação de paciente.
@@ -21,14 +22,6 @@ class DbluesMedicoavaliacao extends StatelessWidget {
   final String comment;
   final bool verified;
 
-  String _getInitials(String name) {
-    final parts = name.split(' ');
-    if (parts.length >= 2) {
-      return '${parts[0][0]}${parts[parts.length - 1][0]}';
-    }
-    return parts[0][0].toUpperCase();
-  }
-
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -45,21 +38,10 @@ class DbluesMedicoavaliacao extends StatelessWidget {
         children: [
           Row(
             children: [
-              Container(
-                width: 36,
-                height: 36,
-                decoration: const BoxDecoration(
-                  color: AppColors.brand10,
-                  shape: BoxShape.circle,
-                ),
-                child: Center(
-                  child: Text(
-                    _getInitials(author),
-                    style: Get.textTheme.labelMedium?.copyWith(
-                      color: AppColors.brand70,
-                    ),
-                  ),
-                ),
+              DbluesAvatar(
+                nome: author,
+                tamanho: DbluesAvatarSize.pequeno,
+                formato: DbluesAvatarShape.circular,
               ),
               const SizedBox(width: AppSpacing.s03),
               Expanded(
