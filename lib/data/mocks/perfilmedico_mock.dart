@@ -75,14 +75,16 @@ const Map<String, MedicoModel> medicoMock = {
         autor: 'Camila S.',
         data: '20/11/2025',
         nota: 4,
-        comentario: 'Bom atendimento, só achei o consultório um pouco apertado.',
+        comentario:
+            'Bom atendimento, só achei o consultório um pouco apertado.',
         verificada: false,
       ),
       ReviewMedicoModel(
         autor: 'Pedro L.',
         data: '05/11/2025',
         nota: 5,
-        comentario: 'Já é a terceira vez que consulto e sempre saio satisfeito.',
+        comentario:
+            'Já é a terceira vez que consulto e sempre saio satisfeito.',
         verificada: true,
       ),
     ],
@@ -141,7 +143,8 @@ const Map<String, MedicoModel> medicoMock = {
         autor: 'Igor T.',
         data: '01/12/2025',
         nota: 5,
-        comentario: 'Excelente profissional, resolveu meu problema rapidamente.',
+        comentario:
+            'Excelente profissional, resolveu meu problema rapidamente.',
         verificada: true,
       ),
     ],
@@ -176,7 +179,10 @@ const Map<String, MedicoModel> medicoMock = {
     idiomas: ['Português'],
     total_fotos: 3,
     horarios: [
-      GrupoHorarioModel(data: 'Qui, 8 fev', horarios: ['09:00', '10:00', '13:30']),
+      GrupoHorarioModel(
+        data: 'Qui, 8 fev',
+        horarios: ['09:00', '10:00', '13:30'],
+      ),
       GrupoHorarioModel(data: 'Sex, 9 fev', horarios: ['09:00', '11:00']),
       GrupoHorarioModel(
         data: 'Seg, 12 fev',
@@ -225,9 +231,7 @@ const Map<String, MedicoModel> medicoMock = {
     ],
     nomes_clinica: ['Studio de Reabilitação Monsenhor Bruno'],
     afiliacoes: [],
-    certificacoes: [
-      'Conselho Regional de Fisioterapia e Terapia Ocupacional',
-    ],
+    certificacoes: ['Conselho Regional de Fisioterapia e Terapia Ocupacional'],
     idiomas: ['Português', 'Inglês'],
     total_fotos: 5,
     horarios: [
@@ -336,8 +340,14 @@ const Map<String, MedicoModel> medicoMock = {
     idiomas: ['Português', 'Inglês'],
     total_fotos: 4,
     horarios: [
-      GrupoHorarioModel(data: 'Qui, 8 fev', horarios: ['09:00', '10:00', '14:00']),
-      GrupoHorarioModel(data: 'Sex, 9 fev', horarios: ['09:00', '11:00', '15:00']),
+      GrupoHorarioModel(
+        data: 'Qui, 8 fev',
+        horarios: ['09:00', '10:00', '14:00'],
+      ),
+      GrupoHorarioModel(
+        data: 'Sex, 9 fev',
+        horarios: ['09:00', '11:00', '15:00'],
+      ),
     ],
     avaliacoes: [
       ReviewMedicoModel(
@@ -385,7 +395,10 @@ const Map<String, MedicoModel> medicoMock = {
     idiomas: ['Português'],
     total_fotos: 3,
     horarios: [
-      GrupoHorarioModel(data: 'Qui, 8 fev', horarios: ['08:30', '09:30', '13:00']),
+      GrupoHorarioModel(
+        data: 'Qui, 8 fev',
+        horarios: ['08:30', '09:30', '13:00'],
+      ),
       GrupoHorarioModel(
         data: 'Seg, 12 fev',
         horarios: ['08:30', '09:30', '10:30'],

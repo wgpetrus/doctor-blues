@@ -19,7 +19,9 @@ class MeuguiaController extends GetxController {
     semana.assignAll(_montarSemana());
     indice_hoje = _indiceHoje();
     indice_selecionado.value = indice_hoje;
-    conclusoes.addAll(guiaCompletionsIniciais(MeuguiaHelper.chaveData(DateTime.now())));
+    conclusoes.addAll(
+      guiaCompletionsIniciais(MeuguiaHelper.chaveData(DateTime.now())),
+    );
     itens_rotina.assignAll(guiaRotinaMock);
   }
 
@@ -28,10 +30,10 @@ class MeuguiaController extends GetxController {
   int get js_day => dia_selecionado.weekday % 7;
 
   String get subtitulo_head => MeuguiaHelper.formatarSubtitulo(
-        dia_selecionado,
-        js_day,
-        indice_selecionado.value == indice_hoje,
-      );
+    dia_selecionado,
+    js_day,
+    indice_selecionado.value == indice_hoje,
+  );
 
   List<MeuguiaItemModel> get meds_do_dia => _filtrarPorDia(guiaMedsMock);
 

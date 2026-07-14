@@ -48,15 +48,9 @@ class DbluesMedicoratingsummary extends StatelessWidget {
           Expanded(
             child: Column(
               children: [
-                _buildBreakdownRow(
-                  'Tempo de espera',
-                  perfil.nota_espera,
-                ),
+                _buildBreakdownRow('Tempo de espera', perfil.nota_espera),
                 const SizedBox(height: AppSpacing.s04),
-                _buildBreakdownRow(
-                  'Atendimento',
-                  perfil.nota_atendimento,
-                ),
+                _buildBreakdownRow('Atendimento', perfil.nota_atendimento),
               ],
             ),
           ),
@@ -69,15 +63,10 @@ class DbluesMedicoratingsummary extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Flexible(
-          child: Text(label, style: Get.textTheme.bodySmall),
-        ),
+        Flexible(child: Text(label, style: Get.textTheme.bodySmall)),
         Row(
           children: [
-            Text(
-              value.toStringAsFixed(1),
-              style: Get.textTheme.labelMedium,
-            ),
+            Text(value.toStringAsFixed(1), style: Get.textTheme.labelMedium),
             const SizedBox(width: AppSpacing.s02),
             DbluesRating(value: value),
           ],

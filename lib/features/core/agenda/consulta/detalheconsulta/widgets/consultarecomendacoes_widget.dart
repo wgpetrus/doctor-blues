@@ -25,11 +25,7 @@ class DbluesConsultarecomendacoes extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(
-                CarbonIcons.idea,
-                size: 20,
-                color: AppColors.brand60,
-              ),
+              const Icon(CarbonIcons.idea, size: 20, color: AppColors.brand60),
               const SizedBox(width: AppSpacing.s03),
               Text(
                 'Orientações para pacientes',

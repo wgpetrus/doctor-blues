@@ -26,9 +26,7 @@ class PrescricaoView extends StatelessWidget {
             Expanded(
               child: Obx(() {
                 if (controller.is_loading.value) {
-                  return const Center(
-                    child: CircularProgressIndicator(),
-                  );
+                  return const Center(child: CircularProgressIndicator());
                 }
 
                 final lista = controller.lista;
@@ -54,9 +52,7 @@ class PrescricaoView extends StatelessWidget {
   Widget _buildEmpty() {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.s05,
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s05),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [

@@ -84,10 +84,10 @@ class _DbluesAdicionarguiaState extends State<DbluesAdicionarguia> {
       subtitulo: descricao.isNotEmpty
           ? descricao
           : (_tipo == MeuguiaTipo.atividade
-              ? 'Atividade física'
-              : _tipo == MeuguiaTipo.medida
-                  ? 'Medição'
-                  : 'Hábito diário'),
+                ? 'Atividade física'
+                : _tipo == MeuguiaTipo.medida
+                ? 'Medição'
+                : 'Hábito diário'),
       kind: tipo_to_kind[_tipo]!,
       dias: List<int>.from(_dias),
       origem: 'user',
@@ -234,8 +234,7 @@ class _DbluesAdicionarguiaState extends State<DbluesAdicionarguia> {
             Icon(
               icon,
               size: 18,
-              color:
-                  is_ativo ? AppColors.textOnColor : AppColors.textSecondary,
+              color: is_ativo ? AppColors.textOnColor : AppColors.textSecondary,
             ),
             const SizedBox(height: AppSpacing.s02),
             Text(
@@ -243,8 +242,9 @@ class _DbluesAdicionarguiaState extends State<DbluesAdicionarguia> {
               style: Get.textTheme.labelMedium?.copyWith(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
-                color:
-                    is_ativo ? AppColors.textOnColor : AppColors.textSecondary,
+                color: is_ativo
+                    ? AppColors.textOnColor
+                    : AppColors.textSecondary,
               ),
             ),
           ],
@@ -341,8 +341,9 @@ class _DbluesAdicionarguiaState extends State<DbluesAdicionarguia> {
               final ativo = _dias.contains(index);
               return Expanded(
                 child: Padding(
-                  padding:
-                      EdgeInsets.only(right: index < 6 ? AppSpacing.s02 : 0),
+                  padding: EdgeInsets.only(
+                    right: index < 6 ? AppSpacing.s02 : 0,
+                  ),
                   child: GestureDetector(
                     onTap: () => _alternarDia(index),
                     behavior: HitTestBehavior.opaque,

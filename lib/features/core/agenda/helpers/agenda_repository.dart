@@ -43,9 +43,7 @@ class AgendaRepository {
   }
 
   /// Agenda uma nova consulta.
-  Future<ConsultaModel?> agendarConsulta(
-    AgendamentoModel solicitacao,
-  ) async {
+  Future<ConsultaModel?> agendarConsulta(AgendamentoModel solicitacao) async {
     // TODO: integrar com endpoint POST /consultas
     // TODO: mapear resposta para ConsultaModel
     throw UnimplementedError();

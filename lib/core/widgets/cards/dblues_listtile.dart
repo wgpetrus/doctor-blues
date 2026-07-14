@@ -41,11 +41,7 @@ class DbluesListTile extends StatelessWidget {
     );
 
     if (!icone_destaque || icone_mudo) {
-      return SizedBox(
-        width: 32,
-        height: 32,
-        child: Center(child: icon_widget),
-      );
+      return SizedBox(width: 32, height: 32, child: Center(child: icon_widget));
     }
 
     return Container(

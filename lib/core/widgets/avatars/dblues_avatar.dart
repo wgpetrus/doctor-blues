@@ -5,25 +5,13 @@ import '../../../app_theme.dart';
 import '../../helpers/iniciais_helper.dart';
 
 /// Tamanhos predefinidos do [DbluesAvatar].
-enum DbluesAvatarSize {
-  pequeno,
-  medio,
-  grande,
-  extra_grande,
-}
+enum DbluesAvatarSize { pequeno, medio, grande, extra_grande }
 
 /// Formato do [DbluesAvatar].
-enum DbluesAvatarShape {
-  circular,
-  arredondado,
-}
+enum DbluesAvatarShape { circular, arredondado }
 
 /// Intensidade da sombra do [DbluesAvatar].
-enum DbluesAvatarSombra {
-  nenhuma,
-  suave,
-  destaque,
-}
+enum DbluesAvatarSombra { nenhuma, suave, destaque }
 
 /// Avatar com foto de rede ou fallback para iniciais do nome.
 class DbluesAvatar extends StatelessWidget {
@@ -57,11 +45,11 @@ class DbluesAvatar extends StatelessWidget {
   final TextStyle? estilo_iniciais;
 
   double get _largura => switch (tamanho) {
-        DbluesAvatarSize.pequeno => 36,
-        DbluesAvatarSize.medio => 56,
-        DbluesAvatarSize.grande => AppSizes.avatarMd,
-        DbluesAvatarSize.extra_grande => 96,
-      };
+    DbluesAvatarSize.pequeno => 36,
+    DbluesAvatarSize.medio => 56,
+    DbluesAvatarSize.grande => AppSizes.avatarMd,
+    DbluesAvatarSize.extra_grande => 96,
+  };
 
   double get _altura => altura ?? _largura;
 
@@ -73,22 +61,22 @@ class DbluesAvatar extends StatelessWidget {
       };
 
   List<BoxShadow>? get _sombra => switch (estilo_sombra) {
-        DbluesAvatarSombra.nenhuma => null,
-        DbluesAvatarSombra.suave => [
-            BoxShadow(
-              color: AppColors.shadowLight,
-              blurRadius: 3,
-              offset: const Offset(0, 1),
-            ),
-          ],
-        DbluesAvatarSombra.destaque => [
-            BoxShadow(
-              color: AppColors.textPrimary.withValues(alpha: 0.12),
-              blurRadius: 14,
-              offset: const Offset(0, 4),
-            ),
-          ],
-      };
+    DbluesAvatarSombra.nenhuma => null,
+    DbluesAvatarSombra.suave => [
+      BoxShadow(
+        color: AppColors.shadowLight,
+        blurRadius: 3,
+        offset: const Offset(0, 1),
+      ),
+    ],
+    DbluesAvatarSombra.destaque => [
+      BoxShadow(
+        color: AppColors.textPrimary.withValues(alpha: 0.12),
+        blurRadius: 14,
+        offset: const Offset(0, 4),
+      ),
+    ],
+  };
 
   Color get _cor_fundo => cor_fundo ?? AppColors.brand10;
 
@@ -97,22 +85,22 @@ class DbluesAvatar extends StatelessWidget {
   bool get _tem_foto => foto_url != null && foto_url!.isNotEmpty;
 
   TextStyle? get _estilo_iniciais => switch (tamanho) {
-        DbluesAvatarSize.pequeno => Get.textTheme.labelMedium?.copyWith(
-            color: _cor_texto,
-          ),
-        DbluesAvatarSize.medio => Get.textTheme.titleMedium?.copyWith(
-            color: _cor_texto,
-            fontWeight: FontWeight.w700,
-          ),
-        DbluesAvatarSize.grande => Get.textTheme.titleMedium?.copyWith(
-            color: _cor_texto,
-            fontWeight: FontWeight.w700,
-          ),
-        DbluesAvatarSize.extra_grande => Get.textTheme.titleLarge?.copyWith(
-            color: _cor_texto,
-            fontSize: 28,
-          ),
-      };
+    DbluesAvatarSize.pequeno => Get.textTheme.labelMedium?.copyWith(
+      color: _cor_texto,
+    ),
+    DbluesAvatarSize.medio => Get.textTheme.titleMedium?.copyWith(
+      color: _cor_texto,
+      fontWeight: FontWeight.w700,
+    ),
+    DbluesAvatarSize.grande => Get.textTheme.titleMedium?.copyWith(
+      color: _cor_texto,
+      fontWeight: FontWeight.w700,
+    ),
+    DbluesAvatarSize.extra_grande => Get.textTheme.titleLarge?.copyWith(
+      color: _cor_texto,
+      fontSize: 28,
+    ),
+  };
 
   @override
   Widget build(BuildContext context) {

@@ -13,8 +13,7 @@ class DbluesAvaliacaosheet extends StatefulWidget {
   const DbluesAvaliacaosheet({super.key});
 
   @override
-  State<DbluesAvaliacaosheet> createState() =>
-      _DbluesConsultavaluationState();
+  State<DbluesAvaliacaosheet> createState() => _DbluesConsultavaluationState();
 }
 
 class _DbluesConsultavaluationState extends State<DbluesAvaliacaosheet> {
@@ -171,9 +170,7 @@ class _DbluesConsultavaluationState extends State<DbluesAvaliacaosheet> {
       variant: DbluesButtonVariant.primario,
       is_disabled: !habilitado,
       on_pressed: habilitado
-          ? () => controller.enviarAvaliacao(
-                comentario_controller.text.trim(),
-              )
+          ? () => controller.enviarAvaliacao(comentario_controller.text.trim())
           : null,
     );
   }

@@ -34,10 +34,7 @@ class ConsultorioModel {
   final String label;
   final String endereco;
 
-  const ConsultorioModel({
-    required this.label,
-    required this.endereco,
-  });
+  const ConsultorioModel({required this.label, required this.endereco});
 
   factory ConsultorioModel.fromMap(Map<String, dynamic> map) {
     // TODO: implementar desserialização do backend
@@ -55,10 +52,7 @@ class ConvenioModel {
   final String id;
   final String nome;
 
-  const ConvenioModel({
-    required this.id,
-    required this.nome,
-  });
+  const ConvenioModel({required this.id, required this.nome});
 
   factory ConvenioModel.fromMap(Map<String, dynamic> map) {
     // TODO: implementar desserialização do backend
@@ -76,10 +70,7 @@ class GrupoHorarioModel {
   final String data;
   final List<String> horarios;
 
-  const GrupoHorarioModel({
-    required this.data,
-    required this.horarios,
-  });
+  const GrupoHorarioModel({required this.data, required this.horarios});
 
   factory GrupoHorarioModel.fromMap(Map<String, dynamic> map) {
     // TODO: implementar desserialização do backend

@@ -1,17 +1,8 @@
 /// Natureza do item do guia (usada para o ícone).
-enum MeuguiaKind {
-  med,
-  activity,
-  measure,
-  habito,
-}
+enum MeuguiaKind { med, activity, measure, habito }
 
 /// Tipo escolhido pelo usuário ao adicionar um item ao guia.
-enum MeuguiaTipo {
-  atividade,
-  medida,
-  habito,
-}
+enum MeuguiaTipo { atividade, medida, habito }
 
 /// Item da rotina/medicação exibido em "Meu Guia".
 class MeuguiaItemModel {

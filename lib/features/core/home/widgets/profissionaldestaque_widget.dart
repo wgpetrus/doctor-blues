@@ -45,7 +45,8 @@ class DbluesProfissionaldestaque extends StatelessWidget {
         padding: const EdgeInsets.all(AppSpacing.s04),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min, // O card agora calcula sua altura com base no conteúdo real
+          mainAxisSize: MainAxisSize
+              .min, // O card agora calcula sua altura com base no conteúdo real
           children: [
             AspectRatio(
               aspectRatio: 1,

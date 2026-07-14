@@ -13,10 +13,7 @@ class DbluesMedicophoto extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           color: AppColors.layer02,
-          border: Border.all(
-            color: AppColors.borderSubtle,
-            width: 1,
-          ),
+          border: Border.all(color: AppColors.borderSubtle, width: 1),
         ),
         child: const Center(
           child: Icon(

@@ -5,11 +5,7 @@ import '../../../../../app_theme.dart';
 
 /// Secao de configuracoes com titulo e card de itens.
 class DbluesSecaoperfil extends StatelessWidget {
-  const DbluesSecaoperfil({
-    super.key,
-    this.title,
-    required this.children,
-  });
+  const DbluesSecaoperfil({super.key, this.title, required this.children});
 
   final String? title;
   final List<Widget> children;

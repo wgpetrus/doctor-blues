@@ -39,7 +39,7 @@ class HomeBinding extends Bindings {
   @override
   void dependencies() {
     Get.lazyPut(() => HomeController());
-    Get.lazyPut(() => InicioController());
+    Get.lazyPut(() => StartController());
   }
 }
 
@@ -115,12 +115,12 @@ Instanciação
 Correto:
 
 Widget build(BuildContext context) {
-  final controller = Get.put(MeuController());
+  final controller = Get.put(MyController());
 }
 
 Evitar:
 
-final controller = Get.put(MeuController());
+final controller = Get.put(MyController());
 
 fora do build().
 

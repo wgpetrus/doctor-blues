@@ -1,9 +1,5 @@
 /// Situação de uma prescrição.
-enum PrescricaoStatus {
-  ativa,
-  expirada,
-  suspensa,
-}
+enum PrescricaoStatus { ativa, expirada, suspensa }
 
 /// Prescrição de medicamento exibida na aba Prescrições.
 class PrescricaoModel {

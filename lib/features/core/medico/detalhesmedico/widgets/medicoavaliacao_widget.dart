@@ -28,10 +28,7 @@ class DbluesMedicoavaliacao extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.s05),
       decoration: BoxDecoration(
         color: AppColors.layer01,
-        border: Border.all(
-          color: AppColors.borderSubtle,
-          width: 1,
-        ),
+        border: Border.all(color: AppColors.borderSubtle, width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

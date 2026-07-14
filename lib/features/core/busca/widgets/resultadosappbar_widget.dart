@@ -52,22 +52,10 @@ class DbluesResultadosappbar extends StatelessWidget {
               ),
               decoration: BoxDecoration(
                 border: Border(
-                  top: BorderSide(
-                    color: AppColors.textSecondary,
-                    width: 2,
-                  ),
-                  left: BorderSide(
-                    color: AppColors.textSecondary,
-                    width: 2,
-                  ),
-                  right: BorderSide(
-                    color: AppColors.textPrimary,
-                    width: 2,
-                  ),
-                  bottom: BorderSide(
-                    color: AppColors.textPrimary,
-                    width: 2,
-                  ),
+                  top: BorderSide(color: AppColors.textSecondary, width: 2),
+                  left: BorderSide(color: AppColors.textSecondary, width: 2),
+                  right: BorderSide(color: AppColors.textPrimary, width: 2),
+                  bottom: BorderSide(color: AppColors.textPrimary, width: 2),
                 ),
                 color: AppColors.layer01,
                 boxShadow: AppShadows.dropdown,

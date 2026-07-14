@@ -71,7 +71,9 @@ class DbluesOpcaoperfil extends StatelessWidget {
                     label,
                     style: Get.textTheme.bodyMedium?.copyWith(
                       fontWeight: FontWeight.w600,
-                      color: isDanger ? AppColors.danger : AppColors.textPrimary,
+                      color: isDanger
+                          ? AppColors.danger
+                          : AppColors.textPrimary,
                     ),
                   ),
                   if (sub != null) ...[

@@ -30,10 +30,7 @@ class TextoLegalModel {
   final String titulo;
   final String corpo;
 
-  const TextoLegalModel({
-    required this.titulo,
-    required this.corpo,
-  });
+  const TextoLegalModel({required this.titulo, required this.corpo});
 
   factory TextoLegalModel.fromMap(Map<String, dynamic> map) {
     // TODO: implementar desserialização do backend

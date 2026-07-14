@@ -29,10 +29,7 @@ class DbluesMedicoinfoitem extends StatelessWidget {
       decoration: showTopBorder
           ? const BoxDecoration(
               border: Border(
-                top: BorderSide(
-                  color: AppColors.borderSubtle,
-                  width: 1,
-                ),
+                top: BorderSide(color: AppColors.borderSubtle, width: 1),
               ),
             )
           : null,
@@ -45,11 +42,7 @@ class DbluesMedicoinfoitem extends StatelessWidget {
               color: AppColors.brand10,
               shape: BoxShape.circle,
             ),
-            child: Icon(
-              icon,
-              size: 18,
-              color: AppColors.brand60,
-            ),
+            child: Icon(icon, size: 18, color: AppColors.brand60),
           ),
           const SizedBox(width: AppSpacing.s04),
           Expanded(

@@ -56,20 +56,20 @@ Proibido:
 
 Níveis
 
-erro
+error
 
 Fluxo não consegue continuar normalmente.
 
-logger.erro(
-  '[PerfilRepository] falha ao salvar perfil — ${e.toString()}',
+logger.error(
+  '[ProfileRepository] falha ao salvar perfil — ${e.toString()}',
 );
 
-aviso
+warning
 
 Fluxo continua utilizando fallback.
 
-logger.aviso(
-  '[PerfilRepository] campo ausente, utilizando valor padrão',
+logger.warning(
+  '[ProfileRepository] campo ausente, utilizando valor padrão',
 );
 
 info
@@ -92,7 +92,7 @@ Padrão:
 
 Exemplos:
 
-logger.erro(
+logger.error(
   '[ItemRepository] falha ao remover item — id: $id',
 );
 logger.info(
@@ -139,7 +139,7 @@ Checklist
 
 * Logger padrão utilizado
 * Local correto para o log
-* Nível correto (erro, aviso, info)
+* Nível correto (error, warning, info)
 * Formato [Classe] ação — contexto
 * Nenhum dado sensível exposto
 * Nenhum log temporário mantido

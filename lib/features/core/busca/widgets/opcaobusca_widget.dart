@@ -18,10 +18,6 @@ class DbluesOpcaobusca extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DbluesListTile(
-      titulo: label,
-      icone: icon,
-      on_tap: onTap,
-    );
+    return DbluesListTile(titulo: label, icone: icon, on_tap: onTap);
   }
 }

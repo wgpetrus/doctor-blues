@@ -65,11 +65,7 @@ class DbluesGuiaitem extends StatelessWidget {
         color: AppColors.brand10,
         borderRadius: AppRadius.sm,
       ),
-      child: Icon(
-        _iconForKind(item.kind),
-        size: 18,
-        color: AppColors.brand60,
-      ),
+      child: Icon(_iconForKind(item.kind), size: 18, color: AppColors.brand60),
     );
   }
 

@@ -20,14 +20,9 @@ class EditarcontaView extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            DbluesAppBar.padrao(
-              titulo: 'Conta',
-              on_voltar: controller.voltar,
-            ),
+            DbluesAppBar.padrao(titulo: 'Conta', on_voltar: controller.voltar),
             const Expanded(
-              child: SingleChildScrollView(
-                child: DbluesEditarcontaForm(),
-              ),
+              child: SingleChildScrollView(child: DbluesEditarcontaForm()),
             ),
             _buildSaveBar(controller),
           ],

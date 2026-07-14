@@ -12,13 +12,13 @@ Regra obrigatória:
 - O setup/onboarding de uma feature deve ficar DENTRO da própria feature
 - Estrutura: `lib/features/<camada>/<feature>/setup/`
 
-Exemplo para perfil:
+Exemplo para profile:
 ```
-lib/features/inner_features/perfil/
-├── perfil_view.dart
-├── perfil_controller.dart
-├── perfil_repository.dart
-├── perfil_model.dart
+lib/features/inner_features/profile/
+├── profile_view.dart
+├── profile_controller.dart
+├── profile_repository.dart
+├── profile_model.dart
 ├── setup/
 │   ├── setup_view.dart
 │   ├── setup_controller.dart
@@ -44,8 +44,8 @@ Exemplo incorreto (hardcoded):
 ```dart
 // ERRADO - controller do setup salvando direto no Backend
 class SetupController {
-  Future<void> salvarPerfil() async {
-    await BackendService.instance.collection('perfis').doc(uid).set({...});
+  Future<void> saveProfile() async {
+    await BackendService.instance.collection('profiles').doc(uid).set({...});
   }
 }
 ```
@@ -54,10 +54,10 @@ Exemplo correto (via repository):
 ```dart
 // CORRETO - controller do setup usando o repository da feature
 class SetupController {
-  final PerfilRepository _perfilRepository;
+  final ProfileRepository _profileRepository;
 
-  Future<void> salvarPerfil() async {
-    await _perfilRepository.salvarPerfilInicial(dados);
+  Future<void> saveProfile() async {
+    await _profileRepository.saveInitialProfile(data);
   }
 }
 ```
@@ -128,19 +128,19 @@ Antes de considerar o setup pronto:
 
 ---
 
-7) Exemplo prático: Setup de Perfil
+7) Exemplo prático: Setup de Profile
 
-Feature: `lib/features/inner_features/perfil/`
-Setup: `lib/features/inner_features/perfil/setup/`
+Feature: `lib/features/inner_features/profile/`
+Setup: `lib/features/inner_features/profile/setup/`
 
-Informações típicas salvas no setup de perfil:
+Informações típicas salvas no setup de profile:
 - Dados pessoais (nome, data nascimento, gênero)
 - Contato (telefone, email)
 - Endereço
 - Avatar selecionado
 
-Repository utilizado: `PerfilRepository`
-Métodos chamados: `salvarPerfilInicial()`, `atualizarAvatar()`
+Repository utilizado: `ProfileRepository`
+Métodos chamados: `saveInitialProfile()`, `updateAvatar()`
 
-O `PerfilRepository` centraliza TODA a persistência de dados do perfil,
+O `ProfileRepository` centraliza TODA a persistência de dados do profile,
 tanto para o setup inicial quanto para edições posteriores.

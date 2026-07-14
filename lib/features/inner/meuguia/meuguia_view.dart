@@ -13,7 +13,7 @@ import 'widgets/guiaitem_widget.dart';
 class MeuguiaView extends StatelessWidget {
   const MeuguiaView({super.key});
 
-  @override 
+  @override
   Widget build(BuildContext context) {
     final controller = Get.find<MeuguiaController>();
 
@@ -23,36 +23,38 @@ class MeuguiaView extends StatelessWidget {
         bottom: false,
         child: Column(
           children: [
-            Obx(() => DbluesAppBar.minimo(
-                  titulo: 'Meu Guia',
-                  estilo_titulo: DbluesAppBarTituloEstilo.secao,
-                  widget_subtitulo: Text(
-                    controller.subtitulo_head,
-                    style: Get.textTheme.bodySmall?.copyWith(
-                      fontSize: 13,
-                      color: AppColors.textSecondary,
-                    ),
+            Obx(
+              () => DbluesAppBar.minimo(
+                titulo: 'Meu Guia',
+                estilo_titulo: DbluesAppBarTituloEstilo.secao,
+                widget_subtitulo: Text(
+                  controller.subtitulo_head,
+                  style: Get.textTheme.bodySmall?.copyWith(
+                    fontSize: 13,
+                    color: AppColors.textSecondary,
                   ),
-                  acoes_direita: [
-                    GestureDetector(
-                      onTap: controller.abrirSheet,
-                      behavior: HitTestBehavior.opaque,
-                      child: Container(
-                        width: 40,
-                        height: 40,
-                        decoration: const BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: AppColors.brand60,
-                        ),
-                        child: const Icon(
-                          CarbonIcons.add,
-                          size: 20,
-                          color: AppColors.textOnColor,
-                        ),
+                ),
+                acoes_direita: [
+                  GestureDetector(
+                    onTap: controller.abrirSheet,
+                    behavior: HitTestBehavior.opaque,
+                    child: Container(
+                      width: 40,
+                      height: 40,
+                      decoration: const BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: AppColors.brand60,
+                      ),
+                      child: const Icon(
+                        CarbonIcons.add,
+                        size: 20,
+                        color: AppColors.textOnColor,
                       ),
                     ),
-                  ],
-                )),
+                  ),
+                ],
+              ),
+            ),
             _buildDaystrip(controller),
             Expanded(child: _buildContent(controller)),
           ],
@@ -128,9 +130,7 @@ class MeuguiaView extends StatelessWidget {
                 letterSpacing: 0.4,
                 color: is_ativo
                     ? AppColors.textOnColor.withValues(alpha: 0.8)
-                    : (is_hoje
-                        ? AppColors.brand60
-                        : AppColors.textSecondary),
+                    : (is_hoje ? AppColors.brand60 : AppColors.textSecondary),
               ),
             ),
             const SizedBox(height: AppSpacing.s01),
@@ -139,8 +139,7 @@ class MeuguiaView extends StatelessWidget {
               style: Get.textTheme.titleMedium?.copyWith(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
-                color:
-                    is_ativo ? AppColors.textOnColor : AppColors.textPrimary,
+                color: is_ativo ? AppColors.textOnColor : AppColors.textPrimary,
               ),
             ),
           ],
@@ -246,7 +245,10 @@ class MeuguiaView extends StatelessWidget {
     );
   }
 
-  Widget _buildItemList(MeuguiaController controller, List<MeuguiaItemModel> itens) {
+  Widget _buildItemList(
+    MeuguiaController controller,
+    List<MeuguiaItemModel> itens,
+  ) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s05),
       child: Column(

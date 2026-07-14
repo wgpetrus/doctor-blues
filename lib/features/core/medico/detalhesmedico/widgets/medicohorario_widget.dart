@@ -24,17 +24,12 @@ class DbluesMedicohorario extends StatelessWidget {
         ),
         decoration: BoxDecoration(
           color: AppColors.layer01,
-          border: Border.all(
-            color: AppColors.brand40,
-            width: 1,
-          ),
+          border: Border.all(color: AppColors.brand40, width: 1),
         ),
         child: Center(
           child: Text(
             time,
-            style: Get.textTheme.labelLarge?.copyWith(
-              color: AppColors.brand70,
-            ),
+            style: Get.textTheme.labelLarge?.copyWith(color: AppColors.brand70),
           ),
         ),
       ),

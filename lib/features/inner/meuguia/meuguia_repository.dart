@@ -7,7 +7,9 @@ import 'meuguia_model.dart';
 class MeuguiaRepository extends GetxService {
   // TODO: integrar GET /guia/dia/{date}
   Future<List<MeuguiaItemModel>> carregarItensDoDia(DateTime dia) async {
-    Logger.aviso('[MeuguiaRepository] carregarItensDoDia ainda não implementado');
+    Logger.aviso(
+      '[MeuguiaRepository] carregarItensDoDia ainda não implementado',
+    );
     return [];
   }
 

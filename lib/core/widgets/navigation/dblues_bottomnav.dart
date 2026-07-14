@@ -71,8 +71,11 @@ class _DbluesBottomNavViewState extends State<DbluesBottomNav> {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      final config_sheet = Get.find<ConfigController>().modal_aberto.value == ConfigModal.excluirConta;
-      final consultas_sheet = Get.find<ListaconsultasController>().avaliacao_aberta.value;
+      final config_sheet =
+          Get.find<ConfigController>().modal_aberto.value ==
+          ConfigModal.excluirConta;
+      final consultas_sheet =
+          Get.find<ListaconsultasController>().avaliacao_aberta.value;
       final guia_sheet = Get.find<MeuguiaController>().sheet_aberto.value;
       final esconder_nav = config_sheet || consultas_sheet || guia_sheet;
       final status_bar = _current_index == BottomNavTab.explorar
@@ -82,47 +85,65 @@ class _DbluesBottomNavViewState extends State<DbluesBottomNav> {
       return AnnotatedRegion<SystemUiOverlayStyle>(
         value: status_bar,
         child: Scaffold(
-        body: Stack(
-          fit: StackFit.expand,
-          children: [
-            // Slide/Fade suave entre as telas ao invés do corte seco do IndexedStack
-            PageView(
-              controller: _page_controller,
-              physics: const NeverScrollableScrollPhysics(), // Bloqueia o arrasto lateral por gesto para não conflitar com mapas/listas
-              children: _screens,
-            ),
-            const DbluesAdicionarguia(),
-          ],
-        ),
-        bottomNavigationBar: esconder_nav
-            ? const SizedBox.shrink()
-            : Container(
-                decoration: const BoxDecoration(
-                  color: AppColors.layer01,
-                  border: Border(
-                    top: BorderSide(
-                      color: AppColors.borderSubtle,
-                      width: 1,
-                    ),
-                  ),
-                ),
-                child: SafeArea(
-                  child: SizedBox(
-                    height: AppSizes.bottomNavHeight,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        _buildNavItem(BottomNavTab.explorar, CarbonIcons.stethoscope, 'Explorar'),
-                        _buildNavItem(BottomNavTab.consultas, CarbonIcons.calendar, 'Consultas'),
-                        _buildNavItem(BottomNavTab.guia, CarbonIcons.face_satisfied, 'Meu Guia'),
-                        _buildNavItem(BottomNavTab.prescricoes, CarbonIcons.document, 'Prescrições'),
-                        _buildNavItem(BottomNavTab.perfil, CarbonIcons.settings, 'Perfil'),
-                      ],
-                    ),
-                  ),
-                ),
+          body: Stack(
+            fit: StackFit.expand,
+            children: [
+              // Slide/Fade suave entre as telas ao invés do corte seco do IndexedStack
+              PageView(
+                controller: _page_controller,
+                physics:
+                    const NeverScrollableScrollPhysics(), // Bloqueia o arrasto lateral por gesto para não conflitar com mapas/listas
+                children: _screens,
               ),
+              const DbluesAdicionarguia(),
+            ],
+          ),
+          bottomNavigationBar: esconder_nav
+              ? const SizedBox.shrink()
+              : Container(
+                  decoration: const BoxDecoration(
+                    color: AppColors.layer01,
+                    border: Border(
+                      top: BorderSide(color: AppColors.borderSubtle, width: 1),
+                    ),
+                  ),
+                  child: SafeArea(
+                    child: SizedBox(
+                      height: AppSizes.bottomNavHeight,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _buildNavItem(
+                            BottomNavTab.explorar,
+                            CarbonIcons.stethoscope,
+                            'Explorar',
+                          ),
+                          _buildNavItem(
+                            BottomNavTab.consultas,
+                            CarbonIcons.calendar,
+                            'Consultas',
+                          ),
+                          _buildNavItem(
+                            BottomNavTab.guia,
+                            CarbonIcons.face_satisfied,
+                            'Meu Guia',
+                          ),
+                          _buildNavItem(
+                            BottomNavTab.prescricoes,
+                            CarbonIcons.document,
+                            'Prescrições',
+                          ),
+                          _buildNavItem(
+                            BottomNavTab.perfil,
+                            CarbonIcons.settings,
+                            'Perfil',
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
         ),
       );
     });
@@ -156,7 +177,9 @@ class _DbluesBottomNavViewState extends State<DbluesBottomNav> {
               curve: Curves.easeOutCubic,
               top: 0,
               height: 3,
-              width: is_selected ? 48 : 0, // Encolhe até sumir quando desmarcado
+              width: is_selected
+                  ? 48
+                  : 0, // Encolhe até sumir quando desmarcado
               child: Container(
                 decoration: const BoxDecoration(
                   color: AppColors.brand60,

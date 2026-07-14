@@ -17,16 +17,10 @@ enum DbluesChipStyle {
 }
 
 /// Tamanho do [DbluesChip].
-enum DbluesChipSize {
-  pequeno,
-  medio,
-}
+enum DbluesChipSize { pequeno, medio }
 
 /// Disposição do conteúdo do [DbluesChip].
-enum DbluesChipLayout {
-  linha,
-  coluna,
-}
+enum DbluesChipLayout { linha, coluna }
 
 /// Chip/tag reutilizável com estilos semânticos.
 class DbluesChip extends StatelessWidget {
@@ -65,81 +59,80 @@ class DbluesChip extends StatelessWidget {
 
   bool get _apenas_icone => rotulo.isEmpty && icone != null;
 
-  (Color texto, Color fundo, Color borda) get _cores_estilo =>
-      switch (estilo) {
-        DbluesChipStyle.padrao => (
-            AppColors.textSecondary,
-            AppColors.layer02,
-            AppColors.borderSubtle,
-          ),
-        DbluesChipStyle.sucesso => (
-            AppColors.success,
-            AppColors.successBg,
-            AppColors.successBorder,
-          ),
-        DbluesChipStyle.perigo => (
-            AppColors.danger,
-            AppColors.dangerBg,
-            AppColors.dangerBorderSoft,
-          ),
-        DbluesChipStyle.alerta => (
-            AppColors.suspensaText,
-            AppColors.warningBg,
-            AppColors.warningBg,
-          ),
-        DbluesChipStyle.informacao => (
-            AppColors.brand60,
-            AppColors.brand10,
-            AppColors.brand40,
-          ),
-        DbluesChipStyle.presencial => (
-            AppColors.presencialIcon,
-            AppColors.presencialBg,
-            AppColors.presencialBorder,
-          ),
-        DbluesChipStyle.neutro => (
-            AppColors.textSecondary,
-            AppColors.layer02,
-            AppColors.layer02,
-          ),
-        DbluesChipStyle.destaque => (
-            AppColors.textOnColor,
-            AppColors.brand60,
-            AppColors.brand60,
-          ),
-        DbluesChipStyle.desabilitado => (
-            AppColors.textPlaceholder,
-            AppColors.layer02,
-            AppColors.layer02,
-          ),
-      };
+  (Color texto, Color fundo, Color borda) get _cores_estilo => switch (estilo) {
+    DbluesChipStyle.padrao => (
+      AppColors.textSecondary,
+      AppColors.layer02,
+      AppColors.borderSubtle,
+    ),
+    DbluesChipStyle.sucesso => (
+      AppColors.success,
+      AppColors.successBg,
+      AppColors.successBorder,
+    ),
+    DbluesChipStyle.perigo => (
+      AppColors.danger,
+      AppColors.dangerBg,
+      AppColors.dangerBorderSoft,
+    ),
+    DbluesChipStyle.alerta => (
+      AppColors.suspensaText,
+      AppColors.warningBg,
+      AppColors.warningBg,
+    ),
+    DbluesChipStyle.informacao => (
+      AppColors.brand60,
+      AppColors.brand10,
+      AppColors.brand40,
+    ),
+    DbluesChipStyle.presencial => (
+      AppColors.presencialIcon,
+      AppColors.presencialBg,
+      AppColors.presencialBorder,
+    ),
+    DbluesChipStyle.neutro => (
+      AppColors.textSecondary,
+      AppColors.layer02,
+      AppColors.layer02,
+    ),
+    DbluesChipStyle.destaque => (
+      AppColors.textOnColor,
+      AppColors.brand60,
+      AppColors.brand60,
+    ),
+    DbluesChipStyle.desabilitado => (
+      AppColors.textPlaceholder,
+      AppColors.layer02,
+      AppColors.layer02,
+    ),
+  };
 
   EdgeInsets get _padding => switch (layout) {
-        DbluesChipLayout.coluna => const EdgeInsets.symmetric(
-            horizontal: AppSpacing.s02,
-            vertical: AppSpacing.s03,
-          ),
-        DbluesChipLayout.linha => const EdgeInsets.symmetric(
-            horizontal: AppSpacing.s03,
-            vertical: AppSpacing.s01,
-          ),
-      };
+    DbluesChipLayout.coluna => const EdgeInsets.symmetric(
+      horizontal: AppSpacing.s02,
+      vertical: AppSpacing.s03,
+    ),
+    DbluesChipLayout.linha => const EdgeInsets.symmetric(
+      horizontal: AppSpacing.s03,
+      vertical: AppSpacing.s01,
+    ),
+  };
 
-  double get _icone_size => icone_tamanho ?? (tamanho == DbluesChipSize.pequeno ? 14 : 16);
+  double get _icone_size =>
+      icone_tamanho ?? (tamanho == DbluesChipSize.pequeno ? 14 : 16);
 
   TextStyle? get _estilo_rotulo => switch (layout) {
-        DbluesChipLayout.coluna => Get.textTheme.labelLarge?.copyWith(
-            color: cor_texto ?? _cores_estilo.$1,
-          ),
-        DbluesChipLayout.linha => Get.textTheme.labelSmall?.copyWith(
-            color: cor_texto ?? _cores_estilo.$1,
-            fontWeight: FontWeight.w600,
-          ),
-      };
+    DbluesChipLayout.coluna => Get.textTheme.labelLarge?.copyWith(
+      color: cor_texto ?? _cores_estilo.$1,
+    ),
+    DbluesChipLayout.linha => Get.textTheme.labelSmall?.copyWith(
+      color: cor_texto ?? _cores_estilo.$1,
+      fontWeight: FontWeight.w600,
+    ),
+  };
 
-  TextStyle? get _estilo_subtitulo => Get.textTheme.labelSmall?.copyWith(
-        color: cor_texto ?? _cores_estilo.$1,
-      );
+  TextStyle? get _estilo_subtitulo =>
+      Get.textTheme.labelSmall?.copyWith(color: cor_texto ?? _cores_estilo.$1);
 
   Widget _buildConteudo() {
     if (_apenas_icone) {
@@ -167,21 +160,14 @@ class DbluesChip extends StatelessWidget {
 
     if (icone != null) {
       children.add(
-        Icon(
-          icone,
-          size: _icone_size,
-          color: cor_texto ?? _cores_estilo.$1,
-        ),
+        Icon(icone, size: _icone_size, color: cor_texto ?? _cores_estilo.$1),
       );
       children.add(const SizedBox(width: AppSpacing.s02));
     }
 
     children.add(Text(rotulo, style: _estilo_rotulo));
 
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: children,
-    );
+    return Row(mainAxisSize: MainAxisSize.min, children: children);
   }
 
   @override
@@ -204,9 +190,6 @@ class DbluesChip extends StatelessWidget {
 
     if (on_tap == null) return chip;
 
-    return GestureDetector(
-      onTap: on_tap,
-      child: chip,
-    );
+    return GestureDetector(onTap: on_tap, child: chip);
   }
 }

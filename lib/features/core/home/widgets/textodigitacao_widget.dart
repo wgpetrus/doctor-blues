@@ -23,10 +23,10 @@ class _DbluesTypewriterState extends State<DbluesTextodigitacao>
   bool _deleting = false;
 
   TextStyle get _text_style => Get.textTheme.headlineLarge!.copyWith(
-        color: AppColors.brand30,
-        fontWeight: FontWeight.w600,
-        fontStyle: FontStyle.italic,
-      );
+    color: AppColors.brand30,
+    fontWeight: FontWeight.w600,
+    fontStyle: FontStyle.italic,
+  );
 
   bool get _pausado_no_fim {
     if (widget.words.isEmpty) return false;
@@ -63,8 +63,8 @@ class _DbluesTypewriterState extends State<DbluesTextodigitacao>
     final delay = _deleting
         ? const Duration(milliseconds: 35)
         : _charCount == word.length
-            ? const Duration(milliseconds: 1700)
-            : const Duration(milliseconds: 70);
+        ? const Duration(milliseconds: 1700)
+        : const Duration(milliseconds: 70);
 
     _timer = Timer(delay, () {
       if (!mounted) return;

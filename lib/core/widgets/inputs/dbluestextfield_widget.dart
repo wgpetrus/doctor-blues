@@ -1,28 +1,33 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 
 import '../../../app_theme.dart';
 
-/// Rótulo uppercase padronizado para campos e grupos de formulário.
+/// Rótulo padronizado para campos e grupos de formulário.
 class DbluesCampoRotulo extends StatelessWidget {
   const DbluesCampoRotulo({
     super.key,
     required this.rotulo,
     this.obrigatorio = false,
+    this.uppercase = false,
   });
 
   final String rotulo;
   final bool obrigatorio;
+  final bool uppercase;
 
   @override
   Widget build(BuildContext context) {
+    final texto = uppercase ? rotulo.toUpperCase() : rotulo;
     return Text(
-      obrigatorio ? '${rotulo.toUpperCase()} *' : rotulo.toUpperCase(),
+      obrigatorio ? '$texto *' : texto,
       style: Get.textTheme.labelSmall?.copyWith(
-        fontSize: 11,
-        fontWeight: FontWeight.w700,
-        letterSpacing: 0.66,
+        fontSize: uppercase ? 11 : 12,
+        fontWeight: uppercase ? FontWeight.w700 : FontWeight.w400,
+        letterSpacing: uppercase ? 0.66 : 0,
+        height: 1.33,
         color: AppColors.textSecondary,
       ),
     );
@@ -30,8 +35,9 @@ class DbluesCampoRotulo extends StatelessWidget {
 }
 
 /// Estilo visual do campo de texto.
-enum DbluesTextFieldStyle { padrao, busca }
+enum DbluesTextFieldStyle { padrao, busca, contorno }
 
+/// Campo de texto no estilo Carbon (fundo `layer02`, borda inferior).
 class DbluesTextField extends StatelessWidget {
   const DbluesTextField({
     super.key,
@@ -42,33 +48,83 @@ class DbluesTextField extends StatelessWidget {
     this.comprimento_maximo,
     this.icone_inicio,
     this.icone_fim,
+    this.suffix_widget,
     this.obrigatorio = false,
     this.onChanged,
+    this.onSubmitted,
+    this.onTapOutside,
     this.altura_fixa,
     this.agrupado = false,
     this.tipo_teclado = TextInputType.text,
     this.estilo = DbluesTextFieldStyle.padrao,
     this.autofocus = false,
     this.onClear,
+    this.mensagem_erro,
+    this.esta_invalido = false,
+    this.obscure_text = false,
+    this.enabled = true,
+    this.focus_node,
+    this.text_input_action,
+    this.input_formatters,
+    this.autocorrect = true,
+    this.enable_suggestions = true,
+    this.rotulo_uppercase = false,
+    this.cor_fundo,
   });
 
   final TextEditingController controlador;
-  
+
   final String? rotulo;
   final String? sugestao;
-  
+
   final int? linhas_maximas;
   final int? comprimento_maximo;
   final IconData? icone_inicio;
   final IconData? icone_fim;
+
+  /// Widget à direita do campo (ex.: toggle de senha). Tem prioridade sobre [icone_fim].
+  final Widget? suffix_widget;
   final bool obrigatorio;
   final Function(String)? onChanged;
+  final ValueChanged<String>? onSubmitted;
+  final TapRegionCallback? onTapOutside;
   final double? altura_fixa;
   final bool agrupado;
   final TextInputType tipo_teclado;
   final DbluesTextFieldStyle estilo;
   final bool autofocus;
   final VoidCallback? onClear;
+
+  /// Mensagem de erro exibida abaixo do campo.
+  final String? mensagem_erro;
+
+  /// Força estado inválido (borda vermelha). Se omitido, deriva de [mensagem_erro].
+  final bool esta_invalido;
+  final bool obscure_text;
+  final bool enabled;
+  final FocusNode? focus_node;
+  final TextInputAction? text_input_action;
+  final List<TextInputFormatter>? input_formatters;
+  final bool autocorrect;
+  final bool enable_suggestions;
+  final bool rotulo_uppercase;
+
+  /// Cor de fundo do campo. Padrão: [AppColors.layer02] (carbon) ou [AppColors.layer01] (contorno).
+  final Color? cor_fundo;
+
+  Color get _cor_fundo_efetiva {
+    if (cor_fundo != null) return cor_fundo!;
+    return switch (estilo) {
+      DbluesTextFieldStyle.contorno => AppColors.layer01,
+      _ => AppColors.layer02,
+    };
+  }
+
+  double get _espaco_rotulo =>
+      estilo == DbluesTextFieldStyle.contorno ? AppSpacing.s03 : AppSpacing.s02;
+
+  bool get _mostrar_erro =>
+      esta_invalido || (mensagem_erro != null && mensagem_erro!.isNotEmpty);
 
   factory DbluesTextField.linhaUnica({
     Key? key,
@@ -77,11 +133,26 @@ class DbluesTextField extends StatelessWidget {
     String? sugestao,
     IconData? icone_inicio,
     IconData? icone_fim,
+    Widget? suffix_widget,
     bool obrigatorio = false,
     Function(String)? onChanged,
+    ValueChanged<String>? onSubmitted,
     double? altura_fixa = 48,
     bool agrupado = false,
     TextInputType tipo_teclado = TextInputType.text,
+    String? mensagem_erro,
+    bool esta_invalido = false,
+    bool obscure_text = false,
+    bool enabled = true,
+    FocusNode? focus_node,
+    TextInputAction? text_input_action,
+    List<TextInputFormatter>? input_formatters,
+    bool rotulo_uppercase = false,
+    bool autofocus = false,
+    bool autocorrect = true,
+    bool enable_suggestions = true,
+    Color? cor_fundo,
+    DbluesTextFieldStyle estilo = DbluesTextFieldStyle.padrao,
   }) {
     return DbluesTextField(
       key: key,
@@ -91,11 +162,26 @@ class DbluesTextField extends StatelessWidget {
       linhas_maximas: 1,
       icone_inicio: icone_inicio,
       icone_fim: icone_fim,
+      suffix_widget: suffix_widget,
       obrigatorio: obrigatorio,
       onChanged: onChanged,
+      onSubmitted: onSubmitted,
       altura_fixa: altura_fixa,
       agrupado: agrupado,
       tipo_teclado: tipo_teclado,
+      mensagem_erro: mensagem_erro,
+      esta_invalido: esta_invalido,
+      obscure_text: obscure_text,
+      enabled: enabled,
+      focus_node: focus_node,
+      text_input_action: text_input_action,
+      input_formatters: input_formatters,
+      rotulo_uppercase: rotulo_uppercase,
+      autofocus: autofocus,
+      autocorrect: autocorrect,
+      enable_suggestions: enable_suggestions,
+      cor_fundo: cor_fundo,
+      estilo: estilo,
     );
   }
 
@@ -134,6 +220,9 @@ class DbluesTextField extends StatelessWidget {
     int? comprimento_maximo,
     bool obrigatorio = false,
     Function(String)? onChanged,
+    String? mensagem_erro,
+    bool esta_invalido = false,
+    bool rotulo_uppercase = false,
   }) {
     return DbluesTextField(
       key: key,
@@ -144,6 +233,9 @@ class DbluesTextField extends StatelessWidget {
       comprimento_maximo: comprimento_maximo,
       obrigatorio: obrigatorio,
       onChanged: onChanged,
+      mensagem_erro: mensagem_erro,
+      esta_invalido: esta_invalido,
+      rotulo_uppercase: rotulo_uppercase,
     );
   }
 
@@ -153,8 +245,12 @@ class DbluesTextField extends StatelessWidget {
       return _buildBuscaField();
     }
 
+    if (estilo == DbluesTextFieldStyle.contorno) {
+      return _buildContornoWrapper();
+    }
+
     if (agrupado && rotulo == null) {
-      return _buildTextField();
+      return _buildPadraoField();
     }
 
     return Column(
@@ -162,9 +258,41 @@ class DbluesTextField extends StatelessWidget {
       children: [
         if (rotulo != null) ...[
           _buildLabel(),
-          const SizedBox(height: AppSpacing.s03),
+          SizedBox(height: _espaco_rotulo),
         ],
-        _buildTextField(),
+        _buildPadraoField(),
+        if (_mostrar_erro && mensagem_erro != null) ...[
+          const SizedBox(height: AppSpacing.s02),
+          _buildErro(),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildErro() {
+    return Text(
+      mensagem_erro!,
+      style: Get.textTheme.labelSmall?.copyWith(
+        fontSize: 12,
+        height: 1.33,
+        color: AppColors.danger,
+      ),
+    );
+  }
+
+  Widget _buildContornoWrapper() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (rotulo != null) ...[
+          _buildLabel(),
+          SizedBox(height: _espaco_rotulo),
+        ],
+        _buildContornoField(),
+        if (_mostrar_erro && mensagem_erro != null) ...[
+          const SizedBox(height: AppSpacing.s02),
+          _buildErro(),
+        ],
       ],
     );
   }
@@ -173,6 +301,7 @@ class DbluesTextField extends StatelessWidget {
     return DbluesCampoRotulo(
       rotulo: rotulo!,
       obrigatorio: obrigatorio,
+      uppercase: rotulo_uppercase,
     );
   }
 
@@ -190,11 +319,7 @@ class DbluesTextField extends StatelessWidget {
           return Row(
             children: [
               if (icone_inicio != null)
-                Icon(
-                  icone_inicio,
-                  size: 20,
-                  color: AppColors.textSecondary,
-                ),
+                Icon(icone_inicio, size: 20, color: AppColors.textSecondary),
               if (icone_inicio != null) const SizedBox(width: AppSpacing.s03),
               Expanded(
                 child: TextField(
@@ -252,72 +377,212 @@ class DbluesTextField extends StatelessWidget {
     onClear?.call();
   }
 
-  Widget _buildTextField() {
-    final agrupadoLinhaUnica = agrupado && linhas_maximas == 1;
+  Widget _buildPadraoField() {
+    final is_multiline = linhas_maximas != null && linhas_maximas! > 1;
+    final field_height = is_multiline ? null : (altura_fixa ?? 48.0);
+    final is_linha_unica_fixa = !is_multiline && field_height != null;
+    final can_expand = is_linha_unica_fixa && !obscure_text;
+    final border_color = _mostrar_erro
+        ? AppColors.danger
+        : AppColors.borderStrong;
 
-    return TextField(
+    final field = TextField(
+      key: ObjectKey(controlador),
       controller: controlador,
+      focusNode: focus_node,
+      enabled: enabled,
+      autofocus: autofocus,
       keyboardType: tipo_teclado,
-      maxLines: agrupadoLinhaUnica ? null : linhas_maximas,
-      minLines: null,
-      expands: agrupadoLinhaUnica,
-      textAlignVertical: TextAlignVertical.center,
+      textInputAction: text_input_action,
+      inputFormatters: input_formatters,
+      obscureText: obscure_text,
+      autocorrect: autocorrect,
+      enableSuggestions: enable_suggestions,
+      maxLines: can_expand ? null : (is_multiline ? linhas_maximas : 1),
+      expands: can_expand,
       maxLength: comprimento_maximo,
       onChanged: onChanged,
-      style: Get.textTheme.bodyMedium?.copyWith(fontSize: 15),
-      decoration: _buildInputDecoration(),
-    );
-  }
-
-  InputDecoration _buildInputDecoration() {
-    return InputDecoration(
-      hintText: sugestao,
-      hintStyle: Get.textTheme.bodyMedium?.copyWith(
-        color: AppColors.textPlaceholder,
+      onSubmitted: onSubmitted,
+      onTapOutside:
+          onTapOutside ??
+          (_) => FocusManager.instance.primaryFocus?.unfocus(),
+      style: Get.textTheme.bodyMedium?.copyWith(
+        fontSize: 14,
+        color: AppColors.textPrimary,
       ),
-      prefixIcon: icone_inicio != null
-          ? Icon(icone_inicio, color: AppColors.iconSecondary)
-          : null,
-      suffixIcon: icone_fim != null
-          ? Icon(icone_fim, color: AppColors.iconSecondary)
-          : null,
-      counterStyle: comprimento_maximo != null
-          ? Get.textTheme.labelSmall?.copyWith(
-              color: AppColors.textSecondary,
-            )
-          : null,
-      filled: true,
-      fillColor: AppColors.layer01,
-      contentPadding: _getContentPadding(),
-      border: _getBorder(),
-      enabledBorder: _getBorder(),
-      focusedBorder: agrupado ? InputBorder.none : _getFocusedBorder(),
+      cursorColor: AppColors.focus,
+      textAlignVertical: TextAlignVertical.center,
+      decoration: InputDecoration(
+        hintText: sugestao,
+        hintStyle: Get.textTheme.bodyMedium?.copyWith(
+          fontSize: 14,
+          color: AppColors.textPlaceholder,
+        ),
+        filled: true,
+        fillColor: _cor_fundo_efetiva,
+        isDense: can_expand,
+        counterText: comprimento_maximo == null ? '' : null,
+        counterStyle: comprimento_maximo != null
+            ? Get.textTheme.labelSmall?.copyWith(
+                color: AppColors.textSecondary,
+              )
+            : null,
+        contentPadding: EdgeInsets.symmetric(
+          horizontal: AppSpacing.s05,
+          vertical: is_multiline ? AppSpacing.s04 : 0,
+        ),
+        prefixIcon: icone_inicio != null
+            ? Icon(icone_inicio, color: AppColors.iconSecondary, size: 20)
+            : null,
+        suffixIcon: _buildSuffix(),
+        border: InputBorder.none,
+        enabledBorder: InputBorder.none,
+        focusedBorder: InputBorder.none,
+        disabledBorder: InputBorder.none,
+        errorBorder: InputBorder.none,
+        focusedErrorBorder: InputBorder.none,
+      ),
     );
-  }
 
-  EdgeInsets _getContentPadding() {
-    // Para campos multiline, usar padding all
-    if (linhas_maximas != null && linhas_maximas! > 1) {
-      return const EdgeInsets.all(AppSpacing.s04);
+    Widget buildContainer({required bool is_focused}) {
+      return AnimatedContainer(
+        duration: AppMotion.fast,
+        curve: AppMotion.easing,
+        height: field_height,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: _cor_fundo_efetiva,
+          border: Border(bottom: BorderSide(color: border_color)),
+        ),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            field,
+            if (is_focused)
+              IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    border: Border.all(color: AppColors.focus, width: 2),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      );
     }
-    // Para single line, usar padding horizontal
-    return const EdgeInsets.symmetric(horizontal: AppSpacing.s04);
-  }
 
-  InputBorder _getBorder() {
-    if (agrupado) {
-      return InputBorder.none;
+    if (focus_node != null) {
+      return ListenableBuilder(
+        listenable: focus_node!,
+        builder: (context, _) =>
+            buildContainer(is_focused: focus_node!.hasFocus),
+      );
     }
-    return const OutlineInputBorder(
-      borderRadius: AppRadius.none,
-      borderSide: BorderSide(color: AppColors.borderStrong),
-    );
+
+    return buildContainer(is_focused: false);
   }
 
-  InputBorder _getFocusedBorder() {
-    return const OutlineInputBorder(
-      borderRadius: AppRadius.none,
-      borderSide: BorderSide(color: AppColors.focus, width: 2),
+  Widget _buildContornoField() {
+    final field_height = altura_fixa ?? 48.0;
+    final can_expand = !obscure_text;
+    final border_color = _mostrar_erro
+        ? AppColors.danger
+        : AppColors.borderStrong;
+    final font_size = 15.0;
+
+    final field = TextField(
+      key: ObjectKey(controlador),
+      controller: controlador,
+      focusNode: focus_node,
+      enabled: enabled,
+      autofocus: autofocus,
+      keyboardType: tipo_teclado,
+      textInputAction: text_input_action,
+      inputFormatters: input_formatters,
+      obscureText: obscure_text,
+      autocorrect: autocorrect,
+      enableSuggestions: enable_suggestions,
+      maxLines: can_expand ? null : 1,
+      expands: can_expand,
+      onChanged: onChanged,
+      onSubmitted: onSubmitted,
+      onTapOutside:
+          onTapOutside ??
+          (_) => FocusManager.instance.primaryFocus?.unfocus(),
+      style: Get.textTheme.bodyMedium?.copyWith(
+        fontSize: font_size,
+        color: AppColors.textPrimary,
+      ),
+      cursorColor: AppColors.focus,
+      textAlignVertical: TextAlignVertical.center,
+      decoration: InputDecoration(
+        hintText: sugestao,
+        hintStyle: Get.textTheme.bodyMedium?.copyWith(
+          fontSize: font_size,
+          color: AppColors.textPlaceholder,
+        ),
+        filled: true,
+        fillColor: _cor_fundo_efetiva,
+        isDense: can_expand,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.s04,
+        ),
+        prefixIcon: icone_inicio != null
+            ? Icon(icone_inicio, color: AppColors.iconSecondary, size: 20)
+            : null,
+        suffixIcon: _buildSuffix(),
+        border: InputBorder.none,
+        enabledBorder: InputBorder.none,
+        focusedBorder: InputBorder.none,
+        disabledBorder: InputBorder.none,
+        errorBorder: InputBorder.none,
+        focusedErrorBorder: InputBorder.none,
+      ),
     );
+
+    Widget buildContainer({required bool is_focused}) {
+      return AnimatedContainer(
+        duration: AppMotion.fast,
+        curve: AppMotion.easing,
+        height: field_height,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: _cor_fundo_efetiva,
+          border: Border.all(color: border_color),
+        ),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            field,
+            if (is_focused)
+              IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    border: Border.all(color: AppColors.focus, width: 2),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      );
+    }
+
+    if (focus_node != null) {
+      return ListenableBuilder(
+        listenable: focus_node!,
+        builder: (context, _) =>
+            buildContainer(is_focused: focus_node!.hasFocus),
+      );
+    }
+
+    return buildContainer(is_focused: false);
+  }
+
+  Widget? _buildSuffix() {
+    if (suffix_widget != null) return suffix_widget;
+    if (icone_fim != null) {
+      return Icon(icone_fim, color: AppColors.iconSecondary, size: 20);
+    }
+    return null;
   }
 }

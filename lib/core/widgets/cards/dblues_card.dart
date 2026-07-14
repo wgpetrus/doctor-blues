@@ -29,17 +29,13 @@ class DbluesCard extends StatelessWidget {
 
   Border? get _borda {
     if (borda_inferior) {
-      return const Border(
-        bottom: BorderSide(color: AppColors.bg, width: 8),
-      );
+      return const Border(bottom: BorderSide(color: AppColors.bg, width: 8));
     }
     if (!mostrar_borda) return null;
     if (borda_completa) {
       return Border.all(color: AppColors.borderSubtle);
     }
-    return const Border(
-      bottom: BorderSide(color: AppColors.borderSubtle),
-    );
+    return const Border(bottom: BorderSide(color: AppColors.borderSubtle));
   }
 
   @override

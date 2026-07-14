@@ -36,10 +36,7 @@ class DbluesMedicolocalcard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      local.endereco,
-                      style: Get.textTheme.labelLarge,
-                    ),
+                    Text(local.endereco, style: Get.textTheme.labelLarge),
                     if (multiplos)
                       Text(
                         '${perfil.consultorios.length - 1} outro${perfil.consultorios.length > 2 ? 's' : ''} endereço${perfil.consultorios.length > 2 ? 's' : ''}',
@@ -78,7 +75,9 @@ class DbluesMedicolocalcard extends StatelessWidget {
                     onTap: () {
                       medicoController.selecionarLocal(i);
                       agendamentoController.selecionarLocal(
-                          i, perfil.consultorios[i].endereco);
+                        i,
+                        perfil.consultorios[i].endereco,
+                      );
                     },
                     child: Container(
                       width: double.infinity,

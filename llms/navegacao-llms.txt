@@ -72,11 +72,11 @@ Utilizar Binding apenas quando:
 
 Telas simples devem registrar o controller diretamente:
 
-final controller = Get.put(MeuController());
+final controller = Get.put(MyController());
 
 Subviews do mesmo fluxo devem utilizar:
 
-Get.find<MeuController>();
+Get.find<MyController>();
 
 ⸻
 

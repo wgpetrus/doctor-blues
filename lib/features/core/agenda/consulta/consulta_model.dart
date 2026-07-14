@@ -1,15 +1,8 @@
 /// Tipo de atendimento da consulta.
-enum ConsultaTipo {
-  presencial,
-  online,
-}
+enum ConsultaTipo { presencial, online }
 
 /// Status da consulta.
-enum ConsultaStatus {
-  aguardando,
-  concluida,
-  cancelada,
-}
+enum ConsultaStatus { aguardando, concluida, cancelada }
 
 /// Entidade principal da jornada do paciente.
 class ConsultaModel {

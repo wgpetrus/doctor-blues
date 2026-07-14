@@ -1,19 +1,13 @@
 import 'package:get/get.dart';
 
+import '../../../../app_routes.dart';
 import '../../../../data/mocks/usuario_mock.dart';
 import 'pages/editarconta/editarconta_view.dart';
 import 'helpers/config_model.dart';
 import 'helpers/config_repository.dart';
 
 /// Tipo de modal aberto na tela de configuracoes.
-enum ConfigModal {
-  termos,
-  privacidade,
-  sobre,
-  emBreve,
-  logout,
-  excluirConta,
-}
+enum ConfigModal { termos, privacidade, sobre, emBreve, logout, excluirConta }
 
 /// Gerencia estado e fluxo da tela de configuracoes.
 class ConfigController extends GetxController {
@@ -61,6 +55,7 @@ class ConfigController extends GetxController {
   void sairDaConta() {
     // TODO: chamar perfil_repository.logout()
     fecharModal();
+    Get.offAllNamed(AppRoutes.auth);
   }
 
   void excluirConta() {

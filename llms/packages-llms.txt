@@ -23,11 +23,17 @@ flutter_svg
 
 supa_carbon_icons
 → Ícones padrão do projeto (Carbon Design System — alinhado ao protótipo web).
-→ Usar: CarbonIcons.nome_icone (ex: CarbonIcons.search, CarbonIcons.arrow_right).
+→ Usar: CarbonIcons.icon_name (ex: CarbonIcons.search, CarbonIcons.arrow_right).
 → Import: package:supa_carbon_icons/supa_carbon_icons.dart
 → Dependência via Git (fork compatível com Flutter 3.44+ / IconData final).
 → pub.dev 0.2.0 não funciona no Flutter 3.44+ — usar git até upstream publicar correção.
 → Nunca usar: Icons.* do Material, FluentIcons ou outros pacotes de ícones.
+
+iconsx_plus (Brands) apenas para logomarcas de empresas
+→ Pacote de ícones para logomarcas de empresas (Brands).
+→ Import: package:iconsx_plus/iconsx_plus.dart
+→ Usar: Brand(Brands.google), Brand(Brands.microsoft), etc.
+→ pub.dev icons_plus 5.0.0 não funciona no Flutter 3.44+ — usar iconsx_plus (fork compatível).
 
 wolt_modal_sheet
 → Bottom sheets padrão do projeto.
@@ -40,19 +46,19 @@ fluttertoast
 → Nunca usar: Get.snackbar(), ScaffoldMessenger, SnackBar ou Fluttertoast.showToast() diretamente fora do SnackbarService.
 
 Métodos disponíveis no SnackbarService:
-* sucesso(mensagem) — ação concluída com êxito
-* erro(mensagem) — falha ou validação negativa
-* aviso(mensagem) — alerta ou estado inválido
-* info(mensagem) — informação neutra ou funcionalidade em desenvolvimento
-* emDesenvolvimento() — atalho para feature ainda não implementada
+* success(message) — ação concluída com êxito
+* error(message) — falha ou validação negativa
+* warning(message) — alerta ou estado inválido
+* info(message) — informação neutra ou funcionalidade em desenvolvimento
+* underDevelopment() — atalho para feature ainda não implementada
 
 Padrão de uso:
 
-SnackbarService.sucesso('Caixa salva com sucesso');
-SnackbarService.erro('Não foi possível salvar');
-SnackbarService.aviso('Selecione uma caixa antes de continuar');
+SnackbarService.success('Caixa salva com sucesso');
+SnackbarService.error('Não foi possível salvar');
+SnackbarService.warning('Selecione uma caixa antes de continuar');
 SnackbarService.info('Exportar backup em desenvolvimento');
-SnackbarService.emDesenvolvimento();
+SnackbarService.underDevelopment();
 
 Regras:
 * View dispara o SnackbarService — nunca o Controller (ver arquitetura-llms.txt).
@@ -70,7 +76,7 @@ WoltModalSheet.show(
   pageListBuilder: (context) => [
     WoltModalSheetPage(
       hasTopBarLayer: false,
-      child: _ConteudoDoSheet(),
+      child: _SheetContent(),
     ),
   ],
 );

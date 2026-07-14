@@ -46,10 +46,7 @@ class DbluesBottomSheet extends StatelessWidget {
             color: AppColors.layer01,
             elevation: 16,
             shadowColor: AppColors.shadowDark,
-            child: SafeArea(
-              top: false,
-              child: _buildPainel(context),
-            ),
+            child: SafeArea(top: false, child: _buildPainel(context)),
           ),
         ),
       ],

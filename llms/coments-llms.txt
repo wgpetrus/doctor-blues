@@ -9,12 +9,12 @@ Use comentários apenas quando o contexto não puder ser entendido apenas pela l
 Exemplo:
 
 // Backend não aceita campo nulo nesse endpoint
-valor = quantidade ?? 0;
+value = quantity ?? 0;
 
 Evite:
 
 // Incrementa contador
-contador++;
+counter++;
 
 ⸻
 
@@ -31,11 +31,11 @@ Obrigatória em:
 Exemplos:
 
 /// Gerencia o fluxo da tela de perfil
-class PerfilController {}
+class ProfileController {}
 /// Valida e envia os dados do formulário
-Future<bool> aoSubmeter() {}
+Future<bool> onSubmit() {}
 /// Variação para ação destrutiva
-factory BotaoAcao.deletar(...)
+factory ActionButton.delete(...)
 
 Limites:
 
@@ -56,10 +56,10 @@ Utilizar apenas para:
 Exemplos:
 
 // Contas antigas podem retornar valor nulo
-nome = dados['nome'] ?? '';
+name = data['name'] ?? '';
 // Ordem obrigatória para manter consistência local
-await salvarPerfil();
-await atualizarCache();
+await saveProfile();
+await updateCache();
 
 ⸻
 

@@ -3,10 +3,7 @@ class EspecialidadeModel {
   final String id;
   final String label;
 
-  const EspecialidadeModel({
-    required this.id,
-    required this.label,
-  });
+  const EspecialidadeModel({required this.id, required this.label});
 
   factory EspecialidadeModel.fromMap(Map<String, dynamic> map) {
     // TODO: implementar desserialização do backend
@@ -24,10 +21,7 @@ class EspecialidadeDestaqueModel {
   final String label;
   final String asset;
 
-  const EspecialidadeDestaqueModel({
-    required this.label,
-    required this.asset,
-  });
+  const EspecialidadeDestaqueModel({required this.label, required this.asset});
 
   factory EspecialidadeDestaqueModel.fromMap(Map<String, dynamic> map) {
     // TODO: implementar desserialização do backend
@@ -45,10 +39,7 @@ class DisponibilidadeDiaModel {
   final String label;
   final int total;
 
-  const DisponibilidadeDiaModel({
-    required this.label,
-    required this.total,
-  });
+  const DisponibilidadeDiaModel({required this.label, required this.total});
 
   factory DisponibilidadeDiaModel.fromMap(Map<String, dynamic> map) {
     // TODO: implementar desserialização do backend

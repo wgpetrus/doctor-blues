@@ -7,10 +7,7 @@ import 'package:doctorblues/core/helpers/snackbar_service.dart';
 
 /// Checklist de preparo da consulta futura.
 class DbluesConsultachecklist extends StatelessWidget {
-  const DbluesConsultachecklist({
-    super.key,
-    required this.itens,
-  });
+  const DbluesConsultachecklist({super.key, required this.itens});
 
   final List<(String label, String sub)> itens;
 
@@ -41,9 +38,7 @@ class DbluesConsultachecklist extends StatelessWidget {
         decoration: BoxDecoration(
           border: isLast
               ? null
-              : const Border(
-                  bottom: BorderSide(color: AppColors.borderSubtle),
-                ),
+              : const Border(bottom: BorderSide(color: AppColors.borderSubtle)),
         ),
         child: Row(
           children: [
@@ -52,10 +47,7 @@ class DbluesConsultachecklist extends StatelessWidget {
               height: 22,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(
-                  color: AppColors.borderStrong,
-                  width: 1.5,
-                ),
+                border: Border.all(color: AppColors.borderStrong, width: 1.5),
               ),
             ),
             const SizedBox(width: AppSpacing.s04),

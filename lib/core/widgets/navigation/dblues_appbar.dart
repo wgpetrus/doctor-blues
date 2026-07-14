@@ -3,30 +3,20 @@ import 'package:get/get.dart';
 import 'package:supa_carbon_icons/supa_carbon_icons.dart';
 
 import '../../../app_theme.dart';
+import '../branding/dblues_mark.dart';
 
 /// Estilo visual do [DbluesAppBar].
-enum DbluesAppBarStyle {
-  claro,
-  escuro,
-}
+enum DbluesAppBarStyle { claro, escuro }
 
 /// Layout do [DbluesAppBar].
-enum DbluesAppBarLayout {
-  compacto,
-  expandido,
-}
+enum DbluesAppBarLayout { compacto, expandido }
 
 /// Estilo tipográfico do título no layout expandido.
-enum DbluesAppBarTituloEstilo {
-  barra,
-  secao,
-  perfil,
-}
+enum DbluesAppBarTituloEstilo { barra, secao, perfil }
 
 /// AppBar unificada com suporte a voltar, rótulo à esquerda e ações à direita.
 class DbluesAppBar extends StatelessWidget {
-  static const double _altura_barra_compacta =
-      AppSpacing.s09 + AppSpacing.s02;
+  static const double _altura_barra_compacta = AppSpacing.s09 + AppSpacing.s02;
 
   const DbluesAppBar({
     super.key,
@@ -46,6 +36,8 @@ class DbluesAppBar extends StatelessWidget {
     this.altura_fixa = true,
     this.conteudo_inferior,
     this.padding,
+    this.mostrar_marca = false,
+    this.marca_size = 24,
   });
 
   final String titulo;
@@ -64,6 +56,10 @@ class DbluesAppBar extends StatelessWidget {
   final bool altura_fixa;
   final Widget? conteudo_inferior;
   final EdgeInsetsGeometry? padding;
+
+  /// Exibe [DbluesMark] + [titulo] centralizados (fluxo de autenticação).
+  final bool mostrar_marca;
+  final double marca_size;
 
   factory DbluesAppBar.padrao({
     Key? key,
@@ -137,35 +133,55 @@ class DbluesAppBar extends StatelessWidget {
     );
   }
 
+  /// AppBar de autenticação: logo + nome centralizados, voltar opcional.
+  factory DbluesAppBar.marca({
+    Key? key,
+    String titulo = 'DoctorBlues',
+    bool mostrar_voltar = false,
+    VoidCallback? on_voltar,
+    double marca_size = 24,
+  }) {
+    return DbluesAppBar(
+      key: key,
+      titulo: titulo,
+      mostrar_voltar: mostrar_voltar,
+      on_voltar: on_voltar,
+      mostrar_marca: true,
+      marca_size: marca_size,
+      estilo: DbluesAppBarStyle.claro,
+      layout: DbluesAppBarLayout.compacto,
+    );
+  }
+
   Color get _cor_fundo => switch (estilo) {
-        DbluesAppBarStyle.claro => AppColors.layer01,
-        DbluesAppBarStyle.escuro => AppColors.heroBg,
-      };
+    DbluesAppBarStyle.claro => AppColors.layer01,
+    DbluesAppBarStyle.escuro => AppColors.heroBg,
+  };
 
   Color get _cor_titulo => switch (estilo) {
-        DbluesAppBarStyle.claro => AppColors.textPrimary,
-        DbluesAppBarStyle.escuro => AppColors.textOnColor,
-      };
+    DbluesAppBarStyle.claro => AppColors.textPrimary,
+    DbluesAppBarStyle.escuro => AppColors.textOnColor,
+  };
 
   Color get _cor_icone_voltar => switch (estilo) {
-        DbluesAppBarStyle.claro => AppColors.iconPrimary,
-        DbluesAppBarStyle.escuro => AppColors.textOnColor,
-      };
+    DbluesAppBarStyle.claro => AppColors.iconPrimary,
+    DbluesAppBarStyle.escuro => AppColors.textOnColor,
+  };
 
   EdgeInsetsGeometry get _padding_efetivo {
     if (padding != null) return padding!;
 
     return switch (layout) {
       DbluesAppBarLayout.compacto => const EdgeInsets.symmetric(
-          horizontal: AppSpacing.s05,
-          vertical: AppSpacing.s03,
-        ),
+        horizontal: AppSpacing.s05,
+        vertical: AppSpacing.s03,
+      ),
       DbluesAppBarLayout.expandido => const EdgeInsets.fromLTRB(
-          AppSpacing.s05,
-          AppSpacing.s05,
-          AppSpacing.s05,
-          AppSpacing.s04,
-        ),
+        AppSpacing.s05,
+        AppSpacing.s05,
+        AppSpacing.s05,
+        AppSpacing.s04,
+      ),
     };
   }
 
@@ -189,9 +205,7 @@ class DbluesAppBar extends StatelessWidget {
       width: double.infinity,
       constraints: layout == DbluesAppBarLayout.compacto
           ? BoxConstraints(
-              minHeight: altura_fixa
-                  ? _altura_barra_compacta
-                  : AppSpacing.s08,
+              minHeight: altura_fixa ? _altura_barra_compacta : AppSpacing.s08,
             )
           : null,
       height: altura_fixa && layout == DbluesAppBarLayout.compacto
@@ -248,6 +262,10 @@ class DbluesAppBar extends StatelessWidget {
 
   Widget _buildBarraCompacta() {
     final acoes = acoes_direita;
+    final lado_spacer =
+        !mostrar_voltar &&
+        rotulo_esquerda == null &&
+        (acoes == null || acoes.isEmpty);
 
     return Stack(
       alignment: Alignment.center,
@@ -255,22 +273,54 @@ class DbluesAppBar extends StatelessWidget {
         IgnorePointer(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s08),
-            child: Text(
-              titulo,
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: Get.textTheme.titleLarge?.copyWith(color: _cor_titulo),
-            ),
+            child: mostrar_marca
+                ? _buildMarcaTitulo()
+                : Text(
+                    titulo,
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Get.textTheme.titleLarge?.copyWith(
+                      color: _cor_titulo,
+                    ),
+                  ),
           ),
         ),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            _buildLadoEsquerdo(),
-            _buildLadoDireito(acoes: acoes),
+            lado_spacer
+                ? const SizedBox(width: 48)
+                : _buildLadoEsquerdo(largura_minima: mostrar_marca ? 48 : null),
+            lado_spacer
+                ? const SizedBox(width: 48)
+                : _buildLadoDireito(
+                    acoes: acoes,
+                    largura_minima: mostrar_marca ? 48 : null,
+                  ),
           ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildMarcaTitulo() {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        DbluesMark(size: marca_size),
+        const SizedBox(width: AppSpacing.s03),
+        Text(
+          titulo,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: Get.textTheme.titleMedium?.copyWith(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+            letterSpacing: 0.16,
+            color: _cor_titulo,
+          ),
         ),
       ],
     );
@@ -322,19 +372,18 @@ class DbluesAppBar extends StatelessWidget {
   TextStyle? _estiloTitulo() {
     return switch (_estilo_titulo_efetivo) {
       DbluesAppBarTituloEstilo.barra => Get.textTheme.titleLarge?.copyWith(
-          color: _cor_titulo,
-        ),
-      DbluesAppBarTituloEstilo.secao =>
-        Get.textTheme.headlineMedium?.copyWith(
-          fontWeight: FontWeight.w600,
-          letterSpacing: -0.16,
-          color: _cor_titulo,
-        ),
+        color: _cor_titulo,
+      ),
+      DbluesAppBarTituloEstilo.secao => Get.textTheme.headlineMedium?.copyWith(
+        fontWeight: FontWeight.w600,
+        letterSpacing: -0.16,
+        color: _cor_titulo,
+      ),
       DbluesAppBarTituloEstilo.perfil => Get.textTheme.displaySmall?.copyWith(
-          fontSize: 22,
-          letterSpacing: -0.1,
-          color: _cor_titulo,
-        ),
+        fontSize: 22,
+        letterSpacing: -0.1,
+        color: _cor_titulo,
+      ),
     };
   }
 
@@ -377,10 +426,7 @@ class DbluesAppBar extends StatelessWidget {
     return const SizedBox.shrink();
   }
 
-  Widget _buildLadoDireito({
-    double? largura_minima,
-    List<Widget>? acoes,
-  }) {
+  Widget _buildLadoDireito({double? largura_minima, List<Widget>? acoes}) {
     if (acoes != null && acoes.isNotEmpty) {
       return Row(
         mainAxisSize: MainAxisSize.min,

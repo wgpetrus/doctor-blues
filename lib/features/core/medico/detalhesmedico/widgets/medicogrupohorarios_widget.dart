@@ -8,10 +8,7 @@ import '../../medico_model.dart';
 
 /// Grupo de horários por data para agendamento.
 class DbluesMedicogrupohorarios extends StatelessWidget {
-  const DbluesMedicogrupohorarios({
-    super.key,
-    required this.grupo,
-  });
+  const DbluesMedicogrupohorarios({super.key, required this.grupo});
 
   final GrupoHorarioModel grupo;
 
@@ -24,10 +21,7 @@ class DbluesMedicogrupohorarios extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            grupo.data,
-            style: Get.textTheme.labelLarge,
-          ),
+          Text(grupo.data, style: Get.textTheme.labelLarge),
           const SizedBox(height: AppSpacing.s04),
           LayoutBuilder(
             builder: (context, constraints) {
@@ -43,12 +37,15 @@ class DbluesMedicogrupohorarios extends StatelessWidget {
                 runSpacing: spacing,
                 children: grupo.horarios.map((hora) {
                   return SizedBox(
-                    width: (constraints.maxWidth - spacing * (columns - 1)) /
+                    width:
+                        (constraints.maxWidth - spacing * (columns - 1)) /
                         columns,
                     child: DbluesMedicohorario(
                       time: hora,
-                      onTap: () => agendamentoController
-                          .selecionarHorario(grupo.data, hora),
+                      onTap: () => agendamentoController.selecionarHorario(
+                        grupo.data,
+                        hora,
+                      ),
                     ),
                   );
                 }).toList(),

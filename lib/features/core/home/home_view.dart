@@ -41,10 +41,7 @@ class HomeView extends StatelessWidget {
               children: [
                 ColoredBox(
                   color: AppColors.heroBg,
-                  child: SafeArea(
-                    bottom: false,
-                    child: _buildHero(),
-                  ),
+                  child: SafeArea(bottom: false, child: _buildHero()),
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: AppSpacing.s05),
@@ -122,7 +119,9 @@ class HomeView extends StatelessWidget {
                 const TextSpan(text: 'Agende sua consulta\ncom um '),
                 WidgetSpan(
                   alignment: PlaceholderAlignment.middle,
-                  child: DbluesTextodigitacao(words: especialidadesRotativasMock),
+                  child: DbluesTextodigitacao(
+                    words: especialidadesRotativasMock,
+                  ),
                 ),
                 const TextSpan(text: '\nde confiança.'),
               ],

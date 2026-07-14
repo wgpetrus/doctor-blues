@@ -214,10 +214,7 @@ class ConfigView extends StatelessWidget {
         title: 'Sair da conta?',
         on_close: controller.fecharModal,
         acoes: [
-          DbluesModalAction(
-            label: 'Cancelar',
-            on_tap: controller.fecharModal,
-          ),
+          DbluesModalAction(label: 'Cancelar', on_tap: controller.fecharModal),
           DbluesModalAction(
             label: 'Sair',
             estilo: DbluesModalActionStyle.primario,

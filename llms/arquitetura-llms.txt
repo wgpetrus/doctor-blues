@@ -59,7 +59,7 @@ Variáveis de Ambiente
 * Informações sensíveis devem ficar no .env na raiz do projeto.
 * Nunca hardcodar tokens, chaves, URLs de produção ou credenciais.
 * Utilizar flutter_dotenv.
-* Acessar via dotenv.env['NOME_VARIAVEL'].
+* Acessar via dotenv.env['VARIABLE_NAME'].
 * Manter .env no .gitignore.
 * Criar .env.example com chaves sem valores.
 * Carregar no main.dart antes de iniciar o app:
@@ -68,8 +68,8 @@ await dotenv.load(fileName: ".env");
 
 Exemplo de estrutura:
 
-BACKEND_API_KEY=sua_chave_aqui
-API_BASE_URL=https://api.exemplo.com
+BACKEND_API_KEY=your_key_here
+API_BASE_URL=https://api.example.com
 
 Pastas com Poucos Arquivos
 
@@ -80,32 +80,33 @@ Pastas com Poucos Arquivos
 
 Nomenclatura
 
-Regra geral: português para negócio, inglês para termos técnicos universais.
+Regra geral: inglês para todos os identificadores (arquivos, pastas, variáveis, métodos, classes, parâmetros).
 
-Guia rápido: "É regra da empresa ou ferramenta da computação?"
-* Regra da empresa → português: valor_frete, tipo_assinatura
-* Ferramenta da computação → inglês: is_active, current_page, error_message
+* Domínio de negócio e termos técnicos → inglês: freight_value, subscription_type, is_active, current_page, error_message
+* Proibido usar português em nomes de código.
 
 Arquivos
 
 Padrão:
 
-nome_sufixo.dart (minúsculo, máximo um _)
+name_suffix.dart (minúsculo, máximo um _)
 
 * Quando precisar de 2 palavras no nome, juntar sem _ antes do sufixo.
 * Sufixo indica função técnica.
 
 Exemplos corretos:
 
-cliente_model.dart
-editarperfil_controller.dart
-usuario_model.dart
+client_model.dart
+editprofile_controller.dart
+user_model.dart
 auth_service.dart
 
 Exemplos incorretos:
 
-editar_perfil_controller.dart
-cadastro_usuario_final.dart
+edit_profile_controller.dart
+user_registration_final.dart
+editarperfil_controller.dart
+usuario_model.dart
 
 Sufixos:
 
@@ -120,16 +121,16 @@ Sufixos:
 
 Padrão por tipo:
 
-* View: nome_view.dart
-* Page: nome_page.dart
-* Controller: nome_controller.dart
-* Repository: nome_repository.dart
-* Model: nome_model.dart
-* Binding: nome_binding.dart
-* Helper: nome_helper.dart (ou nome explícito do domínio)
-* Widget específico: nome_widget.dart
-* Fluxo CRUD com controller único: edit<nomefluxo>_controller.dart
-  * Ex.: editatendimento_controller.dart, edittipojoia_controller.dart
+* View: name_view.dart
+* Page: name_page.dart
+* Controller: name_controller.dart
+* Repository: name_repository.dart
+* Model: name_model.dart
+* Binding: name_binding.dart
+* Helper: name_helper.dart (ou nome explícito do domínio)
+* Widget específico: name_widget.dart
+* Fluxo CRUD com controller único: edit<flowname>_controller.dart
+  * Ex.: editappointment_controller.dart, editjewelrytype_controller.dart
 
 Observações:
 
@@ -142,14 +143,13 @@ Padrão:
 
 snake_case, máx. 1 underscore, máx. 2 palavras (mesma regra de arquivos/pastas).
 
-* Negócio: português.
-* Termos técnicos: inglês.
+* Sempre em inglês.
 
 Exemplos corretos:
 
-nome_cliente
-valor_total
-preco_total
+client_name
+total_value
+total_price
 is_loading
 has_error
 has_data
@@ -168,50 +168,53 @@ debug_mode
 Exemplos incorretos:
 
 nomeCliente
-precoTotal
-valor_total_pedido
-valorTotalPedido
+clientName
+nome_cliente
+total_value_order
+valor_total
 carregando_agora
 indice_do_item
 
 Métodos
 
-Padrão: acaoMetodo() (camelCase, sem underscores).
+Padrão: actionMethod() (camelCase, sem underscores).
 
-* Português para ações de negócio.
+* Sempre em inglês.
 
 Exemplos corretos:
 
-salvarCadastro()
-calcularTotal()
-validarCpf()
-atualizarEstoque()
+saveRegistration()
+calculateTotal()
+validateCpf()
+updateStock()
 
 Exemplos incorretos:
 
 calcular_total()
-Salvar()
+salvarCadastro()
+Save()
 
 Classes
 
-Padrão: NomeClasse (PascalCase, sem underscores).
+Padrão: ClassName (PascalCase, sem underscores).
 
 Exemplos corretos:
 
-ClienteModel
-VendaController
-ExtratoBancario
+ClientModel
+SaleController
+BankStatement
 
 Exemplos incorretos:
 
-Cliente_Model
-clienteModel
+ClienteModel
+Client_Model
+clientModel
 
 ⸻
 
 Estrutura das Features (por complexidade)
 
-1) Feature simples (exemplo: publicidade)
+1) Feature simples (exemplo: advertising)
 
 Quando usar:
 
@@ -221,17 +224,17 @@ Quando usar:
 
 Estrutura:
 
-lib/features/inner/publicidade/
-├─ publicidade_widget.dart
-├─ publicidade_controller.dart
-└─ publicidade_model.dart
+lib/features/inner/advertising/
+├─ advertising_widget.dart
+├─ advertising_controller.dart
+└─ advertising_model.dart
 
 Regra:
 
 * Sem subpastas por padrão.
 * Só criar pasta nova quando houver ganho real de organização.
 
-2) Feature média com formulário/estado maior (exemplo: perfil)
+2) Feature média com formulário/estado maior (exemplo: profile)
 
 Quando usar:
 
@@ -241,11 +244,11 @@ Quando usar:
 
 Estrutura:
 
-lib/features/inner/perfil/
-├─ perfil_view.dart
-├─ perfil_controller.dart
-├─ perfil_repository.dart
-├─ perfil_model.dart
+lib/features/inner/profile/
+├─ profile_view.dart
+├─ profile_controller.dart
+├─ profile_repository.dart
+├─ profile_model.dart
 └─ widgets/
    └─ avatar_widget.dart (ou outros widgets específicos da feature)
 
@@ -357,34 +360,34 @@ Não deve:
 Regras de controller na view:
 
 * Instanciar Get.put/Get.find dentro do build(), nunca como atributo da classe.
-* Seguir inferência de tipo: final controller = Get.find<NomeController>();
+* Seguir inferência de tipo: final controller = Get.find<FeatureController>();
 * Nenhum widget pode receber controller por parâmetro/construtor.
 * Todo widget obtém controller via GetX (Get.find/Get.put apenas no ponto de entrada do fluxo).
 
 Exemplo correto:
 
-class MinhaView extends StatelessWidget {
+class MyView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(MeuController());
+    final controller = Get.put(MyController());
     return Scaffold(...);
   }
 }
 
 Exemplo incorreto:
 
-class MinhaView extends StatelessWidget {
-  final controller = Get.put(MeuController());
+class MyView extends StatelessWidget {
+  final controller = Get.put(MyController());
   @override
   Widget build(BuildContext context) {
     return Scaffold(...);
   }
 }
 
-Fluxos edit<nomefluxo>:
+Fluxos edit<flowname>:
 
-* View/sheet/dialog de formulário executa apenas adicionar/editar.
-* Deleção na UI via dialog padrão de delete do projeto, chamando método de deletar do controller.
+* View/sheet/dialog de formulário executa apenas add/edit.
+* Deleção na UI via dialog padrão de delete do projeto, chamando método de delete do controller.
 
 Controller
 
@@ -422,8 +425,8 @@ Proibido:
 
 Fluxo CRUD com controller único:
 
-* Usar padrão edit<nomefluxo>_controller.dart.
-* Concentrar ações de adicionar, editar e deletar da mesma entidade/fluxo.
+* Usar padrão edit<flowname>_controller.dart.
+* Concentrar ações de add, edit e delete da mesma entidade/fluxo.
 
 Repository
 
@@ -433,7 +436,7 @@ Responsável por:
 * banco;
 * autenticação;
 * APIs externas;
-* métodos focados por ação (carregar, salvar, autenticar etc);
+* métodos focados por ação (load, save, authenticate etc);
 * receber/devolver dados preparados para model/controller;
 * fallback local quando fizer sentido; caso contrário propagar erro.
 
@@ -469,12 +472,12 @@ Widgets
 * Reutilizável globalmente → core/widgets.
 * Específico da feature → feature/widgets.
 * Widgets não recebem controller por construtor.
-* Quando precisar acessar estado/ações do fluxo, usar Get.find<NomeController>().
+* Quando precisar acessar estado/ações do fluxo, usar Get.find<FeatureController>().
 
 Estrutura recomendada (detalhes em llms/widgets-llms.txt):
 
-widgets/<widget_nome>/
-├─ <widget_nome>.dart (entrada pública)
+widgets/<widget_name>/
+├─ <widget_name>.dart (entrada pública)
 ├─ pages/ (etapas internas)
 ├─ components/ (partes reutilizáveis internas)
 └─ *_types/ (variações)
@@ -482,7 +485,7 @@ widgets/<widget_nome>/
 Exemplo de sheet com múltiplas páginas:
 
 * Implementação base do sheet fica no core (core/widgets/sheets/...).
-* Feature cria apenas conteúdo/fluxo específico em widgets/<nome_sheet>/pages/...
+* Feature cria apenas conteúdo/fluxo específico em widgets/<sheet_name>/pages/...
 
 ⸻
 
@@ -517,7 +520,7 @@ Regras gerais:
 * Telas simples (edit, add, details): instanciar controller na entrada da view (dentro do build).
 * Fluxo com subviews/pages: 1 controller dono registrado no ponto de entrada; subviews usam apenas Get.find().
 * Não usar Get.put/Get.lazyPut dentro de subviews do mesmo fluxo.
-* Garantir Get.delete<NomeController>() ao fechar fluxo não gerenciado por rota.
+* Garantir Get.delete<FeatureController>() ao fechar fluxo não gerenciado por rota.
 * Evitar permanent: true e fenix: true salvo necessidade real.
 
 ⸻
@@ -574,7 +577,7 @@ Controller
 * Faz dispose de tudo no onClose()?
 * Não mantém rascunho?
 * É dono de um fluxo/tela, não da feature inteira?
-* Em fluxo CRUD único, segue edit<nomefluxo>_controller e concentra adicionar/editar/deletar?
+* Em fluxo CRUD único, segue edit<flowname>_controller e concentra add/edit/delete?
 * Em fluxo com subviews, subviews usam apenas Get.find()?
 
 Repository

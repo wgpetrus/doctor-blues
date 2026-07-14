@@ -6,8 +6,18 @@ import '../consulta/consulta_model.dart';
 abstract final class AgendaHelper {
   static const _diasSemana = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
   static const _meses = [
-    'jan', 'fev', 'mar', 'abr', 'mai', 'jun',
-    'jul', 'ago', 'set', 'out', 'nov', 'dez',
+    'jan',
+    'fev',
+    'mar',
+    'abr',
+    'mai',
+    'jun',
+    'jul',
+    'ago',
+    'set',
+    'out',
+    'nov',
+    'dez',
   ];
 
   /// Formata um ISO string para "Dom, 5 jul".
@@ -62,7 +72,13 @@ abstract final class AgendaHelper {
   /// Formata um ISO string para "Domingo, 5 jul às 09:00".
   static String formatarQuandoCompleto(String iso) {
     const dias = [
-      'Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado',
+      'Domingo',
+      'Segunda',
+      'Terça',
+      'Quarta',
+      'Quinta',
+      'Sexta',
+      'Sábado',
     ];
     final d = DateTime.parse(iso);
     return '${dias[d.weekday % 7]}, ${d.day} ${_meses[d.month - 1]} às ${formatarHora(iso)}';

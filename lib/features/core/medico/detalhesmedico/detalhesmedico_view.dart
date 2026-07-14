@@ -29,8 +29,9 @@ class DetalhesmedicoView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final medicoController =
-        Get.put(DetalhesmedicoController(medico_id: medico_id));
+    final medicoController = Get.put(
+      DetalhesmedicoController(medico_id: medico_id),
+    );
     final agendamentoController = Get.put(
       AgendamentoController(
         medico_id: medico_id,
@@ -62,19 +63,30 @@ class DetalhesmedicoView extends StatelessWidget {
                     _buildIntro(medicoController),
                     _buildInfo(medicoController, perfil),
                     DbluesMedicosobre(perfil: perfil),
-                    _buildAgendar(agendamentoController, medicoController, perfil),
+                    _buildAgendar(
+                      agendamentoController,
+                      medicoController,
+                      perfil,
+                    ),
                     _buildFotos(perfil),
-                    DbluesMedicoavaliacoes(controller: medicoController, perfil: perfil),
+                    DbluesMedicoavaliacoes(
+                      controller: medicoController,
+                      perfil: perfil,
+                    ),
                   ],
                 ),
               ),
             ),
-            Obx(() => agendamentoController.slot_aberto
-                ? _buildConfirmarHorario(agendamentoController)
-                : const SizedBox.shrink()),
-            Obx(() => agendamentoController.agendado.value
-                ? _buildConsultaAgendada(agendamentoController)
-                : const SizedBox.shrink()),
+            Obx(
+              () => agendamentoController.slot_aberto
+                  ? _buildConfirmarHorario(agendamentoController)
+                  : const SizedBox.shrink(),
+            ),
+            Obx(
+              () => agendamentoController.agendado.value
+                  ? _buildConsultaAgendada(agendamentoController)
+                  : const SizedBox.shrink(),
+            ),
           ],
         ),
       );
@@ -265,7 +277,8 @@ class DetalhesmedicoView extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.s05),
           Obx(() {
-            if (!agendamentoController.presencial) return const SizedBox.shrink();
+            if (!agendamentoController.presencial)
+              return const SizedBox.shrink();
             return const DbluesMedicolocalcard();
           }),
           ...perfil.horarios.map(
@@ -306,10 +319,7 @@ class DetalhesmedicoView extends StatelessWidget {
             value: controller.presencial ? 'Presencial' : 'Vídeo',
           ),
           if (controller.presencial && local != null)
-            DbluesAgendamentodetail(
-              label: 'Local',
-              value: local,
-            ),
+            DbluesAgendamentodetail(label: 'Local', value: local),
           DbluesAgendamentodetail(
             label: 'Data',
             value: controller.slot_data.value ?? '',

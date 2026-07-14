@@ -29,6 +29,7 @@ class DbluesButton extends StatelessWidget {
     required this.label,
     required this.on_pressed,
     this.icon,
+    this.trailing_widget,
     this.icon_color,
     this.icon_size = 20,
     this.icon_gap,
@@ -45,6 +46,9 @@ class DbluesButton extends StatelessWidget {
   final String label;
   final VoidCallback? on_pressed;
   final IconData? icon;
+
+  /// Ícone custom (ex.: logomarca). Tem prioridade sobre [icon].
+  final Widget? trailing_widget;
   final Color? icon_color;
   final double icon_size;
   final double? icon_gap;
@@ -65,8 +69,9 @@ class DbluesButton extends StatelessWidget {
       DbluesButtonWidth.fixo => fixed_width,
     };
 
-    final effective_on_pressed =
-        (is_disabled || on_pressed == null) ? null : on_pressed;
+    final effective_on_pressed = (is_disabled || on_pressed == null)
+        ? null
+        : on_pressed;
 
     return SizedBox(
       width: effective_width,
@@ -91,32 +96,38 @@ class DbluesButton extends StatelessWidget {
     );
   }
 
-  Widget _buildContent() {
-    final labelWidget = Text(
-      label,
-      style: Get.textTheme.titleMedium?.copyWith(
-        color: _textColor(),
-        fontWeight: FontWeight.w600,
-      ),
-    );
+  TextStyle? _labelStyle() {
+    final base = Get.textTheme.titleMedium;
+    final color = _textColor();
 
-    if (icon == null) {
-      return Align(
-        alignment: _contentAlignment(),
-        child: labelWidget,
-      );
+    final weight = switch (variant) {
+      DbluesButtonVariant.primario ||
+      DbluesButtonVariant.secundario ||
+      DbluesButtonVariant.perigo => FontWeight.w600,
+      _ => FontWeight.w400,
+    };
+
+    return base?.copyWith(color: color, fontWeight: weight);
+  }
+
+  Widget _buildContent() {
+    final labelWidget = Text(label, style: _labelStyle());
+
+    final trailing =
+        trailing_widget ??
+        (icon != null
+            ? Icon(icon, size: icon_size, color: icon_color ?? _textColor())
+            : null);
+
+    if (trailing == null) {
+      return Align(alignment: _contentAlignment(), child: labelWidget);
     }
 
     final gap = icon_gap ?? AppSpacing.s03;
-    final iconWidget = Icon(
-      icon,
-      size: icon_size,
-      color: icon_color ?? _textColor(),
-    );
 
     final children = icon_position == DbluesIconPosition.start
-        ? [iconWidget, SizedBox(width: gap), labelWidget]
-        : [labelWidget, SizedBox(width: gap), iconWidget];
+        ? [trailing, SizedBox(width: gap), labelWidget]
+        : [labelWidget, SizedBox(width: gap), trailing];
 
     return SizedBox(
       width: double.infinity,
@@ -183,12 +194,11 @@ class DbluesButton extends StatelessWidget {
 
   BorderSide _borderSide() {
     return switch (variant) {
-      DbluesButtonVariant.outline =>
-        BorderSide(color: AppColors.brand60),
-      DbluesButtonVariant.fantasma =>
-        BorderSide(color: AppColors.borderStrong),
-      DbluesButtonVariant.outline_perigo =>
-        BorderSide(color: AppColors.dangerBorder),
+      DbluesButtonVariant.outline => BorderSide(color: AppColors.brand60),
+      DbluesButtonVariant.fantasma => BorderSide(color: AppColors.borderStrong),
+      DbluesButtonVariant.outline_perigo => BorderSide(
+        color: AppColors.dangerBorder,
+      ),
       _ => BorderSide.none,
     };
   }

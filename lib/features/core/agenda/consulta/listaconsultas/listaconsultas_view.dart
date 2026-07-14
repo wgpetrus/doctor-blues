@@ -40,9 +40,8 @@ class ListaconsultasView extends StatelessWidget {
                   final abaIndex = controller.aba_selecionada.value.index;
                   return DbluesConsultaabas(
                     selected: abaIndex,
-                    onChanged: (index) => controller.selecionarAba(
-                      ConsultaAba.values[index],
-                    ),
+                    onChanged: (index) =>
+                        controller.selecionarAba(ConsultaAba.values[index]),
                   );
                 }),
                 Expanded(child: _buildList()),
@@ -71,14 +70,11 @@ class ListaconsultasView extends StatelessWidget {
             DbluesConsultacard(
               consulta: consulta,
               showActions: show_agendar,
-              onOpen: () => Get.to(
-                () => DetalheconsultaView(consulta_id: consulta.id),
-              ),
+              onOpen: () =>
+                  Get.to(() => DetalheconsultaView(consulta_id: consulta.id)),
               onCancel: () => _onCancelar(consulta),
-              onReschedule: () => controller.abrirDialogo(
-                ConsultaDialogo.remarcar,
-                consulta,
-              ),
+              onReschedule: () =>
+                  controller.abrirDialogo(ConsultaDialogo.remarcar, consulta),
               onReview: aba == ConsultaAba.completas
                   ? () => controller.abrirAvaliacao(consulta)
                   : null,
@@ -185,7 +181,9 @@ class ListaconsultasView extends StatelessWidget {
                 color: AppColors.textSecondary,
               ),
               children: [
-                const TextSpan(text: 'Tem certeza que deseja cancelar a consulta com '),
+                const TextSpan(
+                  text: 'Tem certeza que deseja cancelar a consulta com ',
+                ),
                 TextSpan(
                   text: consulta.nome_medico,
                   style: Get.textTheme.bodyMedium?.copyWith(

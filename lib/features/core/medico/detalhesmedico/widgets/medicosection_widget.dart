@@ -18,12 +18,7 @@ class DbluesMedicosection extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.s05),
       decoration: const BoxDecoration(
-        border: Border(
-          top: BorderSide(
-            color: AppColors.bg,
-            width: 8,
-          ),
-        ),
+        border: Border(top: BorderSide(color: AppColors.bg, width: 8)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

@@ -9,10 +9,7 @@ import 'agendamento_model.dart';
 
 /// Gerencia o fluxo de agendamento (confirmar horário e consulta agendada).
 class AgendamentoController extends GetxController {
-  AgendamentoController({
-    required this.medico_id,
-    required this.medico_nome,
-  });
+  AgendamentoController({required this.medico_id, required this.medico_nome});
 
   // ignore: unused_field
   final _repository = AgendaRepository();
@@ -82,10 +79,7 @@ class AgendamentoController extends GetxController {
   }
 
   void verAgenda() {
-    Get.offAllNamed(
-      AppRoutes.home,
-      arguments: {'tab': BottomNavTab.consultas},
-    );
+    Get.offAllNamed(AppRoutes.home, arguments: {'tab': BottomNavTab.consultas});
   }
 
   @override

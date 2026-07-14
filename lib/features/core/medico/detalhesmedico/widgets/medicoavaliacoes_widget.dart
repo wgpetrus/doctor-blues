@@ -28,27 +28,25 @@ class DbluesMedicoavaliacoes extends StatelessWidget {
         children: [
           DbluesMedicoratingsummary(controller: controller, perfil: perfil),
           const SizedBox(height: AppSpacing.s06),
-          Obx(
-            () {
-              final avaliacoes = controller.avaliacoes_visiveis;
-              return Column(
-                children: avaliacoes
-                    .map(
-                      (review) => Padding(
-                        padding: const EdgeInsets.only(bottom: AppSpacing.s04),
-                        child: DbluesMedicoavaliacao(
-                          author: review.autor,
-                          date: review.data,
-                          rating: review.nota,
-                          comment: review.comentario,
-                          verified: review.verificada,
-                        ),
+          Obx(() {
+            final avaliacoes = controller.avaliacoes_visiveis;
+            return Column(
+              children: avaliacoes
+                  .map(
+                    (review) => Padding(
+                      padding: const EdgeInsets.only(bottom: AppSpacing.s04),
+                      child: DbluesMedicoavaliacao(
+                        author: review.autor,
+                        date: review.data,
+                        rating: review.nota,
+                        comment: review.comentario,
+                        verified: review.verificada,
                       ),
-                    )
-                    .toList(),
-              );
-            },
-          ),
+                    ),
+                  )
+                  .toList(),
+            );
+          }),
           Obx(() {
             if (controller.avaliacoes_abertas.value ||
                 perfil.avaliacoes.length <= 3) {

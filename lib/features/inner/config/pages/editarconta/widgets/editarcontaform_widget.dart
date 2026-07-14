@@ -27,7 +27,11 @@ class DbluesEditarcontaForm extends StatelessWidget {
           const SizedBox(height: AppSpacing.s05),
           _buildSenhaField(controller),
           const SizedBox(height: AppSpacing.s05),
-          _buildField('Telefone', controller.phone_controller, type: TextInputType.phone),
+          _buildField(
+            'Telefone',
+            controller.phone_controller,
+            type: TextInputType.phone,
+          ),
           const SizedBox(height: AppSpacing.s05),
           _buildEndereco(controller),
           const SizedBox(height: AppSpacing.s05),
@@ -378,5 +382,4 @@ class DbluesEditarcontaForm extends StatelessWidget {
       altura_fixa: 48,
     );
   }
-
 }
